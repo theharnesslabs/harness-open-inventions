@@ -1,0 +1,32 @@
+[project]
+name = "harness-open-inventions"
+version = "0.1.0"
+description = "Ten open-source inventions anyone can build, customize, recreate and share"
+requires-python = ">=3.12,<3.13"
+dependencies = ["jsonschema[format-nongpl]==4.25.1"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.13.3", "mypy==1.18.2", "types-jsonschema==4.25.1.20250822"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["tools", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["req(*ids): requirement IDs this test covers (QA-2)"]
+addopts = "--strict-markers -q"
