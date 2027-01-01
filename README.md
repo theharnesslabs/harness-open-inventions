@@ -23,28 +23,38 @@ Claude Code builds and runs the system. Tinker AI designs the inventions. People
 
 Estimates cover one prototype. They exclude the printer, tools, shipping, tax and failed prints.
 
-## Start developing
+## Make one yours
 
-1. Put these files at the root of a new, empty Git repository.
-2. Open the repository in Claude Code. It reads `CLAUDE.md` automatically.
-3. Paste the Milestone 0 prompt from `docs/05-build-plan.md`.
-4. Review and merge each milestone before starting the next.
+You need [uv](https://docs.astral.sh/uv/). It installs everything else.
 
-## What is in this package
+```sh
+make setup
+make cad PROJECT=10-refit LIST=1              # what you can change
+make cad PROJECT=10-refit SET="gap_mm=18"     # files to print, in build/10-refit
+make firmware PROJECT=02-orbit                # test and build a project's firmware
+```
 
-| File | Purpose |
+[Recreate it, change it, share it](docs/09-recreate-and-remix.md) explains each step. You can also change settings on the [project pages](https://harnesslabs.io/projects.html) and copy the command from there.
+
+## What's in each project
+
+| File | What it holds |
 | --- | --- |
-| `CLAUDE.md` | Working rules for Claude Code |
-| `docs/01-product-requirements.md` | Goals, users, scope and launch criteria |
-| `docs/02-website-requirements.md` | Pages, customizer, community and accessibility |
-| `docs/03-engineering-standards.md` | Repo layout, CAD, firmware and testing |
-| `docs/04-proof-standard.md` | How a project earns Printed, Assembled or Verified |
-| `docs/05-build-plan.md` | Milestones, with a prompt for each |
-| `docs/06-open-decisions.md` | Choices that need the owner |
-| `docs/07-tinker-ai-requirements.md` | What Tinker AI must do, and how Claude Code uses it |
-| `projects/*/REQUIREMENTS.md` | Requirements for each invention |
-| `projects/*/TINKER_BRIEF.md` | The starting brief given to Tinker AI |
-| `projects/*/project.json` | The same facts as data for the website |
-| `schemas/` | Validation rules for project and proof data |
+| `REQUIREMENTS.md` | What it must do, its parts, and how to test it |
+| `CONCEPTS.md` | Three ideas from Tinker AI, and which one was chosen |
+| `FACTS.json` | Board sizes and pins, each with the page and the words they came from |
+| `UNKNOWNS.md` | What nobody has measured or confirmed yet |
+| `cad/` | The parts, as programs you can change |
+| `firmware/` | The program for the board, with tests |
+| `guide/` | Drawings and build steps |
+| `runs/` | A record of every Tinker AI run, failures included: cost, checks, and who decided what |
 
-See `LICENSING.md`, `CONTRIBUTING.md` and `SAFETY.md` before publishing.
+## Who made what
+
+Tinker AI made the designs and firmware. The files marked `claude-code` in `runs/` came from Claude Code, which also wrote the tools and ran the checks. A person chose the direction. Tinker AI's own engine isn't in this repository.
+
+## Help
+
+Print a part and tell us how it went, even if it didn't fit. Someone with a printer can settle questions no computer check can. [CONTRIBUTING.md](CONTRIBUTING.md) says how, and [the proof standard](docs/04-proof-standard.md) says how a project earns Printed, Assembled or Verified.
+
+Read [SAFETY.md](SAFETY.md) before you build. Code is Apache-2.0, hardware designs are CERN-OHL-P-2.0, and guides and images are CC BY 4.0: see [LICENSING.md](LICENSING.md).

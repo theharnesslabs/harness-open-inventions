@@ -43,6 +43,20 @@ make cad PROJECT=10-refit ONLY=drawer_clip SET="drawer_clip.width_mm=14"
 
 A description that starts with `UNCONFIRMED` is a size nobody has measured yet. Measure it on your own part and set it before you print.
 
+## Build the firmware
+
+Projects with a screen, sensor or motor have a program for their board in `projects/<project>/firmware/`.
+
+```sh
+make firmware PROJECT=02-orbit TESTS=1    # the logic tests, in about a second
+make firmware PROJECT=02-orbit            # the tests, then a build for the board
+make firmware PROJECT=02-orbit UPLOAD=1   # the same, then onto the board on your USB port
+```
+
+The first build downloads about 2 GB of board tools. To change a setting, copy `config.example.h` to the name given at the top of that file, and edit the copy. Git ignores it, so a Wi-Fi password in it stays on your computer.
+
+Before you upload, open `src/board.h`. Every pin there says which page it came from or that it's `UNCONFIRMED`. Check the unconfirmed ones against your own board.
+
 ## Change the design
 
 The programs are in `projects/<project>/cad/`. Each has the same three pieces:
