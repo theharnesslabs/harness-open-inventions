@@ -1,0 +1,842 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Keep the thought before it slips away",
+    "subhead": "EchoNote is a pocket voice journal with a folded corner you hold to speak, for makers who want to build their own.",
+    "problem": "The idea arrives on the stairs, with your keys in one hand. You reach for your phone, unlock it, and meet three messages. By the time you find the recorder, the thought has gone.",
+    "what": "EchoNote looks like a small notebook page with its corner turned down. That corner is the record button, and its clear crease is the recording light. A paper-like screen is planned to show when you last spoke, how long the note was, and how much battery is left.",
+    "how": "Find the folded corner with your thumb and hold it down. Speak while the crease glows. Let go, and the note is meant to be saved with its date on a memory card inside.",
+    "world": "A journal is personal, so its maker should be able to see how it works. EchoNote's design is open to read, print, repair and change. If many people build one, each can improve the next, from a clearer microphone opening to a bigger curl in the page.",
+    "who": "It's for makers who can solder a few wires and enjoy fitting parts, and it isn't for anyone who wants a finished recorder out of the box.",
+    "pains": [
+      {
+        "pain": "Your phone distracts you before you can record.",
+        "fix": "EchoNote has one main job, and one corner to press for it."
+      },
+      {
+        "pain": "You can't find the button without looking.",
+        "fix": "The record button is a raised, folded page corner that your thumb can feel for."
+      },
+      {
+        "pain": "Nobody can tell when a recorder is listening.",
+        "fix": "The crease beside the corner is designed to glow before the microphone starts and go dark after it stops."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What isn't known yet?",
+        "a": "Nobody has built one. Sound quality, battery life, charging, heat and fit are all untested, and the firmware isn't written. Many sizes are placeholders, and with them the body is longer and thicker than the original goal, so measure your parts before printing."
+      },
+      {
+        "q": "Where do my recordings go?",
+        "a": "The plan is to save them on the memory card inside and send nothing unless you press Sync. Encryption is planned too. Neither exists yet, so don't trust an early build with secrets."
+      },
+      {
+        "q": "Can I record other people with it?",
+        "a": "Ask them first, because recording others may need their consent. The back carries a reminder, and the glowing crease is there to help people notice."
+      }
+    ],
+    "film": {
+      "hook": "Where do your best thoughts go?",
+      "turn": "What if you could fold down the corner?",
+      "reveal": "A pocket voice journal with a folded corner.",
+      "inside": "A microphone, a paper-like screen, a memory card, a battery.",
+      "build": "Print it. Build it. Change the fold.",
+      "promise": "Hold the corner. Keep the thought.",
+      "front": "+z"
+    },
+    "works": [
+      {
+        "say": "Your thumb presses the folded corner.",
+        "moves": [
+          {
+            "what": "record_button",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Hold it, and speak while the crease glows.",
+        "moves": [
+          {
+            "what": "record_button",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.0,
+            "color": ""
+          },
+          {
+            "what": "rec_led",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 1,
+            "color": "#ff3b30"
+          },
+          {
+            "what": "light_pipe",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 0.9,
+            "color": "#ff3b30"
+          }
+        ]
+      },
+      {
+        "say": "Let go. The corner lifts and the light fades.",
+        "moves": [
+          {
+            "what": "record_button",
+            "do": "press",
+            "axis": "z",
+            "how": "arrive",
+            "amount": -1.0,
+            "color": ""
+          },
+          {
+            "what": "rec_led",
+            "do": "glow",
+            "axis": "z",
+            "how": "arrive",
+            "amount": 1,
+            "color": "#ff3b30"
+          },
+          {
+            "what": "light_pipe",
+            "do": "glow",
+            "axis": "z",
+            "how": "arrive",
+            "amount": 0.9,
+            "color": "#ff3b30"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "One ready-made e-paper board handles the screen, sound, card and USB-C. You add a record switch and its light, both in the folded corner, plus a resistor to limit the light's current. The battery has its own smooth bay under the board. Nobody has built this yet, and most sizes are placeholders to measure.",
+    "board": "Waveshare ESP32-S3-ePaper-1.54, battery version (SKU 32298)",
+    "power": {
+      "source": "USB-C on the board, or a ready-made protected 3.7 V lithium battery on the board's MX1.25 2-pin battery header",
+      "voltage": "5 V from USB-C, 3.7 V nominal from the battery",
+      "notes": "Get everything working on USB power with the battery left out. No current ratings were found for the board's outputs, the battery, the card or the light, so the power budget hasn't been added up. Confirm the board's charging circuit, and that its charge current suits your battery, in the vendor schematic before charging.",
+      "rails": []
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "Waveshare ESP32-S3-ePaper-1.54 board, with built-in 1.54-inch e-paper screen",
+        "role": "Runs the journal, shows the last note, records through its audio chip, holds the card slot, USB-C port and PWR button",
+        "quantity": 1,
+        "size_mm": [
+          40,
+          53,
+          6
+        ],
+        "position_mm": [
+          0,
+          -9.45,
+          12.4
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Waveshare ESP32-S3-ePaper-1.54 board, with built-in 1.54-inch e-paper screen",
+          "size_mm": [
+            40,
+            53,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "battery",
+        "name": "Protected 3.7 V lithium battery with MX1.25 2-pin plug (one comes with the battery version; confirm it is protected)",
+        "role": "Powers EchoNote away from USB",
+        "quantity": 1,
+        "size_mm": [
+          25,
+          35,
+          4
+        ],
+        "position_mm": [
+          0,
+          -17.95,
+          4.8
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Protected 3.7 V lithium battery with MX1.25 2-pin plug (one comes with the battery version; confirm it is protected)",
+          "size_mm": [
+            25,
+            35,
+            4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sd_card",
+        "name": "32 GB microSD card, formatted FAT32",
+        "role": "Stores the voice notes; sits in the board's card slot",
+        "quantity": 1,
+        "size_mm": [
+          15,
+          11,
+          1
+        ],
+        "position_mm": [
+          -12.5,
+          -9.45,
+          11.3
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "32 GB microSD card, formatted FAT32",
+          "size_mm": [
+            15,
+            11,
+            1
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "record_switch",
+        "name": "6 x 6 mm tactile switch, 5 mm tall",
+        "role": "Push-to-record switch under the folded corner",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          16.4,
+          33.05,
+          9.3
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "6 x 6 mm tactile switch, 5 mm tall",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "rec_led",
+        "name": "3 mm red LED",
+        "role": "Recording light; shines up into the clear crease",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          3,
+          5.3
+        ],
+        "position_mm": [
+          7.32,
+          30.77,
+          10.85
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "3 mm red LED",
+          "size_mm": [
+            3,
+            3,
+            5.3
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "led_resistor",
+        "name": "330 ohm resistor, 1/4 W",
+        "role": "Limits the current through the recording light; an addition to the original parts list",
+        "quantity": 1,
+        "size_mm": [
+          6.3,
+          2.4,
+          2.4
+        ],
+        "position_mm": [
+          -1,
+          30.77,
+          3.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "330 ohm resistor, 1/4 W",
+          "size_mm": [
+            6.3,
+            2.4,
+            2.4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "mcu.IO1",
+        "to": "record_switch.1",
+        "signal": "Record button, pressed = low",
+        "note": "Firmware must turn on the pin's internal pull-up. Use two diagonal legs of the switch."
+      },
+      {
+        "from": "record_switch.2",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "Ground position on the 2 x 6 header is unconfirmed; find it in the vendor schematic."
+      },
+      {
+        "from": "mcu.IO2",
+        "to": "led_resistor.1",
+        "signal": "Recording light, high = on",
+        "note": null
+      },
+      {
+        "from": "led_resistor.2",
+        "to": "rec_led.anode",
+        "signal": "Recording light through resistor",
+        "note": "The anode is the LED's long leg."
+      },
+      {
+        "from": "rec_led.cathode",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "The cathode is the LED's short leg."
+      },
+      {
+        "from": "battery.plus",
+        "to": "mcu.BAT+",
+        "signal": "Battery +, 3.7 V",
+        "note": "Through the MX1.25 plug. Check polarity with a meter first."
+      },
+      {
+        "from": "battery.minus",
+        "to": "mcu.BAT-",
+        "signal": "Battery GND",
+        "note": "Through the MX1.25 plug."
+      },
+      {
+        "from": "mcu.GPIO39",
+        "to": "sd_card.CLK",
+        "signal": "SD clock",
+        "note": "Made by the card slot, no wire to add."
+      },
+      {
+        "from": "mcu.GPIO40",
+        "to": "sd_card.DAT0",
+        "signal": "SD MISO",
+        "note": "Made by the card slot, no wire to add."
+      },
+      {
+        "from": "mcu.GPIO41",
+        "to": "sd_card.CMD",
+        "signal": "SD MOSI",
+        "note": "Made by the card slot, no wire to add."
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "sd_card.VDD",
+        "signal": "3.3 V",
+        "note": "Made by the card slot, no wire to add."
+      },
+      {
+        "from": "mcu.GND",
+        "to": "sd_card.VSS",
+        "signal": "GND",
+        "note": "Made by the card slot, no wire to add."
+      }
+    ],
+    "cautions": [
+      "The firmware and board.h aren't written yet, so this wiring hasn't been checked against a program. IO1 and IO2 are free in the vendor's pin table, but confirm that the table fits your V1 or V2 board.",
+      "The header's pin order, including ground and power, wasn't found. Read the vendor schematic before connecting any wire. The card's chip-select pin and the PWR button's pin are also unconfirmed.",
+      "Lithium batteries can catch fire if crushed, punctured, overheated or wired backwards. Use a ready-made one with built-in protection, and check plus and minus with a meter against the board's markings before plugging it in.",
+      "Get everything working on USB power with the battery left out. Watch the first charge, and stop if the battery gets hot or swells.",
+      "Nobody has tested the fit, the heat or the charging.",
+      "Board, battery, switch, LED and card sizes are assumed. Measure yours and update the settings before printing. Include any header pins in the board stack depth.",
+      "The battery bay must leave at least 1 mm of room on every side and for swelling. Keep wires, solder points and screws out of it.",
+      "The card is drawn inside the board's outline because it sits in the board's own slot. The slot, USB-C, button and microphone positions are all unconfirmed.",
+      "Recording other people may need their consent. Ask first."
+    ],
+    "version": 1,
+    "written_at": 1798834390,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "Waveshare ESP32-S3-ePaper-1.54 board, with built-in 1.54-inch e-paper screen",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 1.0,
+              "+y": 0.5,
+              "-y": 1.0,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 4,
+            "message": "Little room to get fingers in: the most is 1 mm on the left; tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "battery",
+          "name": "Protected 3.7 V lithium battery with MX1.25 2-pin plug (one comes with the battery version; confirm it is protected)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 1.0,
+              "-x": 2.0,
+              "+y": 2.0,
+              "-y": 2.0,
+              "+z": 2.0,
+              "-z": 2.0
+            },
+            "finger_room": false,
+            "tight_sides": 0,
+            "message": "Little room to get fingers in: the most is 2 mm on the left"
+          }
+        },
+        {
+          "id": "sd_card",
+          "name": "32 GB microSD card, formatted FAT32",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": "open",
+              "-x": "open",
+              "+y": 30.0,
+              "-y": "open",
+              "+z": 5.0,
+              "-z": 2.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (open)"
+          }
+        },
+        {
+          "id": "record_switch",
+          "name": "6 x 6 mm tactile switch, 5 mm tall",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 6,
+            "message": "Little room to get fingers in: the most is 0.5 mm on the right; tight against plastic on 6 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "rec_led",
+          "name": "3 mm red LED",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 8.0
+            },
+            "finger_room": false,
+            "tight_sides": 5,
+            "message": "Little room to get fingers in: the most is 8 mm on the bottom; tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "led_resistor",
+          "name": "330 ohm resistor, 1/4 W",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 12.0,
+              "+y": 3.0,
+              "-y": 30.0,
+              "+z": 12.0,
+              "-z": 1.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the front (30 mm clear)"
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "a": "mcu",
+          "b": "sd_card",
+          "message": "mcu and sd_card overlap by about 1.0 mm."
+        }
+      ],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Waveshare ESP32-S3-ePaper-1.54 board, with built-in 1.54-inch e-paper screen",
+          "Protected 3.7 V lithium battery with MX1.25 2-pin plug (one comes with the battery version; confirm it is protected)",
+          "32 GB microSD card, formatted FAT32",
+          "6 x 6 mm tactile switch, 5 mm tall",
+          "3 mm red LED",
+          "330 ohm resistor, 1/4 W"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "Waveshare ESP32-S3-ePaper-1.54 board, with built-in 1.54-inch e-paper screen",
+        "Protected 3.7 V lithium battery with MX1.25 2-pin plug (one comes with the battery version; confirm it is protected)",
+        "32 GB microSD card, formatted FAT32",
+        "6 x 6 mm tactile switch, 5 mm tall",
+        "3 mm red LED",
+        "330 ohm resistor, 1/4 W"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build your EchoNote",
+    "time_estimate": null,
+    "tools_needed": [
+      "3D printer that can print PETG and TPU",
+      "Calipers",
+      "Soldering iron and solder",
+      "Multimeter",
+      "Small screwdriver to fit your M2 screws",
+      "Wire cutters and strippers",
+      "Tweezers",
+      "USB-C data cable and computer"
+    ],
+    "printed_parts": [
+      {
+        "name": "front_shell",
+        "quantity": 1,
+        "note": "PETG, printed face down"
+      },
+      {
+        "name": "back_shell",
+        "quantity": 1,
+        "note": "PETG, printed flat on its back"
+      },
+      {
+        "name": "record_button",
+        "quantity": 1,
+        "note": "TPU; print a hinge test piece first"
+      },
+      {
+        "name": "light_pipe",
+        "quantity": 1,
+        "note": "Clear PETG"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Waveshare ESP32-S3-ePaper-1.54, battery version (SKU 32298)",
+        "quantity": 1
+      },
+      {
+        "name": "Protected 3.7 V lithium battery with MX1.25 2-pin plug (included with the board; confirm its protection)",
+        "quantity": 1
+      },
+      {
+        "name": "32 GB microSD card",
+        "quantity": 1
+      },
+      {
+        "name": "6 x 6 mm tactile switch, 5 mm tall",
+        "quantity": 1
+      },
+      {
+        "name": "3 mm red LED",
+        "quantity": 1
+      },
+      {
+        "name": "330 ohm resistor, 1/4 W",
+        "quantity": 1
+      },
+      {
+        "name": "M2 x 8 mm screw, head up to 4 mm wide",
+        "quantity": 2
+      },
+      {
+        "name": "Thin hook-up wire with 2.54 mm male pin ends",
+        "quantity": 4
+      },
+      {
+        "name": "Small heat-shrink tubing assortment",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure the parts",
+        "detail": "Lay out every part and note whether your board is V1 or V2. Measure the board, battery and switch, then find the microphone, USB-C port, card slot and side buttons. Enter your numbers in the design's settings.",
+        "caution": "The default sizes are placeholders. Don't use a battery that is dented, swollen or has no built-in protection.",
+        "action": "check",
+        "components": [
+          "mcu",
+          "battery",
+          "sd_card",
+          "record_switch",
+          "rec_led",
+          "led_resistor"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the four pieces",
+        "detail": "Print the two shells in PETG, the light pipe in clear PETG and the record button in TPU. Dry-fit them without electronics. Check that the battery bay is smooth, with no strings or sharp bumps.",
+        "caution": "Nobody has printed this yet, so expect to adjust the fit.",
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the switch and light leads",
+        "detail": "Solder a thin wire to each of two diagonal switch legs. Shorten the LED legs and solder a wire to each, marking the wire on the long leg. Cover the bare joints with heat-shrink.",
+        "caution": "Mark the LED's long leg before you cut it. Work with fresh air and keep the battery well away.",
+        "action": "solder",
+        "components": [
+          "record_switch",
+          "rec_led"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Seat the switch and light",
+        "detail": "Work in the back shell's corner turret. Feed the wires down the holes and out through the tunnels. Set the LED dome up in the round hole and the switch plunger up in the square pocket.",
+        "caution": "Don't pull hard on the wires. Both parts should sit flat.",
+        "action": "place",
+        "components": [
+          "record_switch",
+          "rec_led"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Solder in the resistor",
+        "detail": "Solder one end of the resistor to the marked LED wire, just outside the turret. Solder the wire for IO2 to its other end. Cover the joints and rest the resistor on the back plate.",
+        "caution": "Keep the iron away from the printed plastic, and keep the resistor out of the battery bay.",
+        "action": "solder",
+        "components": [
+          "led_resistor",
+          "rec_led"
+        ],
+        "wires": [
+          "led_resistor.2->rec_led.anode"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Insert the memory card",
+        "detail": "Format the card as FAT32 on a computer. Slide it gently into the board's card slot.",
+        "caution": "Formatting erases everything on the card.",
+        "action": "insert",
+        "components": [
+          "sd_card",
+          "mcu"
+        ],
+        "wires": [
+          "mcu.GPIO39->sd_card.CLK",
+          "mcu.GPIO40->sd_card.DAT0",
+          "mcu.GPIO41->sd_card.CMD",
+          "mcu.3V3->sd_card.VDD",
+          "mcu.GND->sd_card.VSS"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Connect the four wires",
+        "detail": "Find IO1, IO2 and ground on the board's 2 x 6 header using the vendor schematic. Push the switch wire into IO1 and the resistor wire into IO2. Join the other switch and LED wires to ground.",
+        "caution": "Keep USB unplugged. The header's pin order is unconfirmed, so don't guess it.",
+        "action": "wire",
+        "components": [
+          "mcu",
+          "record_switch",
+          "led_resistor",
+          "rec_led"
+        ],
+        "wires": [
+          "mcu.IO1->record_switch.1",
+          "record_switch.2->mcu.GND",
+          "mcu.IO2->led_resistor.1",
+          "rec_led.cathode->mcu.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Test on USB power",
+        "detail": "Connect USB-C with the battery left out. EchoNote's firmware isn't written yet, so start with a vendor example for your board revision to check the screen and sound. Once the firmware is ready, load it, then check that the light comes on with the switch and a note saves to the card.",
+        "caution": "V1 and V2 examples aren't interchangeable. Unplug at once if anything gets hot. Don't go on until everything works.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "sd_card",
+          "record_switch",
+          "rec_led",
+          "led_resistor"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the corner and crease",
+        "detail": "Unplug USB. Set the record button's strip over the two pegs, with its flap above the switch. Lower the light pipe onto the same pegs, and press the flap to feel for a click.",
+        "caution": "The flap should spring back without holding the switch down.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Check the battery polarity",
+        "detail": "Set a multimeter to DC volts and touch its probes to the battery plug. Compare plus and minus with the markings on the board's battery header.",
+        "caution": "Don't let the contacts or probes touch each other. A reversed battery can damage the board or start a fire, so don't plug it in unless the markings match.",
+        "action": "check",
+        "components": [
+          "battery",
+          "mcu"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Slide in the battery",
+        "detail": "Slide the battery into the smooth bay from the bottom edge of the back shell. Bring its lead up through the notch. It should slide freely, with at least 1 mm of room all around.",
+        "caution": "Never force, bend or clamp the battery. If it's tight, change the battery settings and print the back shell again.",
+        "action": "insert",
+        "components": [
+          "battery"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Plug in the battery",
+        "detail": "Push the battery plug into the board's battery header. Lay the board, screen up, on the roof of the battery bay. Tuck the wires into the space beside the turret.",
+        "caution": "Hold the plug, not the wires. Keep wires off the bay, the screw posts and the shell edges.",
+        "action": "wire",
+        "components": [
+          "battery",
+          "mcu"
+        ],
+        "wires": [
+          "battery.plus->mcu.BAT+",
+          "battery.minus->mcu.BAT-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Close the shell",
+        "detail": "Tilt the front shell so its bottom slots catch the two hooks, then lower it over the screen and crease. Turn EchoNote over and drive in the two M2 x 8 screws until they're just snug.",
+        "caution": "If the shell doesn't close easily, open it and look for a trapped wire. Don't squeeze it shut over the battery, and don't use longer screws.",
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Power on for the first time",
+        "detail": "Press PWR through the side opening. Hold the folded corner, speak, and let go. Then connect USB-C and stay with EchoNote for its whole first charge.",
+        "caution": "Nobody has tested the fit, heat or charging. Unplug USB and stop if it gets hot or swells. Ask before you record other people.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "battery",
+          "record_switch",
+          "rec_led"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798834390
+  }
+}

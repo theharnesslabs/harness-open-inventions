@@ -1,0 +1,61 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Lagoon Signal",
+      "why": "Curious and confident: deep teal blocks and calm cream tops make the coral TEACH paddle the first thing you reach for, at home on a design store shelf or a busy workbench.",
+      "colors": {
+        "block_shell": "#0f4c5c",
+        "top_brain": "#f4583a",
+        "top_button": "#f3e9d6",
+        "top_knob": "#f3e9d6",
+        "top_light": "#fffaf0",
+        "top_sensor": "#f3e9d6",
+        "base_plate": "#f3e9d6",
+        "blank_block": "#0f4c5c"
+      }
+    },
+    {
+      "name": "Quiet Sage",
+      "why": "Soft and unhurried, with one warm clay paddle, for makers who keep their gadgets out on a living room shelf.",
+      "colors": {
+        "block_shell": "#879b84",
+        "top_brain": "#b85c3e",
+        "top_button": "#eee5d3",
+        "top_knob": "#eee5d3",
+        "top_light": "#fdf9f0",
+        "top_sensor": "#eee5d3",
+        "base_plate": "#eee5d3",
+        "blank_block": "#879b84"
+      }
+    },
+    {
+      "name": "Sunny Workshop",
+      "why": "Bright and playful, with a cobalt paddle standing tall over sunflower blocks, for makerspaces and group workshops.",
+      "colors": {
+        "block_shell": "#f6b91f",
+        "top_brain": "#1f4db8",
+        "top_button": "#d3e6ef",
+        "top_knob": "#d3e6ef",
+        "top_light": "#ffffff",
+        "top_sensor": "#d3e6ef",
+        "base_plate": "#d3e6ef",
+        "blank_block": "#f6b91f"
+      }
+    },
+    {
+      "name": "Velvet Stage",
+      "why": "Rich and theatrical, with a marigold paddle in the spotlight, for evening tinkerers and a moody studio desk.",
+      "colors": {
+        "block_shell": "#641c34",
+        "top_brain": "#f5a51b",
+        "top_button": "#efbfb8",
+        "top_knob": "#efbfb8",
+        "top_light": "#fff5e9",
+        "top_sensor": "#efbfb8",
+        "base_plate": "#efbfb8",
+        "blank_block": "#641c34"
+      }
+    }
+  ]
+}

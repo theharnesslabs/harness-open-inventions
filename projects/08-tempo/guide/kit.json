@@ -1,0 +1,1117 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Look up and know how much time is left",
+    "subhead": "Tempo is a desk timer you set by turning, with a glow designed to sink like the tide, for anyone who loses track of time.",
+    "problem": "You sit down to work for twenty-five minutes. You pick up your phone to set a timer, see a message, and ten of them are gone. Later you wonder how long is left, so you pick it up again.",
+    "what": "Tempo is a small glowing tower with a turning dial on top. Its wall is thin at the bottom and thicker at the top, so as the light dims, the top is designed to go dark first. The glow sinks like a tide going out, and nothing has to move.",
+    "how": "Turn the dial and feel a pulse for each minute, with a stronger one every five. Tap the screen to start, and tap again to pause. When time is up, Tempo tells you with vibration and light, and sound stays off unless you choose it.",
+    "world": "A timer shouldn't assume that everyone sees, hears and grips the same way. Tempo's files are open, so a teacher can make the marks taller and a maker can change the wall or the pulses. It also borrows its collar from another open design, Orbit, to show how one good idea can grow into the next.",
+    "who": "Tempo is for people who work or study at a desk and like making their own tools; it isn't for anyone who wants a finished gadget, a calendar or a record of past sessions.",
+    "pains": [
+      {
+        "pain": "Setting a timer starts with a distraction.",
+        "fix": "Tempo does one job: turn the dial, tap the screen, and begin."
+      },
+      {
+        "pain": "Checking the time breaks your focus.",
+        "fix": "The light dims as time passes, so a glance is meant to be enough."
+      },
+      {
+        "pain": "Small numbers and color codes leave people out.",
+        "fix": "Large digits, a shrinking arc and pulses you can feel give the time without relying on color."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not just use my phone?",
+        "a": "You can. Tempo is for the times when picking up the phone is the problem. It needs no app, no account and no home network."
+      },
+      {
+        "q": "What if the glow is hard for me to see?",
+        "a": "The glow is only a hint. The screen shows large digits and a shrinking arc, and the pulses are there to feel while you set it. You can set vibration to off, low, medium or high."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Nobody has built one. The sinking edge may look too soft in daylight, so we suggest printing a few wall thicknesses first. The dial and light ring must be measured before printing, and the wiring pins still need checking against the maker's drawings."
+      }
+    ],
+    "film": {
+      "hook": "Where did the last half hour go?",
+      "turn": "What if you could see time draining away?",
+      "reveal": "A desk timer that glows like a tide",
+      "inside": "A turning screen, a ring of lights, a steel weight",
+      "build": "Print it, wire it, make it your own",
+      "promise": "Your time, going out with the tide",
+      "front": "-y"
+    },
+    "works": [
+      {
+        "say": "Turn the dial. Feel a pulse for every minute.",
+        "moves": [
+          {
+            "what": "dial",
+            "do": "spin",
+            "axis": "z",
+            "how": "go",
+            "amount": 75.0,
+            "color": ""
+          },
+          {
+            "what": "dial",
+            "do": "shake",
+            "axis": "x",
+            "how": "return",
+            "amount": 0.4,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Tap the screen. The wall fills with light.",
+        "moves": [
+          {
+            "what": "led_ring",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 1,
+            "color": "#ffb45c"
+          },
+          {
+            "what": "diffuser",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.9,
+            "color": "#ffb45c"
+          }
+        ]
+      },
+      {
+        "say": "As you work, the glow fades.",
+        "moves": [
+          {
+            "what": "led_ring",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.25,
+            "color": "#ffb45c"
+          },
+          {
+            "what": "diffuser",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.2,
+            "color": "#ffb45c"
+          }
+        ]
+      },
+      {
+        "say": "Time's up. A buzz and a light tell you.",
+        "moves": [
+          {
+            "what": "dial",
+            "do": "shake",
+            "axis": "x",
+            "how": "return",
+            "amount": 0.6,
+            "color": ""
+          },
+          {
+            "what": "led_ring",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 1,
+            "color": "#ffb45c"
+          },
+          {
+            "what": "diffuser",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 1,
+            "color": "#ffb45c"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "Tempo has two small computers. The dial on top handles turning, touch, vibration and the screen. A small ESP32-C3 board under the collar runs the LED ring. They talk over a direct radio link, so no wire joins them. Each has its own 5 V USB lead out of the back, from one two-port supply. The ring's feed passes through a resettable fuse and a diode.",
+    "board": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8 (dial) and a small ESP32-C3 board (light)",
+    "power": {
+      "source": "Two-port 5 V USB supply: one USB-C cable to the dial, one two-wire USB lead to the light",
+      "voltage": "5 V DC",
+      "notes": "The dial's 5 V USB-C input is a published value. No current rating was confirmed for the dial, the light board, the ring or the supply, so the load isn't added up here. Before you choose a supply, read the current on your ring's datasheet. Keep the firmware's LED limit below the fuse's hold rating. The fuse is in the ring's feed only."
+    },
+    "components": [
+      {
+        "id": "dial",
+        "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+        "role": "Turning ring, touch screen, vibration and the timer itself. Sits in the collar on foam tape.",
+        "quantity": 1,
+        "size_mm": [
+          66,
+          66,
+          22
+        ],
+        "position_mm": [
+          0,
+          0,
+          48.3
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+          "size_mm": [
+            66,
+            66,
+            22
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "dial_cable",
+        "name": "USB-C cable with right-angle plug",
+        "role": "Powers the dial. The plug sits in the gap at the back of the collar.",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          12,
+          6.5
+        ],
+        "position_mm": [
+          0,
+          39.2,
+          41
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C cable with right-angle plug",
+          "size_mm": [
+            12,
+            12,
+            6.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "foam_pad",
+        "name": "Double-sided foam tape pad, 30 mm square",
+        "role": "Holds the dial in the collar",
+        "quantity": 1,
+        "size_mm": [
+          30,
+          30,
+          0.8
+        ],
+        "position_mm": [
+          0,
+          0,
+          36.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Double-sided foam tape pad, 30 mm square",
+          "size_mm": [
+            30,
+            30,
+            0.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "light_mcu",
+        "name": "Small ESP32-C3 board",
+        "role": "Runs the LED ring and listens to the dial by radio. Taped under the collar.",
+        "quantity": 1,
+        "size_mm": [
+          18,
+          22.5,
+          4.5
+        ],
+        "position_mm": [
+          0,
+          0,
+          31.4
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Small ESP32-C3 board",
+          "size_mm": [
+            18,
+            22.5,
+            4.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "led_ring",
+        "name": "5 V addressable LED ring, 66 mm outside",
+        "role": "Shines up behind the glowing wall from the shelf in the foot",
+        "quantity": 1,
+        "size_mm": [
+          66,
+          66,
+          3
+        ],
+        "position_mm": [
+          0,
+          0,
+          9.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "5 V addressable LED ring, 66 mm outside",
+          "size_mm": [
+            66,
+            66,
+            3
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "fuse",
+        "name": "Resettable fuse, 0.5 A hold",
+        "role": "Limits the LED ring's current if something goes wrong",
+        "quantity": 1,
+        "size_mm": [
+          8,
+          8,
+          3
+        ],
+        "position_mm": [
+          18,
+          0,
+          32.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Resettable fuse, 0.5 A hold",
+          "size_mm": [
+            8,
+            8,
+            3
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "diode",
+        "name": "1N4001 diode",
+        "role": "Lowers the ring's supply a little, so the board's 3.3 V data signal is easier to read",
+        "quantity": 1,
+        "size_mm": [
+          2.7,
+          5.2,
+          2.7
+        ],
+        "position_mm": [
+          18,
+          -10,
+          32.7
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "1N4001 diode",
+          "size_mm": [
+            2.7,
+            5.2,
+            2.7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "data_resistor",
+        "name": "330 ohm resistor",
+        "role": "Calms the data signal going to the ring",
+        "quantity": 1,
+        "size_mm": [
+          2.4,
+          6.3,
+          2.4
+        ],
+        "position_mm": [
+          -16,
+          0,
+          32.8
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "330 ohm resistor",
+          "size_mm": [
+            2.4,
+            6.3,
+            2.4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "light_lead",
+        "name": "USB-A plug to two bare wires, 5 V power lead",
+        "role": "Powers the light. Its outer jacket stops in the back channel and only the two thin wires go inside.",
+        "quantity": 1,
+        "size_mm": [
+          4,
+          20,
+          4
+        ],
+        "position_mm": [
+          0,
+          40,
+          5.7
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-A plug to two bare wires, 5 V power lead",
+          "size_mm": [
+            4,
+            20,
+            4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "weight",
+        "name": "Steel disc, 59 mm across and 5 mm thick",
+        "role": "Keeps Tempo steady while you turn it",
+        "quantity": 1,
+        "size_mm": [
+          59,
+          59,
+          5
+        ],
+        "position_mm": [
+          0,
+          0,
+          4.1
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Steel disc, 59 mm across and 5 mm thick",
+          "size_mm": [
+            59,
+            59,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb_supply",
+        "name": "Two-port 5 V USB supply",
+        "role": "Feeds both leads. Stays outside the body.",
+        "quantity": 1,
+        "size_mm": [
+          50,
+          50,
+          28
+        ],
+        "position_mm": null,
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Two-port 5 V USB supply",
+          "size_mm": [
+            50,
+            50,
+            28
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "usb_supply.P1_5V",
+        "to": "dial_cable.5V",
+        "signal": "5V",
+        "note": "First USB port"
+      },
+      {
+        "from": "usb_supply.P1_GND",
+        "to": "dial_cable.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "dial_cable.5V",
+        "to": "dial.USB_5V",
+        "signal": "5V",
+        "note": "Through the USB-C plug"
+      },
+      {
+        "from": "dial_cable.GND",
+        "to": "dial.USB_GND",
+        "signal": "GND",
+        "note": "Through the USB-C plug"
+      },
+      {
+        "from": "usb_supply.P2_5V",
+        "to": "light_lead.5V",
+        "signal": "5V",
+        "note": "Second USB port"
+      },
+      {
+        "from": "usb_supply.P2_GND",
+        "to": "light_lead.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "light_lead.5V",
+        "to": "light_mcu.5V",
+        "signal": "5V",
+        "note": "Usually the red wire; check with a meter"
+      },
+      {
+        "from": "light_lead.GND",
+        "to": "light_mcu.GND",
+        "signal": "GND",
+        "note": "Usually the black wire; check with a meter"
+      },
+      {
+        "from": "light_lead.5V",
+        "to": "fuse.1",
+        "signal": "5V",
+        "note": "The fuse works either way round"
+      },
+      {
+        "from": "fuse.2",
+        "to": "diode.A",
+        "signal": "5V fused",
+        "note": "To the end without the stripe"
+      },
+      {
+        "from": "diode.K",
+        "to": "led_ring.5V",
+        "signal": "5V fused, slightly lower",
+        "note": "From the striped end"
+      },
+      {
+        "from": "light_lead.GND",
+        "to": "led_ring.GND",
+        "signal": "GND",
+        "note": "Shared with the light board"
+      },
+      {
+        "from": "light_mcu.GPIO4",
+        "to": "data_resistor.1",
+        "signal": "LED data",
+        "note": "PIN_RING_DATA in board.h"
+      },
+      {
+        "from": "data_resistor.2",
+        "to": "led_ring.DIN",
+        "signal": "LED data",
+        "note": "Use the ring's input pad, not its output"
+      }
+    ],
+    "cautions": [
+      "Never connect the light board's own USB port while the light lead is plugged in. Two supplies would meet on the same 5 V pin.",
+      "Limit the LED current in firmware as well as with the fuse. Compare the ring's datasheet, the firmware limit and the fuse before first power.",
+      "Cover the top of the steel with insulating tape. The ring's solder pads sit just above it.",
+      "Every pin in board.h is unconfirmed. Check the dial's pins against the Waveshare schematic. GPIO 4 for the ring is this design's own choice.",
+      "No exact LED ring or light board has been chosen, so their sizes are assumed. The ring's hole must be less than 60 mm across or the ring won't rest on its shelf.",
+      "The published 66 x 22 mm doesn't say which is width and which is height. This plan assumes 66 mm wide. Measure the dial before printing.",
+      "The dial's USB-C position is unconfirmed. This plan assumes it is on the side.",
+      "Use a light lead with a USB-A plug. A bare-wire USB-C lead may get no power without extra resistors.",
+      "Leave the dial's battery connector empty. This design has no battery."
+    ],
+    "version": 1,
+    "written_at": 1798834421,
+    "fit": {
+      "components": [
+        {
+          "id": "dial",
+          "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": "open",
+              "+y": "open",
+              "-y": 0.5,
+              "+z": "open",
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 3,
+            "message": "Room to get it in from the left (open); tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "dial_cable",
+          "name": "USB-C cable with right-angle plug",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": "open",
+              "-y": 30.0,
+              "+z": "open",
+              "-z": 5.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the back (open)"
+          }
+        },
+        {
+          "id": "foam_pad",
+          "name": "Double-sided foam tape pad, 30 mm square",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": 5.0,
+              "+y": 5.0,
+              "-y": 5.0,
+              "+z": "open",
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the top (open)"
+          }
+        },
+        {
+          "id": "light_mcu",
+          "name": "Small ESP32-C3 board",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 2.0,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "led_ring",
+          "name": "5 V addressable LED ring, 66 mm outside",
+          "status": "clash",
+          "overlap_pct": 3.3,
+          "message": "About 3% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "fuse",
+          "name": "Resettable fuse, 0.5 A hold",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 20.0,
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 1.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the left (30 mm clear)"
+          }
+        },
+        {
+          "id": "diode",
+          "name": "1N4001 diode",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 20.0,
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 1.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the left (30 mm clear)"
+          }
+        },
+        {
+          "id": "data_resistor",
+          "name": "330 ohm resistor",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": "open",
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 1.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the left (open)"
+          }
+        },
+        {
+          "id": "light_lead",
+          "name": "USB-A plug to two bare wires, 5 V power lead",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 3.0,
+              "-x": 5.0,
+              "+y": "open",
+              "-y": 30.0,
+              "+z": 16.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the back (open)"
+          }
+        },
+        {
+          "id": "weight",
+          "name": "Steel disc, 59 mm across and 5 mm thick",
+          "status": "clash",
+          "overlap_pct": 8.2,
+          "message": "About 8% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "usb_supply",
+          "name": "Two-port 5 V USB supply",
+          "status": "not_placed",
+          "overlap_pct": 0.0,
+          "message": "Not placed in the design yet, so its fit isn't checked."
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+          "USB-C cable with right-angle plug",
+          "Double-sided foam tape pad, 30 mm square",
+          "Small ESP32-C3 board",
+          "5 V addressable LED ring, 66 mm outside",
+          "Resettable fuse, 0.5 A hold",
+          "1N4001 diode",
+          "330 ohm resistor",
+          "USB-A plug to two bare wires, 5 V power lead",
+          "Steel disc, 59 mm across and 5 mm thick",
+          "Two-port 5 V USB supply"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+        "USB-C cable with right-angle plug",
+        "Double-sided foam tape pad, 30 mm square",
+        "Small ESP32-C3 board",
+        "5 V addressable LED ring, 66 mm outside",
+        "Resettable fuse, 0.5 A hold",
+        "1N4001 diode",
+        "330 ohm resistor",
+        "USB-A plug to two bare wires, 5 V power lead",
+        "Steel disc, 59 mm across and 5 mm thick",
+        "Two-port 5 V USB supply"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build Tempo",
+    "time_estimate": null,
+    "tools_needed": [
+      "3D printer",
+      "Calipers",
+      "Soldering iron and solder",
+      "Wire strippers and cutters",
+      "Multimeter",
+      "Small screwdriver to fit your M3 screws",
+      "Computer and USB-C data cable",
+      "Heat-shrink tubing and a heat source",
+      "Insulating tape",
+      "Double-sided foam tape",
+      "Glue suited to your filament"
+    ],
+    "printed_parts": [
+      {
+        "name": "collar",
+        "quantity": 1,
+        "note": "The same collar as Orbit. Holds the dial."
+      },
+      {
+        "name": "tall_base",
+        "quantity": 1,
+        "note": "The foot, LED shelf and four posts."
+      },
+      {
+        "name": "diffuser",
+        "quantity": 1,
+        "note": "The glowing wall. Use a filament that lets light through, and print it upright."
+      },
+      {
+        "name": "raised_marks",
+        "quantity": 1,
+        "note": "The strip of tide lines. Print it flat."
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+        "quantity": 1
+      },
+      {
+        "name": "Small ESP32-C3 board",
+        "quantity": 1
+      },
+      {
+        "name": "5 V addressable LED ring, 66 mm outside, hole under 60 mm",
+        "quantity": 1
+      },
+      {
+        "name": "Resettable fuse, 0.5 A hold",
+        "quantity": 1
+      },
+      {
+        "name": "1N4001 diode",
+        "quantity": 1
+      },
+      {
+        "name": "330 ohm resistor",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C cable with right-angle plug",
+        "quantity": 1
+      },
+      {
+        "name": "USB-A plug to two bare wires, 5 V power lead",
+        "quantity": 1
+      },
+      {
+        "name": "Two-port 5 V USB supply",
+        "quantity": 1
+      },
+      {
+        "name": "Steel disc, 59 mm across and 5 mm thick",
+        "quantity": 1
+      },
+      {
+        "name": "M3 x 10 mm countersunk screw",
+        "quantity": 4
+      },
+      {
+        "name": "M3 hex nut",
+        "quantity": 4
+      },
+      {
+        "name": "Double-sided foam tape pad, 30 mm square",
+        "quantity": 1
+      },
+      {
+        "name": "Thin stranded hook-up wire, short lengths",
+        "quantity": 3
+      },
+      {
+        "name": "Foot ring printed in TPU from Orbit's tpu_ring file",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Measure the bought parts",
+        "detail": "Measure the dial's width, height and turning part, then the LED ring and the steel disc. Find the dial's USB-C port and measure your right-angle plug. Enter these sizes in the design settings before you print.",
+        "caution": "The design's sizes for these parts are published or assumed, not measured. The ring's hole must be less than 60 mm across to rest on its shelf.",
+        "action": "check",
+        "components": [
+          "dial",
+          "led_ring",
+          "weight",
+          "dial_cable",
+          "light_mcu"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the four parts",
+        "detail": "Print the collar, tall_base, diffuser and raised_marks. Try the dial in the collar and the LED ring on its shelf, then take them out again. Clear any stray plastic from the nut slots and the back channel.",
+        "caution": "Let the parts cool before you remove them. The glowing wall is thin, so handle it gently.",
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Load the firmware",
+        "detail": "Check the pins in board.h against the drawings for your boards. Set the LED current limit below the fuse's hold rating. Connect each board to the computer on its own and load its program.",
+        "caution": "Do this before any soldering. If an upload to the dial finds a plain ESP32, flip the USB-C plug over.",
+        "action": "flash",
+        "components": [
+          "dial",
+          "light_mcu"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Load the weighted foot",
+        "detail": "Press Orbit's TPU foot ring into the groove under the tall_base. Tape the steel disc into the pocket and cover its top with insulating tape. Slide one M3 nut into the slot in each post, working from the middle outwards.",
+        "caution": "Cover all of the bare steel. The LED ring's solder pads sit just above it. A little tape stops the nuts sliding out.",
+        "action": "insert",
+        "components": [
+          "weight"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Lay in the power lead",
+        "detail": "Strip the outer jacket so the two inner wires can reach well above the posts, with some slack. Lay the lead in the back channel, with the jacket ending at the edge of the steel pocket. Glue the jacket down so a tug can't reach the joints.",
+        "caution": "Keep the lead unplugged. Only the two thin wires fit between the steel and the LED ring.",
+        "action": "place",
+        "components": [
+          "light_lead"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the light circuit",
+        "detail": "Use a meter to find the 5 V and ground wires, then unplug the lead. Slide heat-shrink onto each wire, pass the wires up through the LED ring's hole and solder every connection listed here. The diode's striped end goes towards the ring, and the data wire goes to the ring's input pad.",
+        "caution": "Solder with the power unplugged, over a heatproof mat and away from the plastic. Cover every bare joint, then check that 5 V and ground aren't touching.",
+        "action": "solder",
+        "components": [
+          "light_lead",
+          "light_mcu",
+          "fuse",
+          "diode",
+          "data_resistor",
+          "led_ring"
+        ],
+        "wires": [
+          "light_lead.5V->light_mcu.5V",
+          "light_lead.GND->light_mcu.GND",
+          "light_lead.5V->fuse.1",
+          "fuse.2->diode.A",
+          "diode.K->led_ring.5V",
+          "light_lead.GND->led_ring.GND",
+          "light_mcu.GPIO4->data_resistor.1",
+          "data_resistor.2->led_ring.DIN"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Seat the LED ring",
+        "detail": "Lower the ring between the posts, with its LEDs facing up. Rest it flat on the shelf inside the small lip. Gather the wires in the middle.",
+        "caution": "Don't force it. If it catches, measure the ring again and look for a trapped wire.",
+        "action": "place",
+        "components": [
+          "led_ring"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Test before closing",
+        "detail": "Rest the dial and the light board on a dry, non-metal surface. Plug both leads into the USB supply. Set a short time, tap to start and check that the ring lights and dims.",
+        "caution": "Unplug at once if anything gets hot or smells. Never use the light board's own USB port while its power lead is plugged in.",
+        "action": "test",
+        "components": [
+          "usb_supply",
+          "dial_cable",
+          "dial",
+          "light_lead",
+          "light_mcu",
+          "led_ring"
+        ],
+        "wires": [
+          "usb_supply.P1_5V->dial_cable.5V",
+          "usb_supply.P1_GND->dial_cable.GND",
+          "dial_cable.5V->dial.USB_5V",
+          "dial_cable.GND->dial.USB_GND",
+          "usb_supply.P2_5V->light_lead.5V",
+          "usb_supply.P2_GND->light_lead.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Lower the glowing wall",
+        "detail": "Unplug both leads and set the dial aside. Hold the wires and light board in the middle, then lower the diffuser over the posts with its narrow end down. Line up the four gaps in its rim with the posts and let it settle into the foot.",
+        "caution": "Make sure the power lead lies under the wall and isn't pinched.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3
+        ]
+      },
+      {
+        "title": "Glue on the tide marks",
+        "detail": "Glue the flat back of raised_marks to the front of the wall, opposite the cable channel. The widest wavy line goes at the top. Hold it until the glue grips.",
+        "caution": "Use only a little glue. Extra glue will show when the wall is lit.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          4
+        ]
+      },
+      {
+        "title": "Tape up the light board",
+        "detail": "Use foam tape to fix the light board to the middle of the collar's underside. Tape the fuse, diode and resistor beside it. Keep them all close to the centre, away from the screw holes.",
+        "caution": "Check that no bare metal can touch another part.",
+        "action": "place",
+        "components": [
+          "light_mcu",
+          "fuse",
+          "diode",
+          "data_resistor"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Close the body",
+        "detail": "Fold the spare wire into the middle and lower the collar onto the posts, with its large gap at the back. Put in the four M3 x 10 screws and turn each one a little at a time. Stop when the collar sits flat.",
+        "caution": "Don't overtighten. Check that no wire is caught between the collar and a post.",
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Fit the dial",
+        "detail": "Stick the foam pad into the round recess in the collar. Turn the dial so its USB-C port faces the gap at the back, then press it down by its still lower part. Push in the right-angle plug.",
+        "caution": "Check the direction before you press, because the tape grips quickly. The dial covers the screws, so this comes last.",
+        "action": "place",
+        "components": [
+          "foam_pad",
+          "dial",
+          "dial_cable"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Switch on Tempo",
+        "detail": "Plug both leads into the USB supply. Turn the dial and feel for a pulse at each minute, then tap the screen to start. Watch the arc shrink and the glow fade, and wait for the vibration at the end.",
+        "caution": "Stay with it for the first full run, and unplug it if any part feels hot.",
+        "action": "test",
+        "components": [
+          "usb_supply",
+          "dial",
+          "light_mcu",
+          "led_ring"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798834450
+  }
+}

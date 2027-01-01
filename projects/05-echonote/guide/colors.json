@@ -1,0 +1,45 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Marked Page",
+      "why": "Warm and bookish with one confident coral corner, for anyone who keeps a notebook close and wants the fold to beg for a thumb.",
+      "colors": {
+        "front_shell": "#f3ead7",
+        "back_shell": "#1f3a5f",
+        "record_button": "#f0563f",
+        "light_pipe": "#fbfaf5"
+      }
+    },
+    {
+      "name": "Night Garden",
+      "why": "Deep, lush and a little mysterious, for evening thinkers and a bedside table.",
+      "colors": {
+        "front_shell": "#17493f",
+        "back_shell": "#e9dfc8",
+        "record_button": "#f2b632",
+        "light_pipe": "#fdf8e8"
+      }
+    },
+    {
+      "name": "Quiet Linen",
+      "why": "Calm, soft and unhurried, for a tidy desk or a slow morning journal.",
+      "colors": {
+        "front_shell": "#ebe5da",
+        "back_shell": "#b9a78f",
+        "record_button": "#6f8a74",
+        "light_pipe": "#ffffff"
+      }
+    },
+    {
+      "name": "Seaside Postcard",
+      "why": "Bright, sunny and playful, for travelers and students who catch ideas on the move.",
+      "colors": {
+        "front_shell": "#63b5d1",
+        "back_shell": "#f7f1e3",
+        "record_button": "#d93a2b",
+        "light_pipe": "#fafcfc"
+      }
+    }
+  ]
+}

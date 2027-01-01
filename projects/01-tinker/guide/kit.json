@@ -1,0 +1,564 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Hold its paw to talk. Let go to stop.",
+    "subhead": "Tinker Pocket Pet is a small AI companion with an animated face and a paw you squeeze to speak, for makers who want to build their own.",
+    "problem": "You're talking in the kitchen, and there's a voice gadget on the shelf. Is it listening right now? You glance at it, and it gives you nothing back.",
+    "what": "Tinker Pocket Pet is a palm-sized creature with a bright touchscreen face and one paw that sticks out of its side. The paw is the talk button. Holding hands means it's listening, and letting go means it has stopped, so the rule is something you can feel.",
+    "how": "Plug it in and its face appears. Squeeze the paw, say what's on your mind, then let go. Its face turns thoughtful while your words go to the server you chose, and then it plays the reply.",
+    "world": "The things that listen to us should be easy to understand, even for a child or a guest. When the design is open, anyone can see how the paw works, change it and share a better one. A classroom could build a whole family of them, each with its own face.",
+    "who": "It's for makers who enjoy printing, putting together and customizing their own things, and it isn't for anyone who wants a finished gadget out of the box.",
+    "pains": [
+      {
+        "pain": "You can't tell when it's listening.",
+        "fix": "It is designed to record only while you hold the paw, with a sign on the screen the whole time."
+      },
+      {
+        "pain": "Talking to a blank box feels cold.",
+        "fix": "Four faces show idle, listening, thinking and happy, and the pet is designed to react when you touch, shake or lift it."
+      },
+      {
+        "pain": "It looks like everybody else's.",
+        "fix": "Choose from three shells and four paws, put a name on the wristband and swap in faces you drew."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it really not listening when I let go?",
+        "a": "That's the rule it is designed around: it records only while the paw is held, and it keeps no audio by default. Your words do go to the server you set up, so choose one you trust. A tight squeeze in a bag could also press the paw, which is why raised guards stand on both sides of it."
+      },
+      {
+        "q": "Can I carry it around without a cable?",
+        "a": "Not in this version. It runs on USB-C power and has no space for a battery. A battery is planned as an add-on, and it needs its own safe space inside the body first."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Nobody has built one. The board's exact size and button position still need measuring, the program isn't written, and we don't know how the paw will feel, how warm the body will get or how fast replies will come. The key sizes are settings, so you can adjust the fit before you print."
+      }
+    ],
+    "film": {
+      "hook": "How do you know when it's listening?",
+      "turn": "What if you had to hold its hand?",
+      "reveal": "A small AI companion with a squeezable paw",
+      "inside": "One ready-made board with touchscreen, motion sensor and sound",
+      "build": "Print it, name it, change its shell",
+      "promise": "Hold its paw. It listens.",
+      "front": "+z"
+    },
+    "works": [
+      {
+        "say": "Pick it up, and its face reacts.",
+        "moves": [
+          {
+            "what": "everything",
+            "do": "slide",
+            "axis": "z",
+            "how": "return",
+            "amount": 10.0,
+            "color": ""
+          },
+          {
+            "what": "board",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.4,
+            "color": "#ffd27a"
+          }
+        ]
+      },
+      {
+        "say": "Squeeze the paw, and it listens.",
+        "moves": [
+          {
+            "what": "button_cap",
+            "do": "press",
+            "axis": "x",
+            "how": "go",
+            "amount": -0.8,
+            "color": ""
+          },
+          {
+            "what": "board",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.8,
+            "color": "#ff5a4f"
+          }
+        ]
+      },
+      {
+        "say": "Let go. It stops recording and starts thinking.",
+        "moves": [
+          {
+            "what": "button_cap",
+            "do": "press",
+            "axis": "x",
+            "how": "go",
+            "amount": 0.8,
+            "color": ""
+          },
+          {
+            "what": "board",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.5,
+            "color": "#6aa8ff"
+          }
+        ]
+      },
+      {
+        "say": "The reply plays, with a happy face.",
+        "moves": [
+          {
+            "what": "board",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.8,
+            "color": "#7be495"
+          }
+        ]
+      },
+      {
+        "say": "Want a new look? The shell slides off.",
+        "moves": [
+          {
+            "what": "shell_creature",
+            "do": "slide",
+            "axis": "z",
+            "how": "return",
+            "amount": -25.0,
+            "color": ""
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "One ready-made board does everything electronic: screen, touch, motion sensing, audio and Wi-Fi control. A USB-C cable powers it. There is nothing to solder. The paw is purely mechanical: squeezing it presses the board's own BOOT side button. The M2.5 screws and inserts are listed in the build guide.",
+    "board": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+    "power": {
+      "source": "USB-C cable from a USB power supply or computer",
+      "voltage": "5 V DC from USB",
+      "notes": "This version runs on USB only and has no battery bay. The board has an MX1.25 2-pin connector for a 3.7 V lithium battery, but leave it empty here. No cited current rating was found for the board, so the load has not been added up.",
+      "rails": []
+    },
+    "components": [
+      {
+        "id": "board",
+        "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+        "role": "The whole pet in one module: 1.8-inch 368 x 448 touch screen, processor, motion sensor, audio codec, BOOT and PWR side buttons and USB-C port. The screen faces the window and the BOOT button sits under the paw.",
+        "quantity": 1,
+        "size_mm": [
+          37.6,
+          45.2,
+          13.0
+        ],
+        "position_mm": [
+          0,
+          0,
+          11.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+          "size_mm": [
+            37.6,
+            45.2,
+            13.0
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb_cable",
+        "name": "USB-C cable (data and power)",
+        "role": "Powers the pet and loads its program. The box shows the plug's moulded grip, which sticks out of the USB end on purpose.",
+        "quantity": 1,
+        "size_mm": [
+          12.0,
+          25.0,
+          6.5
+        ],
+        "position_mm": [
+          0,
+          -35.3,
+          9.7
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C cable (data and power)",
+          "size_mm": [
+            12.0,
+            25.0,
+            6.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "usb_cable.VBUS",
+        "to": "board.VBUS",
+        "signal": "5V",
+        "note": "Made by plugging in the USB-C plug"
+      },
+      {
+        "from": "usb_cable.GND",
+        "to": "board.GND",
+        "signal": "GND",
+        "note": "Made by the same plug"
+      },
+      {
+        "from": "usb_cable.D+",
+        "to": "board.D+",
+        "signal": "USB D+",
+        "note": "Used for loading the program and reading logs"
+      },
+      {
+        "from": "usb_cable.D-",
+        "to": "board.D-",
+        "signal": "USB D-",
+        "note": "Used for loading the program and reading logs"
+      }
+    ],
+    "cautions": [
+      "The firmware and board.h are not written yet, so the wiring has not been checked against a program.",
+      "Measure your board before printing. Its outline, thickness, USB-C position and BOOT button position are all unconfirmed.",
+      "Check the label on the back of the board. V1 uses the SH8601 and FT3168 chips, and V2 uses the CO5300 and CST820. The firmware must match.",
+      "Do not fit a battery in this version. It has no battery bay, and a pouch must never sit near screw tips or ribs.",
+      "Holding BOOT at power-on starts download mode, so do not squeeze the paw while plugging in.",
+      "Check that your board includes a speaker before relying on spoken replies. The sources found do not confirm the speaker's size or position.",
+      "The USB plug's moulded grip must fit an opening of 13.5 x 7.4 mm. Measure your cable."
+    ],
+    "version": 1,
+    "written_at": 1798834502,
+    "fit": {
+      "components": [
+        {
+          "id": "board",
+          "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": "open",
+              "-z": 3.0
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the top (open); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "usb_cable",
+          "name": "USB-C cable (data and power)",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 1.0,
+              "-x": 1.0,
+              "+y": 30.0,
+              "-y": "open",
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 2,
+            "message": "Room to get it in from the front (open); tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+          "USB-C cable (data and power)"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+        "USB-C cable (data and power)"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build your Tinker Pocket Pet (USB version)",
+    "time_estimate": "About 1–2 hours of hands-on work, plus printing (an estimate; nobody has built it yet)",
+    "tools_needed": [
+      "3D printer that can print PETG and TPU",
+      "Calipers",
+      "Soldering iron with a heat-set insert tip",
+      "Screwdriver to fit your M2.5 screws",
+      "Computer with a USB port"
+    ],
+    "printed_parts": [
+      {
+        "name": "inner_frame",
+        "quantity": 1,
+        "note": "Piece 1. PETG. Holds the board and the paw's spring arm."
+      },
+      {
+        "name": "front_faceplate",
+        "quantity": 1,
+        "note": "Piece 2. PETG, printed face down. Print this one first."
+      },
+      {
+        "name": "button_cap",
+        "quantity": 1,
+        "note": "Piece 3. PETG. The paw and its spring arm, in one piece."
+      },
+      {
+        "name": "bumper",
+        "quantity": 1,
+        "note": "Piece 4. TPU. Includes the paw guards and lanyard loop."
+      },
+      {
+        "name": "shell_creature",
+        "quantity": 1,
+        "note": "Piece 5. PETG. The shell shown in this guide."
+      },
+      {
+        "name": "shell_round",
+        "quantity": 1,
+        "note": "Optional swap for the creature shell."
+      },
+      {
+        "name": "shell_square",
+        "quantity": 1,
+        "note": "Optional swap for the creature shell."
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C cable (data and power)",
+        "quantity": 1
+      },
+      {
+        "name": "M2.5 heat-set insert, 4 mm long",
+        "quantity": 4
+      },
+      {
+        "name": "M2.5 x 12 mm screw, head under 5.2 mm wide",
+        "quantity": 4
+      },
+      {
+        "name": "PETG filament",
+        "quantity": 1
+      },
+      {
+        "name": "TPU filament",
+        "quantity": 1
+      },
+      {
+        "name": "Lanyard (optional)",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure the parts",
+        "detail": "Lay out every bought part and read the V1 or V2 label on the back of the board. Measure the board's length, width, thickness, lit screen, USB-C port and BOOT button, then enter them in the design's Fit settings. Look up the hole size for your inserts too.",
+        "caution": "The default board sizes are unconfirmed. Don't print until you have entered your own.",
+        "action": "check",
+        "components": [
+          "board",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the faceplate first",
+        "detail": "Print only the front_faceplate, face down. Lower it over the screen and check that the glass seats without force and the whole lit area shows. Adjust the Fit settings and reprint if it doesn't.",
+        "caution": "Never press the glass into a tight faceplate.",
+        "action": "print",
+        "components": [
+          "board"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the other pieces",
+        "detail": "Print the inner_frame, button_cap and shell_creature in PETG, and the bumper in TPU. Clear any strings from the board pocket, the paw channel and the screw holes.",
+        "caution": null,
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Set the four inserts",
+        "detail": "Put the faceplate face down on a soft, heat-safe surface. Use the hot iron to ease one M2.5 insert into each corner hole until it sits level with the surface. Let the plastic cool.",
+        "caution": "The iron and inserts are hot enough to burn. Stop when the insert is level, because the front of the hole is thin.",
+        "action": "insert",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Lower in the board",
+        "detail": "Hold the inner_frame with its open pocket facing up. Lower the board in, screen up, with its USB-C port at the frame's USB opening and its BOOT button facing the small window in the paw side.",
+        "caution": "If BOOT isn't on the paw side or doesn't line up with the window, stop and correct the design settings. Don't connect a battery.",
+        "action": "place",
+        "components": [
+          "board"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Lay in the paw",
+        "detail": "Lower the button_cap into the channel on the frame's side. Its round foot sits over the corner screw hole nearest the USB end, and its small nub points at the BOOT button. Squeeze gently to check that it moves and springs back.",
+        "caution": "The nub should not touch the button at rest.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3
+        ]
+      },
+      {
+        "title": "Plug in the USB cable",
+        "detail": "Keep the frame flat with the screen up. Push the USB-C plug through the frame's opening and into the board, then connect the other end to your computer. This one plug makes every connection.",
+        "caution": "Don't squeeze the paw while plugging in, unless you want the board's download mode.",
+        "action": "wire",
+        "components": [
+          "board",
+          "usb_cable"
+        ],
+        "wires": [
+          "usb_cable.VBUS->board.VBUS",
+          "usb_cable.GND->board.GND",
+          "usb_cable.D+->board.D+",
+          "usb_cable.D-->board.D-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Load the firmware",
+        "detail": "Load the build that matches your board, V1 or V2. If the computer can't find the board, unplug it, hold BOOT and plug it in again to enter download mode.",
+        "caution": "The pet's firmware isn't written yet. Until it is, you can build the body but not bring the pet to life.",
+        "action": "flash",
+        "components": [
+          "board",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Test before closing",
+        "detail": "With the firmware loaded, check the face, the touch response and the reaction to a gentle tilt. Hold the paw and look for the recording sign, then let go and check that it disappears. Unplug the cable when you're done.",
+        "caution": "The board is still loose, so keep one hand on it. Unplug at once if anything smells or feels hot.",
+        "action": "test",
+        "components": [
+          "board",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Slip on the bumper",
+        "detail": "Slide the bumper onto the faceplate from behind until it rests against the front rim. Line up its gap with the USB end and its two guards with the paw side.",
+        "caution": "Do this now. The bumper can't pass over the paw later.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          4
+        ]
+      },
+      {
+        "title": "Fit the faceplate",
+        "detail": "Wipe the glass, then lower the faceplate and bumper onto the frame. Match the USB end, and let the paw sit between its two guards. The faceplate should rest flat on the frame all the way round.",
+        "caution": "If there's a gap, don't force it. Check the board thickness setting.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Drive the four screws",
+        "detail": "Hold the two halves together and turn them over onto a soft cloth. Drive the four M2.5 x 12 mm screws in from the back, a little at a time and corner to corner. One of them also passes through the paw's foot.",
+        "caution": "Stop when snug. Longer screws could push through the front.",
+        "action": "fasten",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Snap on the shell",
+        "detail": "Slide the shell_creature on from behind, with its ears at the end away from USB and its side slot over the paw's wrist. Press evenly until both sides click. Squeeze the paw to check that it still moves freely.",
+        "caution": null,
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          5
+        ]
+      },
+      {
+        "title": "Power it on",
+        "detail": "Plug the USB cable back in without touching the paw, and wait for the face. Hold the paw, say hello and let go. Without a voice server, the faces, touch and motion are still meant to work.",
+        "caution": "Stay with it for the first hour and unplug it if it gets uncomfortably warm. Its surface heat hasn't been measured.",
+        "action": "test",
+        "components": [
+          "board",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798834502
+  }
+}

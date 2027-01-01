@@ -1,0 +1,57 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Midnight Maze",
+      "why": "Deep blue and warm cream make the game mask glow like a storybook cover, for makers who want strangers to ask what it is.",
+      "colors": {
+        "front_shell": "#1f2f55",
+        "back_shell": "#1f2f55",
+        "faceplate": "#f26b4a",
+        "dpad": "#f5ecd9",
+        "face_buttons": "#f5ecd9",
+        "shoulder_buttons": "#f5ecd9",
+        "battery_bay": "#f5ecd9"
+      }
+    },
+    {
+      "name": "Quiet Porcelain",
+      "why": "Calm and soft, with pale stone, warm white and muted sage, for a tidy desk or a bedside shelf.",
+      "colors": {
+        "front_shell": "#d3c8b6",
+        "back_shell": "#d3c8b6",
+        "faceplate": "#f6f2e9",
+        "dpad": "#6f8a74",
+        "face_buttons": "#6f8a74",
+        "shoulder_buttons": "#6f8a74",
+        "battery_bay": "#f6f2e9"
+      }
+    },
+    {
+      "name": "Greenhouse Arcade",
+      "why": "Lush and playful, with forest green, pale mint and ripe yellow controls, for sunny rooms and weekend players.",
+      "colors": {
+        "front_shell": "#17594a",
+        "back_shell": "#17594a",
+        "faceplate": "#bfe0cc",
+        "dpad": "#f5b82e",
+        "face_buttons": "#f5b82e",
+        "shoulder_buttons": "#f5b82e",
+        "battery_bay": "#bfe0cc"
+      }
+    },
+    {
+      "name": "Velvet Theater",
+      "why": "Dramatic and grown-up, with burgundy, blush and near-black controls, for evening play and a collector's shelf.",
+      "colors": {
+        "front_shell": "#6b1f33",
+        "back_shell": "#6b1f33",
+        "faceplate": "#efc4b8",
+        "dpad": "#241c20",
+        "face_buttons": "#241c20",
+        "shoulder_buttons": "#efc4b8",
+        "battery_bay": "#efc4b8"
+      }
+    }
+  ]
+}

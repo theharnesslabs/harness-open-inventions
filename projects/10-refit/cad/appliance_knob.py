@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: CERN-OHL-P-2.0
 # ReFit: Appliance Knob (works with the ReFit Fit Key)
 # Designed by Tinker AI (Harness Labs).
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 import cadquery as cq
 import math
 

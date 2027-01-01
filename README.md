@@ -46,7 +46,7 @@ make firmware PROJECT=02-orbit                # test and build a project's firmw
 | `UNKNOWNS.md` | What nobody has measured or confirmed yet |
 | `cad/` | The parts, as programs you can change |
 | `firmware/` | The program for the board, with tests |
-| `guide/` | Drawings and build steps |
+| `guide/` | The press release, recommended colors, wiring plan, drawings and build steps |
 | `runs/` | A record of every Tinker AI run, failures included: cost, checks, and who decided what |
 
 ## Who made what

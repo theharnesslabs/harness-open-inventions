@@ -1,0 +1,1037 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Turn the music down without losing your thought",
+    "subhead": "Orbit is a weighted desk dial for music, lights and AI apps, made for people who want their first electronics build to be one they use every day.",
+    "problem": "You're deep in a sentence and the song gets loud. You look up, hunt for the right window, find the slider and drag it. The music is quieter now, but the sentence is gone.",
+    "what": "Orbit is a round touch screen with a turning ring, set in a heavy, tilted base. Around it runs a shoreline you can feel: twin bumps at the front for play, a hill on the right for next, a dip on the left for previous. It's a dial designed to be read with your fingertips.",
+    "how": "Rest your hand on Orbit and turn the ring to change the volume. Feel for a landmark and tap the glass beside it to play, skip or go back. Swipe to move between Music, Light and AI, each with its own color and buzz.",
+    "world": "A tool you built is a tool you can change. Every shape and setting in Orbit is open, so one person can carve sharper peaks while another moves the landmarks to suit their hand. When many people can do that, the things on our desks start to fit us.",
+    "who": "Orbit is for beginners with access to a 3D printer who want a useful first build, and it isn't for anyone who wants a finished product out of the box or a smart home hub.",
+    "pains": [
+      {
+        "pain": "A tiny change steals your attention",
+        "fix": "Volume lives on a real ring beside your hand, so you turn it and carry on."
+      },
+      {
+        "pain": "Touch screens make you look down",
+        "fix": "Raised and dipped landmarks on the rim guide your finger to play, next and previous."
+      },
+      {
+        "pain": "First electronics projects often end in a drawer",
+        "fix": "The electronics come as one finished module, so you print three parts, add steel, and end up with something for your desk."
+      }
+    ],
+    "faq": [
+      {
+        "q": "I've never built anything electronic. Can I make this?",
+        "a": "That's who it's designed for. The screen, ring, vibration and Bluetooth arrive in one module, and a USB-C cable is the only connection. You will need a soldering iron to press four small metal threads into the base, and some care while it's hot."
+      },
+      {
+        "q": "Do I need to install an app?",
+        "a": "Not for music. Orbit is designed to pair over Bluetooth as a media controller, so Music mode needs no companion app. Light and AI modes can do more, and may need software on your computer."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Nobody has built Orbit yet. We still need to measure the module, confirm where its USB-C port sits, weigh the finished dial and check that Bluetooth stays strong above the steel. We also need to learn whether the landmarks truly guide a finger without a glance."
+      }
+    ],
+    "film": {
+      "hook": "Lost your place just to turn the music down?",
+      "turn": "What if your hand already knew the way?",
+      "reveal": "A weighted desk dial you find by touch",
+      "inside": "A touch screen, a turning ring and solid steel",
+      "build": "Print it, screw it together, make it yours",
+      "promise": "Eyes on your work. Hand on Orbit.",
+      "front": "-y"
+    },
+    "works": [
+      {
+        "say": "Plug it in and the screen wakes",
+        "moves": [
+          {
+            "what": "knob",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.6,
+            "color": "#ffb45c"
+          }
+        ]
+      },
+      {
+        "say": "Turn the ring to change the volume",
+        "moves": [
+          {
+            "what": "knob",
+            "do": "spin",
+            "axis": "z",
+            "how": "go",
+            "amount": 30.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Tap beside a landmark and feel a small buzz",
+        "moves": [
+          {
+            "what": "knob",
+            "do": "shake",
+            "axis": "x",
+            "how": "return",
+            "amount": 0.4,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Swipe, and a new mode brings its own color",
+        "moves": [
+          {
+            "what": "knob",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.7,
+            "color": "#5cc8ff"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "Orbit has one electronic part: a ready-made knob module with the screen, touch, turning ring, vibration and Bluetooth chip already inside. One right-angle USB-C cable brings 5 V power and programming. There is nothing to solder onto the board. The steel, foam pad, inserts and screws are listed here so you can see where they sit.",
+    "board": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+    "power": {
+      "source": "A computer's USB port, through the right-angle USB-C cable",
+      "voltage": "5 V DC",
+      "notes": "The module takes 5 V from its USB-C port. No cited source gives its current draw or the rating of your USB port, so no power budget has been added up. There is no battery.",
+      "rails": []
+    },
+    "components": [
+      {
+        "id": "knob",
+        "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+        "role": "The whole dial: round touch screen, turning ring, vibration and Bluetooth. It sits in the collar, leaning 15 degrees towards you. The box is its untilted published size.",
+        "quantity": 1,
+        "size_mm": [
+          66,
+          66,
+          22
+        ],
+        "position_mm": [
+          0,
+          -3.5,
+          28.8
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+          "size_mm": [
+            66,
+            66,
+            22
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "cable",
+        "name": "Right-angle USB-C cable",
+        "role": "Brings power and programs the dial. The box shows only the plug, which sticks out through the opening at the back.",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          12,
+          7
+        ],
+        "position_mm": [
+          0,
+          36.1,
+          31.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Right-angle USB-C cable",
+          "size_mm": [
+            12,
+            12,
+            7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb_source",
+        "name": "Computer USB port (you already have this)",
+        "role": "5 V supply and programming link, outside the body",
+        "quantity": 1,
+        "size_mm": [
+          15,
+          15,
+          8
+        ],
+        "position_mm": null,
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Computer USB port (you already have this)",
+          "size_mm": [
+            15,
+            15,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "steel",
+        "name": "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+        "role": "The weight. It lies in the tilted 60 mm pocket, trapped under the collar. The box is its untilted size.",
+        "quantity": 1,
+        "size_mm": [
+          59,
+          59,
+          5
+        ],
+        "position_mm": [
+          0,
+          0.7,
+          12.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+          "size_mm": [
+            59,
+            59,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "pad",
+        "name": "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+        "role": "Holds the module in the collar. Shown squashed to the recess depth.",
+        "quantity": 1,
+        "size_mm": [
+          43,
+          43,
+          0.8
+        ],
+        "position_mm": [
+          0,
+          -0.6,
+          17.8
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+          "size_mm": [
+            43,
+            43,
+            0.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "insert_br",
+        "name": "M3 heat-set insert",
+        "role": "Back right screw thread in the base",
+        "quantity": 1,
+        "size_mm": [
+          4,
+          4,
+          5
+        ],
+        "position_mm": [
+          29.2,
+          20.4,
+          18.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3 heat-set insert",
+          "size_mm": [
+            4,
+            4,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "insert_bl",
+        "name": "M3 heat-set insert",
+        "role": "Back left screw thread in the base",
+        "quantity": 1,
+        "size_mm": [
+          4,
+          4,
+          5
+        ],
+        "position_mm": [
+          -29.2,
+          20.4,
+          18.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3 heat-set insert",
+          "size_mm": [
+            4,
+            4,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "insert_fl",
+        "name": "M3 heat-set insert",
+        "role": "Front left screw thread in the base",
+        "quantity": 1,
+        "size_mm": [
+          4,
+          4,
+          5
+        ],
+        "position_mm": [
+          -29.2,
+          -19.1,
+          7.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3 heat-set insert",
+          "size_mm": [
+            4,
+            4,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "insert_fr",
+        "name": "M3 heat-set insert",
+        "role": "Front right screw thread in the base",
+        "quantity": 1,
+        "size_mm": [
+          4,
+          4,
+          5
+        ],
+        "position_mm": [
+          29.2,
+          -19.1,
+          7.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3 heat-set insert",
+          "size_mm": [
+            4,
+            4,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "screw_br",
+        "name": "M3x8 countersunk screw",
+        "role": "Holds the collar down, back right. The box shows the 3 mm shank; the head is about 6 mm wide and sits in the countersink.",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          3,
+          8
+        ],
+        "position_mm": [
+          29.2,
+          20.1,
+          19.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3x8 countersunk screw",
+          "size_mm": [
+            3,
+            3,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "screw_bl",
+        "name": "M3x8 countersunk screw",
+        "role": "Holds the collar down, back left. The box shows the 3 mm shank; the head is about 6 mm wide and sits in the countersink.",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          3,
+          8
+        ],
+        "position_mm": [
+          -29.2,
+          20.1,
+          19.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3x8 countersunk screw",
+          "size_mm": [
+            3,
+            3,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "screw_fl",
+        "name": "M3x8 countersunk screw",
+        "role": "Holds the collar down, front left. The box shows the 3 mm shank; the head is about 6 mm wide and sits in the countersink.",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          3,
+          8
+        ],
+        "position_mm": [
+          -29.2,
+          -19.4,
+          9.0
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3x8 countersunk screw",
+          "size_mm": [
+            3,
+            3,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "screw_fr",
+        "name": "M3x8 countersunk screw",
+        "role": "Holds the collar down, front right. The box shows the 3 mm shank; the head is about 6 mm wide and sits in the countersink.",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          3,
+          8
+        ],
+        "position_mm": [
+          29.2,
+          -19.4,
+          9.0
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M3x8 countersunk screw",
+          "size_mm": [
+            3,
+            3,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "usb_source.VBUS",
+        "to": "cable.VBUS",
+        "signal": "5V",
+        "note": "Inside the one USB cable"
+      },
+      {
+        "from": "usb_source.GND",
+        "to": "cable.GND",
+        "signal": "GND",
+        "note": "Inside the one USB cable"
+      },
+      {
+        "from": "usb_source.D+",
+        "to": "cable.D+",
+        "signal": "USB D+",
+        "note": "Used for programming"
+      },
+      {
+        "from": "usb_source.D-",
+        "to": "cable.D-",
+        "signal": "USB D-",
+        "note": "Used for programming"
+      },
+      {
+        "from": "cable.VBUS",
+        "to": "knob.VBUS",
+        "signal": "5V",
+        "note": "Made by pushing in the USB-C plug"
+      },
+      {
+        "from": "cable.GND",
+        "to": "knob.GND",
+        "signal": "GND",
+        "note": "Made by pushing in the USB-C plug"
+      },
+      {
+        "from": "cable.D+",
+        "to": "knob.D+",
+        "signal": "USB D+",
+        "note": "Plug direction may choose which chip you reach"
+      },
+      {
+        "from": "cable.D-",
+        "to": "knob.D-",
+        "signal": "USB D-",
+        "note": "Plug direction may choose which chip you reach"
+      }
+    ],
+    "cautions": [
+      "Everything inside the module is already connected. The firmware's board.h uses: screen SCK 13, CS 14, D0-D3 15/16/17/18, reset 21, backlight 47; knob clockwise 8, anticlockwise 7; touch and vibration share SDA 11, SCL 12, at addresses 0x15 and 0x5A.",
+      "Those pins come from a third-party page that did not run them on a board. Test your module first. Touch reset is unconfirmed: the page gives both GPIO 10 and not connected, so the firmware leaves it unused.",
+      "If an upload finds a plain ESP32 instead of an ESP32-S3, flip the USB-C plug. Check that a right-angle plug still fits the opening in the direction you need.",
+      "The USB-C port position is unconfirmed. The design assumes it is on the side of the case. If yours is underneath, set usb_port_position to underside before printing.",
+      "Measure the case, the turning ring and the plug before printing. The 66 x 22 mm case size is published, not measured.",
+      "Why the fit check reports overlaps: the round module, steel and pad lean 15 degrees, but are checked as level, square boxes. Their box edges and corners cut into plastic and nearby screws that the tilted round shapes are drawn to clear. This still needs a test fit.",
+      "The screws overlap the inserts because they thread into them. The inserts touch the base because they are melted into it.",
+      "Steel close to the module may weaken Bluetooth. The antenna position is unconfirmed."
+    ],
+    "version": 1,
+    "written_at": 1798833855,
+    "fit": {
+      "components": [
+        {
+          "id": "knob",
+          "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+          "status": "clash",
+          "overlap_pct": 4.5,
+          "message": "About 4% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "cable",
+          "name": "Right-angle USB-C cable",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": "open",
+              "-y": 30.0,
+              "+z": "open",
+              "-z": 8.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the back (open)"
+          }
+        },
+        {
+          "id": "usb_source",
+          "name": "Computer USB port (you already have this)",
+          "status": "not_placed",
+          "overlap_pct": 0.0,
+          "message": "Not placed in the design yet, so its fit isn't checked."
+        },
+        {
+          "id": "steel",
+          "name": "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+          "status": "clash",
+          "overlap_pct": 49.0,
+          "message": "About 49% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "pad",
+          "name": "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+          "status": "clash",
+          "overlap_pct": 14.3,
+          "message": "About 14% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "insert_br",
+          "name": "M3 heat-set insert",
+          "status": "clash",
+          "overlap_pct": 8.2,
+          "message": "About 8% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "insert_bl",
+          "name": "M3 heat-set insert",
+          "status": "clash",
+          "overlap_pct": 7.8,
+          "message": "About 8% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "insert_fl",
+          "name": "M3 heat-set insert",
+          "status": "clash",
+          "overlap_pct": 8.2,
+          "message": "About 8% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "insert_fr",
+          "name": "M3 heat-set insert",
+          "status": "clash",
+          "overlap_pct": 8.2,
+          "message": "About 8% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "screw_br",
+          "name": "M3x8 countersunk screw",
+          "status": "clash",
+          "overlap_pct": 4.5,
+          "message": "About 4% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "screw_bl",
+          "name": "M3x8 countersunk screw",
+          "status": "clash",
+          "overlap_pct": 4.5,
+          "message": "About 4% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "screw_fl",
+          "name": "M3x8 countersunk screw",
+          "status": "clash",
+          "overlap_pct": 4.5,
+          "message": "About 4% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "screw_fr",
+          "name": "M3x8 countersunk screw",
+          "status": "clash",
+          "overlap_pct": 4.5,
+          "message": "About 4% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        }
+      ],
+      "overlaps": [
+        {
+          "a": "knob",
+          "b": "insert_br",
+          "message": "knob and insert_br overlap by about 3.2 mm."
+        },
+        {
+          "a": "knob",
+          "b": "insert_bl",
+          "message": "knob and insert_bl overlap by about 3.2 mm."
+        },
+        {
+          "a": "knob",
+          "b": "screw_br",
+          "message": "knob and screw_br overlap by about 3.0 mm."
+        },
+        {
+          "a": "knob",
+          "b": "screw_bl",
+          "message": "knob and screw_bl overlap by about 3.0 mm."
+        },
+        {
+          "a": "steel",
+          "b": "screw_fl",
+          "message": "steel and screw_fl overlap by about 1.8 mm."
+        },
+        {
+          "a": "steel",
+          "b": "screw_fr",
+          "message": "steel and screw_fr overlap by about 1.8 mm."
+        },
+        {
+          "a": "insert_br",
+          "b": "screw_br",
+          "message": "insert_br and screw_br overlap by about 3.0 mm."
+        },
+        {
+          "a": "insert_bl",
+          "b": "screw_bl",
+          "message": "insert_bl and screw_bl overlap by about 3.0 mm."
+        },
+        {
+          "a": "insert_fl",
+          "b": "screw_fl",
+          "message": "insert_fl and screw_fl overlap by about 3.0 mm."
+        },
+        {
+          "a": "insert_fr",
+          "b": "screw_fr",
+          "message": "insert_fr and screw_fr overlap by about 3.0 mm."
+        }
+      ],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+          "Right-angle USB-C cable",
+          "Computer USB port (you already have this)",
+          "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+          "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+          "M3 heat-set insert",
+          "M3 heat-set insert",
+          "M3 heat-set insert",
+          "M3 heat-set insert",
+          "M3x8 countersunk screw",
+          "M3x8 countersunk screw",
+          "M3x8 countersunk screw",
+          "M3x8 countersunk screw"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+        "Right-angle USB-C cable",
+        "Computer USB port (you already have this)",
+        "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+        "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+        "M3 heat-set insert",
+        "M3 heat-set insert",
+        "M3 heat-set insert",
+        "M3 heat-set insert",
+        "M3x8 countersunk screw",
+        "M3x8 countersunk screw",
+        "M3x8 countersunk screw",
+        "M3x8 countersunk screw"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build your Orbit",
+    "time_estimate": "Design target: under 60 minutes of hands-on building, not counting printing. Nobody has timed it yet.",
+    "tools_needed": [
+      "3D printer",
+      "Calipers",
+      "Soldering iron with a heat-set insert tip",
+      "Screwdriver that fits your M3 countersunk screws",
+      "Scissors",
+      "Computer with a USB port and Bluetooth"
+    ],
+    "printed_parts": [
+      {
+        "name": "collar",
+        "quantity": 1,
+        "note": "PETG. Print flat, with the landmarks facing up."
+      },
+      {
+        "name": "tilted_base",
+        "quantity": 1,
+        "note": "PETG. Print with the flat underside down."
+      },
+      {
+        "name": "tpu_ring",
+        "quantity": 1,
+        "note": "TPU. Print with the wide side down."
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+        "quantity": 1
+      },
+      {
+        "name": "Right-angle USB-C cable that carries data",
+        "quantity": 1
+      },
+      {
+        "name": "Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size",
+        "quantity": 1
+      },
+      {
+        "name": "Double-sided foam tape pad, 43 mm diameter x about 1 mm thick",
+        "quantity": 1
+      },
+      {
+        "name": "M3 heat-set insert, no longer than 6 mm, to suit a 4 mm hole",
+        "quantity": 4
+      },
+      {
+        "name": "M3x8 countersunk screw",
+        "quantity": 4
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure the parts",
+        "detail": "Lay out every bought part. Measure the module's width and height, the height of the part that turns, the steel and the cable plug. Find the USB-C port, then put your numbers into the design settings.",
+        "caution": "The default sizes are published values or estimates. Don't print until you have measured your own parts.",
+        "action": "check",
+        "components": [
+          "knob",
+          "cable",
+          "steel",
+          "pad",
+          "insert_br",
+          "insert_bl",
+          "insert_fl",
+          "insert_fr",
+          "screw_br",
+          "screw_bl",
+          "screw_fl",
+          "screw_fr"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Plug in the bare module",
+        "detail": "Connect the module to your computer with the USB-C cable. Keep the module on a clean, dry surface away from the steel and screws.",
+        "caution": "Push the plug in straight and don't force it.",
+        "action": "wire",
+        "components": [
+          "usb_source",
+          "cable",
+          "knob"
+        ],
+        "wires": [
+          "usb_source.VBUS->cable.VBUS",
+          "usb_source.GND->cable.GND",
+          "usb_source.D+->cable.D+",
+          "usb_source.D-->cable.D-",
+          "cable.VBUS->knob.VBUS",
+          "cable.GND->knob.GND",
+          "cable.D+->knob.D+",
+          "cable.D-->knob.D-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Load the firmware",
+        "detail": "Run the flash command from the firmware folder and wait for it to finish. If it finds a plain ESP32 instead of an ESP32-S3, flip the USB-C plug and try again. Mark which way up the plug worked.",
+        "caution": "Don't unplug the cable during the upload.",
+        "action": "flash",
+        "components": [
+          "knob"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Test the bare module",
+        "detail": "Turn the ring both ways, tap and swipe the screen, and feel for the vibration. Pair it over Bluetooth and try the volume. Then unplug it.",
+        "caution": "Fix any problem now. The module is taped down later and is harder to remove.",
+        "action": "test",
+        "components": [
+          "knob"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the three parts",
+        "detail": "Print the collar first. Rest the module in it without tape, and check that the ring turns freely and the plug fits through the back opening. Then print the base in PETG and the foot ring in TPU.",
+        "caution": "If the ring rubs, correct your measurements or raise the ring clearance, then print the collar again.",
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Press in the four inserts",
+        "detail": "Set the base on a firm surface with its sloping face up. Use the heated tip to press one insert into each of the four small holes, straight and level with the surface. Let them cool.",
+        "caution": "The iron and inserts are hot enough to burn. Work with fresh air and keep your fingers clear.",
+        "action": "insert",
+        "components": [
+          "insert_br",
+          "insert_bl",
+          "insert_fl",
+          "insert_fr"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Snap in the foot ring",
+        "detail": "Turn the cooled base over. Press the wide side of the TPU ring into the round groove, working around until it sits evenly. The narrower side should stand slightly proud.",
+        "caution": null,
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3
+        ]
+      },
+      {
+        "title": "Drop in the steel",
+        "detail": "Turn the base right way up and lower the steel into the large round pocket. It should lie flat and sit just below the sloping face. If it slides or rattles, wrap a little tape around its edge.",
+        "caution": "Steel edges can be sharp. If the steel stands above the face, use a thinner piece or change the thickness setting and reprint.",
+        "action": "place",
+        "components": [
+          "steel"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Screw down the collar",
+        "detail": "Place the collar on the base with its cable opening at the tall back. Start all four screws by hand, then tighten them a little at a time in a cross pattern. This closes the body and traps the steel.",
+        "caution": "Stop when the screws are snug. Each head must sit level with or below the collar floor.",
+        "action": "close",
+        "components": [
+          "screw_br",
+          "screw_bl",
+          "screw_fl",
+          "screw_fr"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Check the steel is trapped",
+        "detail": "Hold the body low over a soft surface, turn it upside down and shake it gently. The steel must stay in and the collar must not shift.",
+        "caution": "Don't use Orbit if the steel can move out or the collar is loose.",
+        "action": "check",
+        "components": [
+          "steel"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Stick down the foam pad",
+        "detail": "Press the foam pad into the shallow round recess in the collar floor. Leave the top backing on for now.",
+        "caution": "The pad must stand slightly above its recess, or it won't grip the module.",
+        "action": "place",
+        "components": [
+          "pad"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Seat the module",
+        "detail": "Try the module in place first, with its USB-C port facing the back opening. Lift it out, peel the backing, then lower it in straight and press for a few seconds. Turn the ring to make sure it moves freely.",
+        "caution": "Press gently and evenly on the screen. The tape grips quickly, so line up the port first.",
+        "action": "place",
+        "components": [
+          "knob"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Plug in the cable",
+        "detail": "Push the right-angle plug in through the back opening, the same way up that worked before. Lead the cable away from the ring, then connect the other end to your computer.",
+        "caution": "If the plug presses on the collar, stop. Widen the opening setting and print the collar and base again.",
+        "action": "wire",
+        "components": [
+          "cable",
+          "knob",
+          "usb_source"
+        ],
+        "wires": [
+          "usb_source.VBUS->cable.VBUS",
+          "usb_source.GND->cable.GND",
+          "usb_source.D+->cable.D+",
+          "usb_source.D-->cable.D-",
+          "cable.VBUS->knob.VBUS",
+          "cable.GND->knob.GND",
+          "cable.D+->knob.D+",
+          "cable.D-->knob.D-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Turn it on and try it",
+        "detail": "The screen should light and Orbit should reconnect over Bluetooth. Play some music, turn the ring, then find the twin bumps, hill and dip by touch and tap beside each one. Swipe to see the other modes.",
+        "caution": "Unplug it if anything smells odd or gets too hot to touch. If Bluetooth is weaker than it was in the bare test, the steel may be the cause.",
+        "action": "test",
+        "components": [
+          "knob"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798833829
+  }
+}

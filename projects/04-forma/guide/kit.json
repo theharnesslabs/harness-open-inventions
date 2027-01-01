@@ -1,0 +1,1221 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Point the light once, then get on with it",
+    "subhead": "Forma is a posable desk lamp for makers who want to print it, build it and change it themselves.",
+    "problem": "You pull the lamp over your work and let go. Slowly, it sinks. You push it back up, lose your place, and wait for it to sink again.",
+    "what": "Forma is a desk lamp with two slim arms and a wide bar of light. Its three joints look like shuffled decks of cards, and that is how they work: thin printed leaves slide between each other, and one bolt squeezes them together. The feature you notice first is the one designed to hold the lamp up.",
+    "how": "Plug in a USB-C cable and press the knob. Move the arms until the light falls where you need it, then let go. Turn the knob until the brightness feels right.",
+    "world": "A lamp shouldn't be thrown away because one joint got tired. When the design is open, people can reprint a card, lengthen an arm or make the joints chunkier. Each change can help the next person who builds one.",
+    "who": "Forma is for makers comfortable with a 3D printer and a soldering iron, and it isn't for anyone who wants a finished lamp out of a box.",
+    "pains": [
+      {
+        "pain": "The lamp droops when you let go",
+        "fix": "Each joint is a stack of thin cards clamped by one bolt, so many faces share the job of holding."
+      },
+      {
+        "pain": "A loose joint means a new lamp",
+        "fix": "Every joint is designed to be tightened with simple tools, and a worn card can be printed again."
+      },
+      {
+        "pain": "The light is never quite right",
+        "fix": "Turn the knob to dim, and press it for on or off."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not use an ordinary two-plate hinge?",
+        "a": "Two plates have one pair of faces to hold the load. Forma's five cards give each joint four, so it should need less squeeze from the bolt. The price is more small prints and a slower build."
+      },
+      {
+        "q": "Will a long arm tip it over?",
+        "a": "A steel disc of about 1 kg sits low in the base. The design calculates its balance at full reach and widens the base if the margin gets too small. A real lamp still has to pass the slope test."
+      },
+      {
+        "q": "What isn't known yet?",
+        "a": "Nobody has built Forma. We don't know how the joints wear, how much the arms sag or how warm the head gets, and the firmware still has to be written. Several bought parts also need measuring before you print."
+      }
+    ],
+    "film": {
+      "hook": "Why does your desk lamp keep drooping?",
+      "turn": "What if every joint held like shuffled cards?",
+      "reveal": "A desk lamp you print, pose and tighten.",
+      "inside": "Thin cards on one bolt. Light mounted on aluminum.",
+      "build": "Print it, bolt it together, make it yours.",
+      "promise": "Made to stay where you put it.",
+      "front": "+x"
+    },
+    "works": [
+      {
+        "say": "Press the knob. The light fades in.",
+        "moves": [
+          {
+            "what": "control_knob",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.5,
+            "color": ""
+          },
+          {
+            "what": "channel",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.6,
+            "color": "#ffe2b8"
+          }
+        ]
+      },
+      {
+        "say": "Turn it up for close work.",
+        "moves": [
+          {
+            "what": "control_knob",
+            "do": "spin",
+            "axis": "z",
+            "how": "go",
+            "amount": -90.0,
+            "color": ""
+          },
+          {
+            "what": "channel",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 1,
+            "color": "#ffe2b8"
+          }
+        ]
+      },
+      {
+        "say": "Turn it down when evening comes.",
+        "moves": [
+          {
+            "what": "control_knob",
+            "do": "spin",
+            "axis": "z",
+            "how": "go",
+            "amount": 150.0,
+            "color": ""
+          },
+          {
+            "what": "channel",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.25,
+            "color": "#ffe2b8"
+          }
+        ]
+      },
+      {
+        "say": "Press again, and the desk goes dark.",
+        "moves": [
+          {
+            "what": "control_knob",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.5,
+            "color": ""
+          },
+          {
+            "what": "channel",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.0,
+            "color": "#ffe2b8"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "USB-C brings 5 V into the base. A MOSFET board dims the LED strip, a XIAO ESP32C3 reads the knob, and one silicone wire pair runs up the arms to the light. Low voltage throughout.",
+    "board": "Seeed XIAO ESP32C3 (candidate)",
+    "power": {
+      "source": "USB-C input board from a 5 V USB-C supply",
+      "voltage": "5 V DC",
+      "notes": "The whole lamp is designed to stay within 5 W, so the light gets less than 5 W. The firmware must enforce that cap. The strip, MOSFET board, USB-C board and ESP32 draw have no confirmed ratings here, so their loads are not counted. Measure total current before closing the base.",
+      "rails": [
+        {
+          "name": "USB-C 5 V (5 W design cap)",
+          "fed_by": "",
+          "voltage_v": 5,
+          "max_ma": 1000,
+          "loads": []
+        },
+        {
+          "name": "XIAO 3V3",
+          "fed_by": "USB-C 5 V (5 W design cap)",
+          "voltage_v": 3.3,
+          "max_ma": 500,
+          "regulator": "unknown",
+          "loads": []
+        }
+      ]
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "Seeed XIAO ESP32C3",
+        "role": "Reads the knob and sets the brightness. The 21 x 17.8 mm outline is cited; the height is assumed",
+        "quantity": 1,
+        "size_mm": [
+          17.8,
+          21,
+          4.5
+        ],
+        "position_mm": [
+          51.6,
+          0,
+          35.65
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Seeed XIAO ESP32C3",
+          "size_mm": [
+            17.8,
+            21,
+            4.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "mosfet",
+        "name": "Logic-level MOSFET board",
+        "role": "Switches the LED strip on and off quickly to dim it. Sits turned 30 degrees in its corral",
+        "quantity": 1,
+        "size_mm": [
+          34,
+          17,
+          6
+        ],
+        "position_mm": [
+          -25.8,
+          -44.7,
+          32.8
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Logic-level MOSFET board",
+          "size_mm": [
+            34,
+            17,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb",
+        "name": "USB-C input board, 5 V",
+        "role": "Brings 5 V in through the back of the base",
+        "quantity": 1,
+        "size_mm": [
+          20,
+          20,
+          4.8
+        ],
+        "position_mm": [
+          -65.5,
+          0,
+          33.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C input board, 5 V",
+          "size_mm": [
+            20,
+            20,
+            4.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "diode",
+        "name": "Schottky diode, inline",
+        "role": "Sits between the 5 V input and the XIAO 5V pin, as the board maker requires",
+        "quantity": 1,
+        "size_mm": [
+          5.2,
+          2.7,
+          2.7
+        ],
+        "position_mm": [
+          32,
+          0,
+          36
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Schottky diode, inline",
+          "size_mm": [
+            5.2,
+            2.7,
+            2.7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "encoder",
+        "name": "Rotary encoder with switch (Alps EC11E15244G1)",
+        "role": "Turn to dim, press for on and off. The box is the body; its shaft rises into the knob",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          11.7,
+          4.5
+        ],
+        "position_mm": [
+          25.8,
+          44.7,
+          37.65
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Rotary encoder with switch (Alps EC11E15244G1)",
+          "size_mm": [
+            12,
+            11.7,
+            4.5
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "channel",
+        "name": "Aluminum channel and diffuser, cut to 143.9 mm",
+        "role": "Carries the LED strip, spreads its heat and softens the light",
+        "quantity": 1,
+        "size_mm": [
+          17.5,
+          143.9,
+          8
+        ],
+        "position_mm": [
+          173.65,
+          -2.5,
+          270.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Aluminum channel and diffuser, cut to 143.9 mm",
+          "size_mm": [
+            17.5,
+            143.9,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "strip",
+        "name": "5 V high-CRI LED strip",
+        "role": "The light, stuck to the aluminum inside the channel and facing down",
+        "quantity": 1,
+        "size_mm": [
+          10,
+          138,
+          2
+        ],
+        "position_mm": [
+          173.65,
+          -2.5,
+          272
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "5 V high-CRI LED strip",
+          "size_mm": [
+            10,
+            138,
+            2
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "weight",
+        "name": "Steel base weight, 120 mm disc, 12 mm thick",
+        "role": "Keeps the lamp upright and closes the underside of the base. It is round",
+        "quantity": 1,
+        "size_mm": [
+          120,
+          120,
+          12
+        ],
+        "position_mm": [
+          0,
+          0,
+          10.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Steel base weight, 120 mm disc, 12 mm thick",
+          "size_mm": [
+            120,
+            120,
+            12
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "bolt_1",
+        "name": "M5 x 25 bolt, lock nut and nylon washers",
+        "role": "Clamps the base joint. The box is the shank",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          25,
+          5
+        ],
+        "position_mm": [
+          0,
+          3.8,
+          64.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "size_mm": [
+            5,
+            25,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "bolt_2",
+        "name": "M5 x 25 bolt, lock nut and nylon washers",
+        "role": "Clamps the elbow joint. The box is the shank",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          25,
+          5
+        ],
+        "position_mm": [
+          -54.1,
+          3.8,
+          231.3
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "size_mm": [
+            5,
+            25,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "bolt_3",
+        "name": "M5 x 25 bolt, lock nut and nylon washers",
+        "role": "Clamps the head joint. The box is the shank",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          25,
+          5
+        ],
+        "position_mm": [
+          117.1,
+          3.8,
+          267.7
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "size_mm": [
+            5,
+            25,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "usb.5V",
+        "to": "mosfet.V_IN",
+        "signal": "5V",
+        "note": "Carries the LED current"
+      },
+      {
+        "from": "usb.GND",
+        "to": "mosfet.GND_IN",
+        "signal": "GND",
+        "note": "Carries the LED current"
+      },
+      {
+        "from": "usb.5V",
+        "to": "diode.A",
+        "signal": "5V",
+        "note": "Anode, the end without the stripe"
+      },
+      {
+        "from": "diode.K",
+        "to": "mcu.5V",
+        "signal": "5V",
+        "note": "Cathode, the striped end"
+      },
+      {
+        "from": "usb.GND",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.D10",
+        "to": "mosfet.SIG",
+        "signal": "PWM",
+        "note": "GPIO10, above 1 kHz"
+      },
+      {
+        "from": "mcu.GND",
+        "to": "mosfet.SIG_GND",
+        "signal": "GND",
+        "note": "Signal ground"
+      },
+      {
+        "from": "encoder.A",
+        "to": "mcu.D4",
+        "signal": "Encoder A",
+        "note": "GPIO6, internal pull-up"
+      },
+      {
+        "from": "encoder.B",
+        "to": "mcu.D5",
+        "signal": "Encoder B",
+        "note": "GPIO7, internal pull-up"
+      },
+      {
+        "from": "encoder.C",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "Encoder common"
+      },
+      {
+        "from": "encoder.D",
+        "to": "mcu.D3",
+        "signal": "Switch",
+        "note": "GPIO5, internal pull-up"
+      },
+      {
+        "from": "encoder.E",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "Switch common"
+      },
+      {
+        "from": "mosfet.OUT_POS",
+        "to": "strip.5V",
+        "signal": "LED 5V",
+        "note": "Silicone wire up the arms, with a loop at each joint"
+      },
+      {
+        "from": "mosfet.OUT_NEG",
+        "to": "strip.GND",
+        "signal": "LED return, PWM",
+        "note": "Silicone wire up the arms, with a loop at each joint"
+      }
+    ],
+    "cautions": [
+      "The wiring has not been checked against a program. The firmware and its pin file are not written yet.",
+      "The MOSFET, USB-C and LED strip pin names are generic. Match them to the labels on the parts you buy.",
+      "Choose a MOSFET board that switches fully from a 3.3 V signal and works above 1 kHz. Check that it holds the light off while the ESP32 restarts; if not, add a pull-down resistor at its input.",
+      "Choose a USB-C board that requests 5 V correctly from a C-to-C cable.",
+      "Keep the diode between the 5 V input and the XIAO 5V pin.",
+      "Stick the LED strip to aluminum, never directly to plastic. Print the lamp head in ABS or ASA.",
+      "No mains voltage goes inside the lamp.",
+      "Cover bare joints so they cannot touch the steel disc or the aluminum channel.",
+      "The MOSFET board is drawn square and about 2 mm below its seat because the plan cannot show its 30 degree turn. In the lamp it sits in its corral."
+    ],
+    "version": 1,
+    "written_at": 1798834225,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "Seeed XIAO ESP32C3",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 5,
+            "message": "Room to get it in from the bottom (30 mm clear); tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "mosfet",
+          "name": "Logic-level MOSFET board",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 16.0,
+              "+y": 12.0,
+              "-y": 16.0,
+              "+z": 3.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the bottom (30 mm clear)"
+          }
+        },
+        {
+          "id": "usb",
+          "name": "USB-C input board, 5 V",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 5,
+            "message": "Room to get it in from the bottom (30 mm clear); tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "diode",
+          "name": "Schottky diode, inline",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 20.0,
+              "+y": 16.0,
+              "-y": 16.0,
+              "+z": 2.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "encoder",
+          "name": "Rotary encoder with switch (Alps EC11E15244G1)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 5,
+            "message": "Room to get it in from the bottom (30 mm clear); tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "channel",
+          "name": "Aluminum channel and diffuser, cut to 143.9 mm",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 8.0,
+              "-y": "open",
+              "+z": 0.5,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 3,
+            "message": "Room to get it in from the front (open); tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "strip",
+          "name": "5 V high-CRI LED strip",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": 5.0,
+              "+y": 12.0,
+              "-y": "open",
+              "+z": "open",
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the front (open)"
+          }
+        },
+        {
+          "id": "weight",
+          "name": "Steel base weight, 120 mm disc, 12 mm thick",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": 5.0,
+              "+y": 0.5,
+              "-y": 1.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 2,
+            "message": "Room to get it in from the bottom (open); tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "bolt_1",
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the back (30 mm clear); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "bolt_2",
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the back (30 mm clear); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "bolt_3",
+          "name": "M5 x 25 bolt, lock nut and nylon washers",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the back (30 mm clear); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "a": "channel",
+          "b": "strip",
+          "message": "channel and strip overlap by about 2.0 mm."
+        }
+      ],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Seeed XIAO ESP32C3",
+          "Logic-level MOSFET board",
+          "USB-C input board, 5 V",
+          "Schottky diode, inline",
+          "Rotary encoder with switch (Alps EC11E15244G1)",
+          "Aluminum channel and diffuser, cut to 143.9 mm",
+          "5 V high-CRI LED strip",
+          "Steel base weight, 120 mm disc, 12 mm thick",
+          "M5 x 25 bolt, lock nut and nylon washers",
+          "M5 x 25 bolt, lock nut and nylon washers",
+          "M5 x 25 bolt, lock nut and nylon washers"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [
+        {
+          "name": "USB-C 5 V (5 W design cap)",
+          "voltage_v": 5,
+          "max_ma": 1000,
+          "needs_ma": 0.0
+        },
+        {
+          "name": "XIAO 3V3",
+          "voltage_v": 3.3,
+          "max_ma": 500,
+          "needs_ma": 0.0
+        }
+      ],
+      "problems": [],
+      "not_counted": [
+        "Seeed XIAO ESP32C3",
+        "Logic-level MOSFET board",
+        "USB-C input board, 5 V",
+        "Schottky diode, inline",
+        "Rotary encoder with switch (Alps EC11E15244G1)",
+        "Aluminum channel and diffuser, cut to 143.9 mm",
+        "5 V high-CRI LED strip",
+        "Steel base weight, 120 mm disc, 12 mm thick",
+        "M5 x 25 bolt, lock nut and nylon washers",
+        "M5 x 25 bolt, lock nut and nylon washers",
+        "M5 x 25 bolt, lock nut and nylon washers"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build Forma",
+    "time_estimate": null,
+    "tools_needed": [
+      "Calipers",
+      "Soldering iron and solder",
+      "Wire cutters and strippers",
+      "Multimeter with a current range",
+      "Wrench and driver to suit the M5 bolts and nuts",
+      "Wrench for the encoder nut",
+      "Fine saw and file for the aluminum",
+      "USB-C data cable and computer",
+      "Ruler"
+    ],
+    "printed_parts": [
+      {
+        "name": "base",
+        "quantity": 1,
+        "note": "Prints top face down"
+      },
+      {
+        "name": "control_knob",
+        "quantity": 1,
+        "note": "Prints top face down"
+      },
+      {
+        "name": "arm_lower",
+        "quantity": 1,
+        "note": "One dot near the far end"
+      },
+      {
+        "name": "arm_upper",
+        "quantity": 1,
+        "note": "Two dots near the far end"
+      },
+      {
+        "name": "lamp_head",
+        "quantity": 1,
+        "note": "ABS or ASA only, vents down on the print bed"
+      },
+      {
+        "name": "hinge_half_a",
+        "quantity": 9,
+        "note": "Larger disc and taller tail; prints flat"
+      },
+      {
+        "name": "hinge_half_b",
+        "quantity": 6,
+        "note": "Smaller disc and shorter tail; prints flat"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Seeed XIAO ESP32C3",
+        "quantity": 1
+      },
+      {
+        "name": "Logic-level MOSFET board",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C input board, 5 V",
+        "quantity": 1
+      },
+      {
+        "name": "Schottky diode",
+        "quantity": 1
+      },
+      {
+        "name": "Rotary encoder with switch and panel nut",
+        "quantity": 1
+      },
+      {
+        "name": "5 V high-CRI LED strip",
+        "quantity": 1
+      },
+      {
+        "name": "Aluminum channel and diffuser",
+        "quantity": 1
+      },
+      {
+        "name": "Steel disc, about 1 kg, 120 x 12 mm",
+        "quantity": 1
+      },
+      {
+        "name": "M5 x 25 bolt",
+        "quantity": 3
+      },
+      {
+        "name": "M5 lock nut",
+        "quantity": 3
+      },
+      {
+        "name": "M5 nylon washer",
+        "quantity": 6
+      },
+      {
+        "name": "Silicone wire, small roll",
+        "quantity": 1
+      },
+      {
+        "name": "1.75 mm filament for 14 short pins",
+        "quantity": 1
+      },
+      {
+        "name": "Heat-shrink tubing, small pack",
+        "quantity": 1
+      },
+      {
+        "name": "Double-sided foam tape, small roll",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check every part",
+        "detail": "Count the printed pieces and measure the bought parts against the settings in the CAD file. Clamp up one joint and try its movement before printing the rest.",
+        "caution": "Many bought-part sizes are assumptions. Change the settings and reprint if yours differ.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Load the firmware",
+        "detail": "Connect the XIAO to your computer by its own USB-C socket and load the Forma firmware. Do this while the board is still loose.",
+        "caution": "The firmware has not been written yet. It must cap the whole lamp at 5 W and start with the light off after a watchdog reset.",
+        "action": "flash",
+        "components": [
+          "mcu"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the encoder",
+        "detail": "Turn the base upside down. Push the encoder shaft out through its hole, seat the body in its square pocket, then tighten its nut from the outside.",
+        "caution": null,
+        "action": "insert",
+        "components": [
+          "encoder"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Seat the three boards",
+        "detail": "Set the XIAO, MOSFET and USB-C boards in their shallow trays with thin foam tape. Face the USB-C socket toward the opening in the rim.",
+        "caution": "The trays only locate the boards. The tape holds them once the lamp is upright.",
+        "action": "place",
+        "components": [
+          "mcu",
+          "mosfet",
+          "usb"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the base wiring",
+        "detail": "Solder each wire in the list. Put the diode in line, with its striped end toward the XIAO, and cover bare joints with heat-shrink.",
+        "caution": "Keep USB unplugged. Match each wire to the labels on your own boards, because pin names vary.",
+        "action": "solder",
+        "components": [
+          "usb",
+          "mosfet",
+          "mcu",
+          "diode",
+          "encoder"
+        ],
+        "wires": [
+          "usb.5V->mosfet.V_IN",
+          "usb.GND->mosfet.GND_IN",
+          "usb.5V->diode.A",
+          "diode.K->mcu.5V",
+          "usb.GND->mcu.GND",
+          "mcu.D10->mosfet.SIG",
+          "mcu.GND->mosfet.SIG_GND",
+          "encoder.A->mcu.D4",
+          "encoder.B->mcu.D5",
+          "encoder.C->mcu.GND",
+          "encoder.D->mcu.D3",
+          "encoder.E->mcu.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Prepare the light bar",
+        "detail": "Cut the channel to 143.9 mm and file the ends smooth. Cut the strip at a marked cut point, solder on two long silicone wires, stick it inside the aluminum and clip on the diffuser.",
+        "caution": "The strip goes on aluminum, never on plastic. Keep its solder joints clear of the metal.",
+        "action": "place",
+        "components": [
+          "channel",
+          "strip"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Slide in the light bar",
+        "detail": "Slide the channel into the open end of the head with the diffuser facing out of the pocket. Leave the wires free at the open end, then push a filament pin through each end of the head.",
+        "caution": "Do not pinch the wires with the end pin.",
+        "action": "insert",
+        "components": [
+          "channel",
+          "strip"
+        ],
+        "wires": [],
+        "printed": [
+          5
+        ]
+      },
+      {
+        "title": "Key in the cards",
+        "detail": "Push the larger cards into the base and the dotted end of each arm. Push the smaller cards into the other end of each arm and into the head. Lock each of the six sockets with a filament pin.",
+        "caution": "The pin for the base socket goes in from inside the base, so fit it before the steel disc.",
+        "action": "insert",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "title": "Bolt the three joints",
+        "detail": "Shuffle the cards together at each joint. Fit a bolt with a nylon washer on each outer side, then tighten the lock nut until the joint moves stiffly.",
+        "caution": "Support the arms and keep fingers out of the joints. Without its steel disc the base can tip.",
+        "action": "fasten",
+        "components": [
+          "bolt_1",
+          "bolt_2",
+          "bolt_3"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Run the light wires",
+        "detail": "Thread the two wires under the arm straps and down through the small hole behind the base hinge. Leave a loose loop at each joint, then solder the ends to the MOSFET board.",
+        "caution": "Move every joint through its full range first. The wires must never pull tight or catch between cards.",
+        "action": "wire",
+        "components": [
+          "strip",
+          "mosfet"
+        ],
+        "wires": [
+          "mosfet.OUT_POS->strip.5V",
+          "mosfet.OUT_NEG->strip.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Press on the knob",
+        "detail": "Line up the flat in the knob with the flat on the encoder shaft and press it on. Leave about 2 mm under the knob so it can click.",
+        "caution": "Support the encoder from inside while you press.",
+        "action": "insert",
+        "components": [
+          "encoder"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Test before closing",
+        "detail": "With the power off, check for shorts between 5 V and ground. Plug in the lamp's USB-C socket, press for on and off, turn to dim, and measure the total current.",
+        "caution": "Unplug at once if anything smells, gets hot or draws more than 1 A. Do not plug in the XIAO's own socket at the same time.",
+        "action": "test",
+        "components": [
+          "usb",
+          "mcu",
+          "mosfet",
+          "encoder",
+          "strip"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Close the base",
+        "detail": "Unplug the lamp and tuck the wires clear of the spokes. Lower the steel disc into the base, then push six filament pins through the rim to hold it.",
+        "caution": "The disc is heavy. Cover its inner face with tape so no joint can touch bare steel, and check that all six pins hold before lifting.",
+        "action": "close",
+        "components": [
+          "weight"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "First power-on",
+        "detail": "Stand the lamp on a flat desk, plug it in and bring the light up slowly. Set a pose and adjust any joint that sinks. Then run the written heat, sag and stability tests.",
+        "caution": "Stay with the lamp during its first 4-hour heat run. Stop if any plastic passes 45 C.",
+        "action": "test",
+        "components": [
+          "usb",
+          "strip",
+          "bolt_1",
+          "bolt_2",
+          "bolt_3"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798834253
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-cc0002",
+  "project_id": "02-orbit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T21:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/02-orbit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "The license is no longer a proposal",
+      "reason": "The owner chose CERN-OHL-P-2.0 for hardware. Only the license line in the file header changed.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "not_run",
+      "detail": "No geometry changed."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/02-orbit/cad/orbit.py",
+      "sha256": "208b750d7a06d66f4115b2b66876698cb00b0fa3d0886158613c281c5771439d",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

@@ -1,0 +1,61 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Curious Lagoon",
+      "why": "Bright, clever and friendly, with a coral face that draws you straight to its glance; suits a creative desk or a design store shelf.",
+      "colors": {
+        "chassis": "#123f4a",
+        "motor_clamp": "#f3ead7",
+        "battery_tray": "#f3ead7",
+        "wheel": "#f3ead7",
+        "tire_tpu": "#123f4a",
+        "sensor_mount": "#ff6547",
+        "bumper": "#f3ead7",
+        "top_shell": "#2a9d98"
+      }
+    },
+    {
+      "name": "Quiet Orchard",
+      "why": "Calm and gentle, like morning light in a garden; suits a reading nook or a pale wood desk.",
+      "colors": {
+        "chassis": "#71856b",
+        "motor_clamp": "#f4eedf",
+        "battery_tray": "#f4eedf",
+        "wheel": "#f4eedf",
+        "tire_tpu": "#71856b",
+        "sensor_mount": "#e39a7b",
+        "bumper": "#f4eedf",
+        "top_shell": "#d5dcc6"
+      }
+    },
+    {
+      "name": "Sunlit Expedition",
+      "why": "Bold and ready for adventure, with a cobalt face against warm yellow; suits a busy workshop or classroom.",
+      "colors": {
+        "chassis": "#70412b",
+        "motor_clamp": "#fff0cf",
+        "battery_tray": "#fff0cf",
+        "wheel": "#fff0cf",
+        "tire_tpu": "#70412b",
+        "sensor_mount": "#1f55c4",
+        "bumper": "#fff0cf",
+        "top_shell": "#f4b82e"
+      }
+    },
+    {
+      "name": "Velvet Midnight",
+      "why": "Dramatic and a little mysterious, with a golden face peering out of deep burgundy; suits an evening studio or a collector's shelf.",
+      "colors": {
+        "chassis": "#211f25",
+        "motor_clamp": "#ead8c5",
+        "battery_tray": "#ead8c5",
+        "wheel": "#ead8c5",
+        "tire_tpu": "#211f25",
+        "sensor_mount": "#f2ad3d",
+        "bumper": "#ead8c5",
+        "top_shell": "#7b2038"
+      }
+    }
+  ]
+}

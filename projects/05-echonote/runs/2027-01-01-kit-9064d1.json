@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-9064d1",
+  "project_id": "05-echonote",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:10:58Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/05-echonote/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Keep the thought before it slips away",
+      "reason": "EchoNote is a pocket voice journal with a folded corner you hold to speak, for makers who want to build their own.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: mcu and sd_card overlap by about 1.0 mm."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/05-echonote/guide/kit.json",
+      "sha256": "7fefa834ef60577af419e33928aefcee9575b966b2a5c055aa09b668a567db85",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/guide/PRESS_RELEASE.md",
+      "sha256": "ca7eaa807d1f41f90d3a4f3cf90331cbb944ed9dab9492aa4fd214cb7b260df5",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.5427,
+  "is_example": false,
+  "duration_seconds": 137.2
+}

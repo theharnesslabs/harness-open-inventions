@@ -1,0 +1,39 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: PASS TEMPO-A1 1, 60 and 90 minute sessions end within 42 ms in simulated time; 59 pauses add under 105 ms
+PASS TEMPO-A2 every second from 90:00 to 0 reads back from text alone, the arc shrinks, and dark arc colors are refused
+PASS TEMPO-F1 Orbit's unchanged Knob and Touch drive the timer, and a lost touch chip never taps (vibration not shared)
+PASS TEMPO-F2 one pulse per minute, a stronger one at every 5, none at the 1 and 90 minute limits
+PASS TEMPO-F3 digits and arc run from 90 minutes to zero and the text stays within its space
+PASS TEMPO-F4 the light falls every minute, holds when paused and goes dark when idle
+FAIL TEMPO-F4 line 231: f.tick(3500) == kFull / 2
+FAIL TEMPO-F4 line 249: ma <= limit && ma <= last
+PASS TEMPO-F5 the end gives 10 buzzes and slow swells of light, then rests; light works with vibration off
+PASS TEMPO-F6 off is silent, low, medium and high get stronger, and swipes stop at each end
+
+
+TAI-17 passed: Compiles for tempo (esp32-s3-devkitc-1), light (esp32-c3-devkitm-1). It has never run on a board. RAM:   [=         ]  13.7% (used 44736 bytes from 327680 bytes)
+Flash: [===       ]  25.9% (used 813613 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 25.08 seconds =========================
+RAM:   [=         ]  11.5% (used 37804 bytes from 327680 bytes)
+Flash: [==        ]  23.4% (used 735912 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 17.37 seconds =========================
+tempo          SUCCESS   00:00:25.083
+light          SUCCESS   00:00:17.373
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TEMPO-A1, TEMPO-A2, TEMPO-F1, TEMPO-F2, TEMPO-F3, TEMPO-F4, TEMPO-F5, TEMPO-F6.
+TAI-17 passed: Compiles for tempo (esp32-s3-devkitc-1), light (esp32-c3-devkitm-1). It has never run on a board. RAM:   [=         ]  13.7% (used 44736 bytes from 327680 bytes)
+Flash: [===       ]  25.9% (used 813613 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 24.49 seconds =========================
+RAM:   [=         ]  11.5% (used 37804 bytes from 327680 bytes)
+Flash: [==        ]  23.4% (used 735912 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 11.29 seconds =========================
+tempo          SUCCESS   00:00:24.485
+light          SUCCESS   00:00:11.293

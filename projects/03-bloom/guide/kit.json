@@ -1,0 +1,822 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Your thirsty plant can finally ask for water",
+    "subhead": "Bloom is a planter you print and build yourself, for anyone who loves plants and loses track of watering.",
+    "problem": "You walk past the plant every day. Then one morning its leaves are hanging, and you can't remember when you last watered it. So you pour in too much, and hope.",
+    "what": "Bloom is a mushroom-shaped planter with a small paper-like screen in its brow. When the soil is dry, it casts a puddle of warm light on the table: the water your plant wishes it had. The screen gives the plain version, in three states: Happy, Soon or Water me.",
+    "how": "Set your potted plant inside, slide the sensor into the soil and plug in the USB-C cable. Bloom guides you through one dry reading and one wet reading. After that, you water when the puddle appears, and it goes out once the soil reads wet again.",
+    "world": "A plant is often the first living thing we learn to look after. When the design is open, a classroom can build one, a neighbour can fix one, and anyone can change the shape of the light. Care becomes something you can make, understand and pass on.",
+    "who": "Bloom is for makers comfortable with a 3D printer and a little soldering, and not for anyone who wants a planter that waters itself.",
+    "pains": [
+      {
+        "pain": "You notice only when the leaves droop",
+        "fix": "Bloom is designed to check the soil every 30 minutes and ask before you have to guess."
+      },
+      {
+        "pain": "You water by habit, not by need",
+        "fix": "You show Bloom what dry and wet mean in your own soil, and it judges from there."
+      },
+      {
+        "pain": "Reminders buzz, blink and get ignored",
+        "fix": "A warm pool of light appears on the table, and stays off during the night hours you choose."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Isn't this just a reminder with a lamp?",
+        "a": "A reminder follows the calendar. Bloom is designed to follow the soil, and it waits for three matching readings before it changes its mind."
+      },
+      {
+        "q": "Water and electronics in one pot?",
+        "a": "The screen and light sit in a gasketed pod above the overflow slots, with at least 15 mm between them in the design. The soil sensor does sit in the pot, so its circuit end must stay above the soil and dry."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Nobody has built Bloom yet. We still need to confirm the display board's exact size and port positions, how clear the puddle looks in daylight, and whether the liner and pod stay watertight."
+      }
+    ],
+    "film": {
+      "hook": "When did you last water your plant?",
+      "turn": "What if it could show you its thirst?",
+      "reveal": "A planter that casts a puddle of light",
+      "inside": "A soil sensor, a quiet screen, one warm light",
+      "build": "Print it, build it, reshape the puddle",
+      "promise": "See the water it wishes for",
+      "front": "-y"
+    },
+    "works": [
+      {
+        "say": "Slide the sensor into the soil.",
+        "moves": [
+          {
+            "what": "soil",
+            "do": "slide",
+            "axis": "z",
+            "how": "arrive",
+            "amount": 60.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "The soil dries. A warm puddle appears below.",
+        "moves": [
+          {
+            "what": "led",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 1,
+            "color": "#ffb45a"
+          },
+          {
+            "what": "light_diffuser",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.8,
+            "color": "#ffb45a"
+          }
+        ]
+      },
+      {
+        "say": "Water it. After three matching checks, the puddle goes out.",
+        "moves": [
+          {
+            "what": "led",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.0,
+            "color": "#ffb45a"
+          },
+          {
+            "what": "light_diffuser",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.0,
+            "color": "#ffb45a"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "The display board sits upright behind the front window. It reads a soil sensor over I2C and drives one warm LED that shines down through the puddle mask. Everything runs from USB-C, with no battery. The pod holds the board, the LED and the resistor above the overflow.",
+    "board": "Waveshare ESP32-S3-ePaper-1.54-EN (no touch, no battery)",
+    "power": {
+      "source": "USB-C cable from a 5 V USB supply",
+      "voltage": "5 V in, 3.3 V to the soil sensor",
+      "notes": "The soil sensor accepts 3-5 V. Use 3V3 because its I2C pull-ups may go to its supply pin. No cited current ratings were found for the board, its 3V3 output, the sensor or the LED, so no power budget has been added up. Choose the resistor from your LED's datasheet and the board's GPIO limit."
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "Waveshare ESP32-S3-ePaper-1.54-EN",
+        "role": "Controller and 200 x 200 e-paper screen, upright behind the front window. Air temperature and humidity are planned from its onboard sensor, which still needs confirming.",
+        "quantity": 1,
+        "size_mm": [
+          48,
+          12,
+          50
+        ],
+        "position_mm": [
+          0,
+          -79.35,
+          136.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Waveshare ESP32-S3-ePaper-1.54-EN",
+          "size_mm": [
+            48,
+            12,
+            50
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "soil",
+        "name": "Adafruit STEMMA soil sensor (4026)",
+        "role": "Measures soil moisture. Stands in the nursery pot with its circuit end above the soil.",
+        "quantity": 1,
+        "size_mm": [
+          7,
+          14,
+          76.2
+        ],
+        "position_mm": [
+          40,
+          0,
+          128
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Adafruit STEMMA soil sensor (4026)",
+          "size_mm": [
+            7,
+            14,
+            76.2
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "soil_cable",
+        "name": "4-pin JST-PH cable",
+        "role": "Carries power and I2C from the pod to the soil sensor. The box marks where it crosses the liner notch.",
+        "quantity": 1,
+        "size_mm": [
+          8,
+          3.4,
+          3.4
+        ],
+        "position_mm": [
+          59,
+          0,
+          163
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "4-pin JST-PH cable",
+          "size_mm": [
+            8,
+            3.4,
+            3.4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "led",
+        "name": "Warm white 5 mm LED",
+        "role": "Shines down through the mask to cast the puddle of light",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          5,
+          8.6
+        ],
+        "position_mm": [
+          0,
+          -71.85,
+          104.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Warm white 5 mm LED",
+          "size_mm": [
+            5,
+            5,
+            8.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "resistor",
+        "name": "LED series resistor",
+        "role": "Limits the LED current. Sits behind the board.",
+        "quantity": 1,
+        "size_mm": [
+          6.3,
+          2.4,
+          2.4
+        ],
+        "position_mm": [
+          8,
+          -68.95,
+          118
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "LED series resistor",
+          "size_mm": [
+            6.3,
+            2.4,
+            2.4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb_cable",
+        "name": "USB-C data cable",
+        "role": "Power and flashing. The box marks its plug inside the pod's side bay.",
+        "quantity": 1,
+        "size_mm": [
+          6.5,
+          12.4,
+          16
+        ],
+        "position_mm": [
+          18.85,
+          -75.35,
+          100.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C data cable",
+          "size_mm": [
+            6.5,
+            12.4,
+            16
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "usb_cable.VBUS",
+        "to": "mcu.USB_VBUS",
+        "signal": "5V",
+        "note": "Made by the USB-C plug"
+      },
+      {
+        "from": "usb_cable.GND",
+        "to": "mcu.USB_GND",
+        "signal": "GND",
+        "note": "Made by the USB-C plug"
+      },
+      {
+        "from": "usb_cable.D+",
+        "to": "mcu.GPIO20",
+        "signal": "USB D+",
+        "note": "Made by the USB-C plug"
+      },
+      {
+        "from": "usb_cable.D-",
+        "to": "mcu.GPIO19",
+        "signal": "USB D-",
+        "note": "Made by the USB-C plug"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "soil.VIN",
+        "signal": "3V3",
+        "note": "Through soil_cable. Find 3V3 on the board's labels; its header position is unconfirmed."
+      },
+      {
+        "from": "mcu.GND",
+        "to": "soil.GND",
+        "signal": "GND",
+        "note": "Through soil_cable"
+      },
+      {
+        "from": "mcu.GPIO47",
+        "to": "soil.SDA",
+        "signal": "I2C SDA",
+        "note": "Through soil_cable, header label IO47"
+      },
+      {
+        "from": "mcu.GPIO48",
+        "to": "soil.SCL",
+        "signal": "I2C SCL",
+        "note": "Through soil_cable, header label IO48"
+      },
+      {
+        "from": "mcu.GPIO1",
+        "to": "resistor.A",
+        "signal": "LED drive",
+        "note": "Header label IO1"
+      },
+      {
+        "from": "resistor.B",
+        "to": "led.A",
+        "signal": "LED drive",
+        "note": "LED long leg"
+      },
+      {
+        "from": "led.K",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "LED short leg. Shares the board's ground with the soil sensor."
+      }
+    ],
+    "cautions": [
+      "Measure the board before printing the pod. Its outline, screen centre, header and USB-C positions are not confirmed.",
+      "The pod has room for a USB-C plug only in its side bay. If your board's port is elsewhere, the cable may not fit and the pod will need changing.",
+      "Identify 3V3 and GND from the board's labels or schematic. The physical order of the 2 x 6 header is unconfirmed.",
+      "Check the soil sensor's pin labels against the cable. Do not trust wire colours.",
+      "Power the soil sensor from 3V3, not 5 V.",
+      "The soil address 0x36, the air sensor address 0x70 and the screen power level are unconfirmed. Run an I2C scan, and check whether your board is V1 or V2 before flashing.",
+      "Keep the soil sensor's circuit end above the soil and away from splashes. It sits outside the sealed pod.",
+      "Leave a drip loop in both cables below the pod so water runs off before reaching the plug.",
+      "Unplug USB before changing any wire."
+    ],
+    "version": 1,
+    "written_at": 1798833991,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "Waveshare ESP32-S3-ePaper-1.54-EN",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 1.0,
+              "+y": 12.0,
+              "-y": 0.5,
+              "+z": 1.0,
+              "-z": 5.0
+            },
+            "finger_room": false,
+            "tight_sides": 2,
+            "message": "Little room to get fingers in: the most is 12 mm on the back; tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "soil",
+          "name": "Adafruit STEMMA soil sensor (4026)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": "open",
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the top (open)"
+          }
+        },
+        {
+          "id": "soil_cable",
+          "name": "4-pin JST-PH cable",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 30.0,
+              "+y": 5.0,
+              "-y": 5.0,
+              "+z": "open",
+              "-z": 8.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the top (open)"
+          }
+        },
+        {
+          "id": "led",
+          "name": "Warm white 5 mm LED",
+          "status": "clash",
+          "overlap_pct": 3.3,
+          "message": "About 3% of its outline is inside solid plastic.",
+          "shape": "outline box"
+        },
+        {
+          "id": "resistor",
+          "name": "LED series resistor",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 30.0,
+              "+y": 3.0,
+              "-y": 16.0,
+              "+z": 30.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the left (30 mm clear)"
+          }
+        },
+        {
+          "id": "usb_cable",
+          "name": "USB-C data cable",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 3.0,
+              "-x": 2.0,
+              "+y": 5.0,
+              "-y": 5.0,
+              "+z": 1.0,
+              "-z": 1.0
+            },
+            "finger_room": false,
+            "tight_sides": 0,
+            "message": "Little room to get fingers in: the most is 5 mm on the back"
+          }
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Waveshare ESP32-S3-ePaper-1.54-EN",
+          "Adafruit STEMMA soil sensor (4026)",
+          "4-pin JST-PH cable",
+          "Warm white 5 mm LED",
+          "LED series resistor",
+          "USB-C data cable"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "Waveshare ESP32-S3-ePaper-1.54-EN",
+        "Adafruit STEMMA soil sensor (4026)",
+        "4-pin JST-PH cable",
+        "Warm white 5 mm LED",
+        "LED series resistor",
+        "USB-C data cable"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build Bloom",
+    "time_estimate": "At least 48 hours because of the liner leak test; hands-on time isn't known yet",
+    "tools_needed": [
+      "Calipers",
+      "Soldering iron and solder",
+      "Heat-set insert tip for M3",
+      "Wire strippers and cutters",
+      "Heat-shrink tubing",
+      "Hex driver to suit the M3 screws",
+      "Computer for flashing",
+      "Dry paper towel and tissue"
+    ],
+    "printed_parts": [
+      {
+        "name": "outer_planter",
+        "quantity": 1,
+        "note": "PETG. The mushroom body with the screen window."
+      },
+      {
+        "name": "inner_liner",
+        "quantity": 1,
+        "note": "PETG. Must hold water, so leak-test it first."
+      },
+      {
+        "name": "electronics_pod",
+        "quantity": 1,
+        "note": "PETG, printed on its back. Measure your board first."
+      },
+      {
+        "name": "pod_gasket",
+        "quantity": 1,
+        "note": "TPU"
+      },
+      {
+        "name": "cable_plug",
+        "quantity": 1,
+        "note": "TPU, printed flange down"
+      },
+      {
+        "name": "light_diffuser",
+        "quantity": 1,
+        "note": "1.0 mm of clear PETG, then change to an opaque colour for the mask"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Waveshare ESP32-S3-ePaper-1.54-EN, no battery",
+        "quantity": 1
+      },
+      {
+        "name": "Adafruit STEMMA soil sensor (4026)",
+        "quantity": 1
+      },
+      {
+        "name": "4-pin JST-PH cable, long enough to run from the pod round to the liner notch",
+        "quantity": 1
+      },
+      {
+        "name": "Warm white 5 mm LED",
+        "quantity": 1
+      },
+      {
+        "name": "Resistor chosen for your LED",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C data cable",
+        "quantity": 1
+      },
+      {
+        "name": "5 V USB power supply",
+        "quantity": 1
+      },
+      {
+        "name": "M3 heat-set insert",
+        "quantity": 4
+      },
+      {
+        "name": "M3 screw, about 12 mm (check against your inserts)",
+        "quantity": 4
+      },
+      {
+        "name": "Hookup wire and 2.54 mm male header pins (set)",
+        "quantity": 1
+      },
+      {
+        "name": "Nursery pot, 115 mm rim",
+        "quantity": 1
+      },
+      {
+        "name": "Drip tray",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure parts",
+        "detail": "Lay everything out and measure the board, USB-C port position, cable, inserts and nursery pot. Compare them with the design settings before you print the pod and planter. Look for a V2 mark on the board, because V1 and V2 need different programs.",
+        "caution": "Many sizes in this design are still assumed. If the USB-C port doesn't line up with the pod's side bay, stop and change the pod first.",
+        "action": "check",
+        "components": [
+          "mcu",
+          "soil",
+          "soil_cable",
+          "led",
+          "resistor",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Leak-test the liner",
+        "detail": "Stand the liner on dry paper and fill it to just below the overflow slots. Leave it for 48 hours. If the paper gets damp, seal the liner and repeat the test.",
+        "caution": "Do this away from the electronics.",
+        "action": "test",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Set the pod inserts",
+        "detail": "Lay the pod on its back. Use the hot tip to press four M3 inserts into the holes in its front edge until they sit flush, then let them cool.",
+        "caution": "The tip is hot. Before adding electronics, do a trial fit with the pod, gasket, plug and liner in place and a dry tissue in the pod. Water the pot ten times, and continue only if the tissue stays dry.",
+        "action": "insert",
+        "components": [],
+        "wires": [],
+        "printed": [
+          3
+        ]
+      },
+      {
+        "title": "Solder LED and resistor",
+        "detail": "Solder one end of the resistor to the LED's long leg. Solder a wire to the resistor's free end and another to the LED's short leg, then add a header pin to each wire. Cover every bare joint with heat-shrink.",
+        "caution": "Choose the resistor from your LED's datasheet and the board's GPIO limit.",
+        "action": "solder",
+        "components": [
+          "led",
+          "resistor"
+        ],
+        "wires": [
+          "resistor.B->led.A"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Place the LED",
+        "detail": "Push the LED down through the round hole in the pod's inner shelf, with its dome facing the bottom of the pod. Tuck the resistor behind where the board will sit.",
+        "caution": null,
+        "action": "place",
+        "components": [
+          "led",
+          "resistor"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Flash the board",
+        "detail": "Connect the bare board to your computer with a USB-C data cable. Flash the Bloom firmware built for your board version, then unplug it.",
+        "caution": "If the screen stays blank, try the other EPD_POWER_ON_LEVEL setting in board.h.",
+        "action": "flash",
+        "components": [
+          "mcu"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Thread both cables",
+        "detail": "Feed the USB-C plug up through the slot under the planter's back brow, round the inside and out of the top. Pass it through the long opening in the pod's floor. Pass the board end of the soil cable through the same opening.",
+        "caution": "Leave enough slack for a loop that hangs below the pod.",
+        "action": "insert",
+        "components": [
+          "usb_cable",
+          "soil_cable"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Wire sensor and LED",
+        "detail": "With USB unplugged, add header pins to the soil cable's wires and push them into the matching board sockets. Connect the two LED wires, then plug the other end of the cable into the soil sensor. The sensor and LED share ground, so join those two wires if the board has only one GND socket.",
+        "caution": "Match each wire to the labels on the board and sensor, not to its colour. Use 3V3, not 5 V.",
+        "action": "wire",
+        "components": [
+          "mcu",
+          "soil",
+          "soil_cable",
+          "resistor",
+          "led"
+        ],
+        "wires": [
+          "mcu.3V3->soil.VIN",
+          "mcu.GND->soil.GND",
+          "mcu.GPIO47->soil.SDA",
+          "mcu.GPIO48->soil.SCL",
+          "mcu.GPIO1->resistor.A",
+          "led.K->mcu.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Test on USB power",
+        "detail": "Plug the threaded USB-C cable into the board and power it. Check the screen, LED, soil reading and air reading. Then follow the dry and wet calibration in a cup of your own potting mix.",
+        "caution": "Keep the board well away from the wet cup. Unplug the supply end before you carry on.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "soil",
+          "led",
+          "usb_cable"
+        ],
+        "wires": [
+          "usb_cable.VBUS->mcu.USB_VBUS",
+          "usb_cable.GND->mcu.USB_GND",
+          "usb_cable.D+->mcu.GPIO20",
+          "usb_cable.D-->mcu.GPIO19"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Place board and diffuser",
+        "detail": "Slide the diffuser into the slot at the bottom of the pod with its clear side facing down. Rest the board on the two ledges with the screen facing out.",
+        "caution": "Don't press on the screen glass or trap a wire behind the board.",
+        "action": "place",
+        "components": [
+          "mcu"
+        ],
+        "wires": [],
+        "printed": [
+          6
+        ]
+      },
+      {
+        "title": "Seal the cable opening",
+        "detail": "Open the slits in the soft plug and wrap it round both cables. Push it up into the pod's floor until its flange sits flat.",
+        "caution": "Both slits must close fully. Leave the small air holes on the other side open.",
+        "action": "insert",
+        "components": [
+          "usb_cable",
+          "soil_cable"
+        ],
+        "wires": [],
+        "printed": [
+          5
+        ]
+      },
+      {
+        "title": "Fasten the pod",
+        "detail": "Lay the gasket on the pod's open front with its raised beads facing out. Lower the pod into the planter behind the window, then fit four M3 screws from the front. Tighten them a little at a time, corner to corner.",
+        "caution": "Stop when the gasket is evenly squeezed. Overtightening can press on the screen.",
+        "action": "fasten",
+        "components": [],
+        "wires": [],
+        "printed": [
+          4
+        ]
+      },
+      {
+        "title": "Close with the liner",
+        "detail": "Unplug the sensor and hang its cable over the side with a loop below the pod. Lower the liner until its lip rests on the rim, with the overflow slots at the back. Bring the cable in through the notch and plug the sensor back in.",
+        "caution": "Don't pinch the cable between the liner and planter.",
+        "action": "close",
+        "components": [
+          "soil_cable",
+          "soil"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Plant and power on",
+        "detail": "Stand Bloom in its drip tray and lower the potted plant onto the liner's stand. Slide the sensor blade into the soil, leaving its circuit end clear. Plug in the supply, set your night hours and check that the screen shows a state.",
+        "caution": "Keep the supply away from water. Check that the tray's edge doesn't block the light, and keep edible plants in their nursery pot.",
+        "action": "test",
+        "components": [
+          "soil",
+          "usb_cable"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798833991
+  }
+}

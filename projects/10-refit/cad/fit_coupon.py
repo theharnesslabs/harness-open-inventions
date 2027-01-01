@@ -1,6 +1,6 @@
 # ReFit: Fit Key Stepped Coupon
 # Designed by Tinker AI (Harness Labs). Run 2027-01-01-engineer-180501.
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 import cadquery as cq
 import math
 

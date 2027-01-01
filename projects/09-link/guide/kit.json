@@ -1,0 +1,1369 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Teach your first gadget without writing code",
+    "subhead": "Link is an open-source set of snap-together blocks for makers who want to try an idea by showing it, not programming it.",
+    "problem": "You have a small idea: press this, and that lights up. An hour later you're still hunting for the right wire and the right line of code. The idea was the fun part, and it's gone quiet.",
+    "what": "Link starts with five working blocks: a brain, a button, a knob, a light and a sensor. Magnets draw them together, and small plug-in cables carry power and data. What sets it apart is the big paddle on the brain marked TEACH, because your hands write the rule.",
+    "how": "Flip the paddle and press the button: that's the \"when\". Turn the knob until the light looks right: that's the \"then\". Flip the paddle again, and the next press is designed to bring that light back.",
+    "world": "A set of blocks is useful. A shared standard is bigger, because a block made on one desk can be designed to join a set on another. The size, the joins and the cables are open, so the next block can come from anyone.",
+    "who": "Link is for makers who are happy to print, solder a little and assemble it themselves; it isn't for young children, because swallowed magnets can be fatal.",
+    "pains": [
+      {
+        "pain": "A simple rule means writing code",
+        "fix": "Flip the TEACH paddle, act out the rule, and flip it again to save."
+      },
+      {
+        "pain": "Loose boards and wires slide everywhere",
+        "fix": "Each board gets its own block, and magnets line the blocks up while short cables join them."
+      },
+      {
+        "pain": "Every new part needs a new box",
+        "fix": "A printable blank block on the same grid is ready for whatever you want to add."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I really not need to write code?",
+        "a": "Not to make a rule. You do load a program onto the brain once, and that program still has to be written. The first version is planned to learn one \"when\" and one \"then\" at a time."
+      },
+      {
+        "q": "Aren't small magnets dangerous?",
+        "a": "Yes. Swallowed magnets can be fatal. The design seals each one inside the plastic, behind a cover of at least 0.8 mm, but that seal hasn't been drop tested. Keep loose magnets and cracked blocks away from children."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Nobody has built Link. The light and button boards aren't chosen, and the magnet fit, cable room, paddle life and current limiter all need checking on real parts. Measure yours before you print."
+      }
+    ],
+    "film": {
+      "hook": "Why does a small idea need so much wiring?",
+      "turn": "What if you could just show it the rule?",
+      "reveal": "Snap-together blocks that learn by being shown",
+      "inside": "Five small boards, four cables, and magnets sealed in plastic",
+      "build": "Print it, change it, add your own block",
+      "promise": "Don't code it. Show it.",
+      "front": "-y"
+    },
+    "works": [
+      {
+        "say": "Flip the TEACH paddle to start.",
+        "moves": [
+          {
+            "what": "top_brain",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.2,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Press the button. That's the when.",
+        "moves": [
+          {
+            "what": "top_button",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.2,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Turn the knob until the light looks right.",
+        "moves": [
+          {
+            "what": "encoder",
+            "do": "spin",
+            "axis": "z",
+            "how": "go",
+            "amount": 90.0,
+            "color": ""
+          },
+          {
+            "what": "top_light",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 0.6,
+            "color": "#ffb347"
+          }
+        ]
+      },
+      {
+        "say": "Flip the paddle again to save.",
+        "moves": [
+          {
+            "what": "top_brain",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.2,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Now press the button. The light answers.",
+        "moves": [
+          {
+            "what": "top_button",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.2,
+            "color": ""
+          },
+          {
+            "what": "top_light",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.6,
+            "color": "#ffb347"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "Five boards, one per block, on a single 3.3 V I2C chain. Power enters the brain by USB-C through a current limiter. Short JST-SH cables run brain, light, sensor, button, knob, so every cable only crosses to the block next door. The magnets hold blocks together and carry no electricity.",
+    "board": "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+    "power": {
+      "source": "USB 5 V supply through an inline USB current limiter, into the brain's USB-C port only",
+      "voltage": "5 V in, 3.3 V on the chain",
+      "notes": "500 mA is the project's limit for the whole chain, not a confirmed rating of a chosen limiter. The brain's 3.3 V regulator is published at 600 mA peak, not continuous. No current draw was confirmed for any board, so loads are not counted here. Add them up from the vendor pages before choosing a light board.",
+      "rails": [
+        {
+          "name": "USB 5 V after limiter",
+          "fed_by": "",
+          "voltage_v": 5,
+          "max_ma": 500,
+          "loads": []
+        },
+        {
+          "name": "QT Py 3.3 V",
+          "fed_by": "USB 5 V after limiter",
+          "voltage_v": 3.3,
+          "max_ma": 600,
+          "regulator": "unknown",
+          "loads": []
+        }
+      ]
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+        "role": "The brain. Runs the rules. Its GPIO 0 button sits under the TEACH paddle and its USB-C port faces the front door.",
+        "quantity": 1,
+        "size_mm": [
+          17.8,
+          21.7,
+          5.7
+        ],
+        "position_mm": [
+          -40,
+          -20,
+          13.75
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+          "size_mm": [
+            17.8,
+            21.7,
+            5.7
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "light_board",
+        "name": "I2C light board with its own LEDs and two JST-SH ports (model not chosen)",
+        "role": "Lights the lantern from below",
+        "quantity": 1,
+        "size_mm": [
+          25.4,
+          25.3,
+          4.6
+        ],
+        "position_mm": [
+          -40,
+          20,
+          13.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "I2C light board with its own LEDs and two JST-SH ports (model not chosen)",
+          "size_mm": [
+            25.4,
+            25.3,
+            4.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sensor_board",
+        "name": "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+        "role": "Looks up through the open hole in the horn to sense a hand",
+        "quantity": 1,
+        "size_mm": [
+          25.5,
+          17.7,
+          4.6
+        ],
+        "position_mm": [
+          0,
+          20,
+          13.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+          "size_mm": [
+            25.5,
+            17.7,
+            4.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "button_board",
+        "name": "I2C button board with one central button and two JST-SH ports (model not chosen)",
+        "role": "Reads a press of the scooped button top",
+        "quantity": 1,
+        "size_mm": [
+          25.4,
+          25.3,
+          6
+        ],
+        "position_mm": [
+          0,
+          -20,
+          13.9
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "I2C button board with one central button and two JST-SH ports (model not chosen)",
+          "size_mm": [
+            25.4,
+            25.3,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "knob_board",
+        "name": "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+        "role": "Reports knob turns over I2C. Default address 0x36.",
+        "quantity": 1,
+        "size_mm": [
+          25.6,
+          25.3,
+          4.6
+        ],
+        "position_mm": [
+          40,
+          -20,
+          13.2
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+          "size_mm": [
+            25.6,
+            25.3,
+            4.6
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "encoder",
+        "name": "Rotary encoder with D-shaped shaft, about 6 mm wide and 20 mm long",
+        "role": "The turning part under the knob. The box shows its body only; the shaft rises into the knob. It may already be fitted to the board you buy.",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          12,
+          5
+        ],
+        "position_mm": [
+          40,
+          -20,
+          18.1
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Rotary encoder with D-shaped shaft, about 6 mm wide and 20 mm long",
+          "size_mm": [
+            12,
+            12,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "cable_1",
+        "name": "JST-SH 4-pin cable, brain to light",
+        "role": "Carries 3.3 V, ground, SDA and SCL",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          15.5,
+          2.5
+        ],
+        "position_mm": [
+          -40,
+          -0.9,
+          15.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "JST-SH 4-pin cable, brain to light",
+          "size_mm": [
+            5,
+            15.5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "cable_2",
+        "name": "JST-SH 4-pin cable, light to sensor",
+        "role": "Carries 3.3 V, ground, SDA and SCL",
+        "quantity": 1,
+        "size_mm": [
+          14,
+          5,
+          2.5
+        ],
+        "position_mm": [
+          -20,
+          20,
+          15.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "JST-SH 4-pin cable, light to sensor",
+          "size_mm": [
+            14,
+            5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "cable_3",
+        "name": "JST-SH 4-pin cable, sensor to button",
+        "role": "Carries 3.3 V, ground, SDA and SCL",
+        "quantity": 1,
+        "size_mm": [
+          5,
+          17.5,
+          2.5
+        ],
+        "position_mm": [
+          0,
+          1.9,
+          15.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "JST-SH 4-pin cable, sensor to button",
+          "size_mm": [
+            5,
+            17.5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "cable_4",
+        "name": "JST-SH 4-pin cable, button to knob",
+        "role": "Carries 3.3 V, ground, SDA and SCL",
+        "quantity": 1,
+        "size_mm": [
+          14,
+          5,
+          2.5
+        ],
+        "position_mm": [
+          20,
+          -20,
+          15.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "JST-SH 4-pin cable, button to knob",
+          "size_mm": [
+            14,
+            5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "usb_cable",
+        "name": "USB-C cable that carries data",
+        "role": "Brings power in through the brain's front door. The box shows the plug, which sticks out of the front.",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          25,
+          6
+        ],
+        "position_mm": [
+          -40,
+          -43.7,
+          14.1
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C cable that carries data",
+          "size_mm": [
+            12,
+            25,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "limiter",
+        "name": "Inline USB current limiter, 500 mA (model not chosen)",
+        "role": "Meant to cut or limit power if something shorts. Sits outside the blocks, between the USB supply and the cable.",
+        "quantity": 1,
+        "size_mm": [
+          40,
+          20,
+          12
+        ],
+        "position_mm": null,
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Inline USB current limiter, 500 mA (model not chosen)",
+          "size_mm": [
+            40,
+            20,
+            12
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "magnet",
+        "name": "Neodymium disc magnet, 5 x 2 mm (measure yours)",
+        "role": "Four sealed in each of the five shells, one per side. +X and +Y sides face N outward, -X and -Y face S outward. One is shown, in the brain's +X side.",
+        "quantity": 20,
+        "size_mm": [
+          2,
+          5,
+          5
+        ],
+        "position_mm": [
+          -22.1,
+          -20,
+          6.1
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Neodymium disc magnet, 5 x 2 mm (measure yours)",
+          "size_mm": [
+            2,
+            5,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "limiter.OUT_5V",
+        "to": "usb_cable.5V",
+        "signal": "5V",
+        "note": "Limiter input plugs into the USB supply"
+      },
+      {
+        "from": "limiter.OUT_GND",
+        "to": "usb_cable.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "usb_cable.5V",
+        "to": "mcu.5V",
+        "signal": "5V",
+        "note": "Through the USB-C port"
+      },
+      {
+        "from": "usb_cable.GND",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": "Through the USB-C port"
+      },
+      {
+        "from": "usb_cable.D+",
+        "to": "mcu.D+",
+        "signal": "USB D+",
+        "note": "Used to load the program"
+      },
+      {
+        "from": "usb_cable.D-",
+        "to": "mcu.D-",
+        "signal": "USB D-",
+        "note": "Used to load the program"
+      },
+      {
+        "from": "mcu.3V",
+        "to": "light_board.VIN",
+        "signal": "3.3V",
+        "note": "cable_1"
+      },
+      {
+        "from": "mcu.GND",
+        "to": "light_board.GND",
+        "signal": "GND",
+        "note": "cable_1"
+      },
+      {
+        "from": "mcu.SDA1",
+        "to": "light_board.SDA",
+        "signal": "I2C SDA",
+        "note": "cable_1, STEMMA QT port. Reported as IO41, unverified."
+      },
+      {
+        "from": "mcu.SCL1",
+        "to": "light_board.SCL",
+        "signal": "I2C SCL",
+        "note": "cable_1, STEMMA QT port. Reported as IO40, unverified."
+      },
+      {
+        "from": "light_board.VIN",
+        "to": "sensor_board.VIN",
+        "signal": "3.3V",
+        "note": "cable_2"
+      },
+      {
+        "from": "light_board.GND",
+        "to": "sensor_board.GND",
+        "signal": "GND",
+        "note": "cable_2"
+      },
+      {
+        "from": "light_board.SDA",
+        "to": "sensor_board.SDA",
+        "signal": "I2C SDA",
+        "note": "cable_2"
+      },
+      {
+        "from": "light_board.SCL",
+        "to": "sensor_board.SCL",
+        "signal": "I2C SCL",
+        "note": "cable_2"
+      },
+      {
+        "from": "sensor_board.VIN",
+        "to": "button_board.VIN",
+        "signal": "3.3V",
+        "note": "cable_3"
+      },
+      {
+        "from": "sensor_board.GND",
+        "to": "button_board.GND",
+        "signal": "GND",
+        "note": "cable_3"
+      },
+      {
+        "from": "sensor_board.SDA",
+        "to": "button_board.SDA",
+        "signal": "I2C SDA",
+        "note": "cable_3"
+      },
+      {
+        "from": "sensor_board.SCL",
+        "to": "button_board.SCL",
+        "signal": "I2C SCL",
+        "note": "cable_3"
+      },
+      {
+        "from": "button_board.VIN",
+        "to": "knob_board.VIN",
+        "signal": "3.3V",
+        "note": "cable_4"
+      },
+      {
+        "from": "button_board.GND",
+        "to": "knob_board.GND",
+        "signal": "GND",
+        "note": "cable_4"
+      },
+      {
+        "from": "button_board.SDA",
+        "to": "knob_board.SDA",
+        "signal": "I2C SDA",
+        "note": "cable_4"
+      },
+      {
+        "from": "button_board.SCL",
+        "to": "knob_board.SCL",
+        "signal": "I2C SCL",
+        "note": "cable_4"
+      },
+      {
+        "from": "encoder.A",
+        "to": "knob_board.A",
+        "signal": "Encoder A",
+        "note": "Soldered pin, if not already fitted"
+      },
+      {
+        "from": "encoder.B",
+        "to": "knob_board.B",
+        "signal": "Encoder B",
+        "note": "Soldered pin, if not already fitted"
+      },
+      {
+        "from": "encoder.C",
+        "to": "knob_board.GND",
+        "signal": "GND",
+        "note": "Soldered pin, if not already fitted"
+      },
+      {
+        "from": "encoder.S1",
+        "to": "knob_board.SW",
+        "signal": "Encoder switch",
+        "note": "Soldered pin, if not already fitted"
+      },
+      {
+        "from": "encoder.S2",
+        "to": "knob_board.GND",
+        "signal": "GND",
+        "note": "Soldered pin, if not already fitted"
+      }
+    ],
+    "cautions": [
+      "Swallowed magnets can be fatal. Keep loose magnets and any cracked block away from children. Not for young children.",
+      "The wiring hasn't been checked against a program, because none is written yet. Pin names, and the reported IO41 and IO40 on the brain's port, need checking against the vendor pin table.",
+      "The light and button boards are not chosen. Each must fit within 25.6 x 25.3 mm, run on 3.3 V I2C and have two JST-SH ports. The button must sit at the centre of its board.",
+      "Measure every board, plug and magnet before printing. Connector positions, cable lengths and bend space are unconfirmed.",
+      "Every board needs its own I2C address. The knob board defaults to 0x36 and can be set from 0x36 to 0x3D. Confirm the others, and the combined pull-ups, from the vendor pages.",
+      "Unplug USB before adding or removing a cable until live plugging has been confirmed for the chosen boards.",
+      "Use USB power only at the brain. Never feed a second supply into the chain.",
+      "The TEACH paddle presses the brain's GPIO 0 button, also its boot button. Leave the paddle alone while plugging in."
+    ],
+    "version": 1,
+    "written_at": 1798834240,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": "open",
+              "+y": 8.0,
+              "-y": "open",
+              "+z": 2.0,
+              "-z": 8.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the left (open)"
+          }
+        },
+        {
+          "id": "light_board",
+          "name": "I2C light board with its own LEDs and two JST-SH ports (model not chosen)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": "open",
+              "+y": "open",
+              "-y": 8.0,
+              "+z": 3.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the left (open)"
+          }
+        },
+        {
+          "id": "sensor_board",
+          "name": "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 8.0,
+              "+y": "open",
+              "-y": 12.0,
+              "+z": 3.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the back (open)"
+          }
+        },
+        {
+          "id": "button_board",
+          "name": "I2C button board with one central button and two JST-SH ports (model not chosen)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 8.0,
+              "+y": 8.0,
+              "-y": "open",
+              "+z": 2.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the front (open)"
+          }
+        },
+        {
+          "id": "knob_board",
+          "name": "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": "open",
+              "-x": 8.0,
+              "+y": 8.0,
+              "-y": "open",
+              "+z": 3.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the right (open)"
+          }
+        },
+        {
+          "id": "encoder",
+          "name": "Rotary encoder with D-shaped shaft, about 6 mm wide and 20 mm long",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": 5.0,
+              "+y": 5.0,
+              "-y": 5.0,
+              "+z": 5.0,
+              "-z": 12.0
+            },
+            "finger_room": false,
+            "tight_sides": 0,
+            "message": "Little room to get fingers in: the most is 12 mm on the bottom"
+          }
+        },
+        {
+          "id": "cable_1",
+          "name": "JST-SH 4-pin cable, brain to light",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 2.0,
+              "-z": 1.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the back (30 mm clear)"
+          }
+        },
+        {
+          "id": "cable_2",
+          "name": "JST-SH 4-pin cable, light to sensor",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 30.0,
+              "+y": 12.0,
+              "-y": 12.0,
+              "+z": 2.0,
+              "-z": 12.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "cable_3",
+          "name": "JST-SH 4-pin cable, sensor to button",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": 5.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 2.0,
+              "-z": 5.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the back (30 mm clear)"
+          }
+        },
+        {
+          "id": "cable_4",
+          "name": "JST-SH 4-pin cable, button to knob",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 30.0,
+              "+y": 12.0,
+              "-y": 12.0,
+              "+z": 2.0,
+              "-z": 12.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "usb_cable",
+          "name": "USB-C cable that carries data",
+          "status": "sticks_out",
+          "overlap_pct": 0.0,
+          "message": "Pokes out past the outside of the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 8.0,
+              "+y": 30.0,
+              "-y": "open",
+              "+z": 1.0,
+              "-z": 8.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the front (open)"
+          }
+        },
+        {
+          "id": "limiter",
+          "name": "Inline USB current limiter, 500 mA (model not chosen)",
+          "status": "not_placed",
+          "overlap_pct": 0.0,
+          "message": "Not placed in the design yet, so its fit isn't checked."
+        },
+        {
+          "id": "magnet",
+          "name": "Neodymium disc magnet, 5 x 2 mm (measure yours)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 6,
+            "message": "Little room to get fingers in: the most is 0.5 mm on the right; tight against plastic on 6 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+          "I2C light board with its own LEDs and two JST-SH ports (model not chosen)",
+          "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+          "I2C button board with one central button and two JST-SH ports (model not chosen)",
+          "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+          "Rotary encoder with D-shaped shaft, about 6 mm wide and 20 mm long",
+          "JST-SH 4-pin cable, brain to light",
+          "JST-SH 4-pin cable, light to sensor",
+          "JST-SH 4-pin cable, sensor to button",
+          "JST-SH 4-pin cable, button to knob",
+          "USB-C cable that carries data",
+          "Inline USB current limiter, 500 mA (model not chosen)",
+          "Neodymium disc magnet, 5 x 2 mm (measure yours)"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "problems",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [
+        {
+          "name": "USB 5 V after limiter",
+          "voltage_v": 5,
+          "max_ma": 500,
+          "needs_ma": 0.0
+        },
+        {
+          "name": "QT Py 3.3 V",
+          "voltage_v": 3.3,
+          "max_ma": 600,
+          "needs_ma": 0.0
+        }
+      ],
+      "problems": [],
+      "not_counted": [
+        "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+        "I2C light board with its own LEDs and two JST-SH ports (model not chosen)",
+        "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+        "I2C button board with one central button and two JST-SH ports (model not chosen)",
+        "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+        "Rotary encoder with D-shaped shaft, about 6 mm wide and 20 mm long",
+        "JST-SH 4-pin cable, brain to light",
+        "JST-SH 4-pin cable, light to sensor",
+        "JST-SH 4-pin cable, sensor to button",
+        "JST-SH 4-pin cable, button to knob",
+        "USB-C cable that carries data",
+        "Inline USB current limiter, 500 mA (model not chosen)",
+        "Neodymium disc magnet, 5 x 2 mm (measure yours)"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build your first Link set",
+    "time_estimate": null,
+    "tools_needed": [
+      "3D printer that can pause at a set height",
+      "Calipers",
+      "Small screwdriver",
+      "Soldering iron and solder",
+      "Marker pen",
+      "Computer with a USB port"
+    ],
+    "printed_parts": [
+      {
+        "name": "base_plate",
+        "quantity": 1,
+        "note": "Flat side down"
+      },
+      {
+        "name": "block_shell",
+        "quantity": 5,
+        "note": "Pause at 6.6 mm to drop in four magnets each, using the default settings"
+      },
+      {
+        "name": "top_brain",
+        "quantity": 1,
+        "note": "The TEACH paddle prints already joined on a flexible strip"
+      },
+      {
+        "name": "top_button",
+        "quantity": 1,
+        "note": "The button prints already joined on a flexible strip"
+      },
+      {
+        "name": "top_knob",
+        "quantity": 1,
+        "note": "The knob prints in place, held by three thin webs"
+      },
+      {
+        "name": "top_light",
+        "quantity": 1,
+        "note": "Use a pale filament that lets light through"
+      },
+      {
+        "name": "top_sensor",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "blank_block",
+        "quantity": 1,
+        "note": "Prints face down. Its magnets are optional: four extra, not in the 20"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Adafruit QT Py ESP32-S3 (PID 5426, candidate)",
+        "quantity": 1
+      },
+      {
+        "name": "I2C light board with its own LEDs and two JST-SH ports, up to 25.6 x 25.3 mm",
+        "quantity": 1
+      },
+      {
+        "name": "VL53L4CD distance sensor board (Adafruit PID 5396, candidate)",
+        "quantity": 1
+      },
+      {
+        "name": "I2C button board with a central button and two JST-SH ports, up to 25.6 x 25.3 mm",
+        "quantity": 1
+      },
+      {
+        "name": "Adafruit I2C QT Rotary Encoder board (PID 4991, candidate)",
+        "quantity": 1
+      },
+      {
+        "name": "Rotary encoder with D-shaped shaft, if not already on the board",
+        "quantity": 1
+      },
+      {
+        "name": "JST-SH 4-pin cable (4 used, 2 spare)",
+        "quantity": 6
+      },
+      {
+        "name": "Neodymium disc magnet, 5 x 2 mm (measure yours)",
+        "quantity": 20
+      },
+      {
+        "name": "Inline USB current limiter, 500 mA",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C cable that carries data",
+        "quantity": 1
+      },
+      {
+        "name": "2.5 mm countersunk screw for plastic, up to 10 mm long, for the tops",
+        "quantity": 20
+      },
+      {
+        "name": "2.5 mm screw for plastic, short, as an adjustable plunger",
+        "quantity": 2
+      },
+      {
+        "name": "Roll of thin double-sided tape",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure the parts",
+        "detail": "Lay out every bought part and count it. Measure the boards, magnets, screws and encoder shaft, then enter your sizes in the design settings before you print.",
+        "caution": "Swallowed magnets can be fatal. Count them, and keep them away from children. Keep loose magnets apart from each other.",
+        "action": "check",
+        "components": [
+          "mcu",
+          "light_board",
+          "sensor_board",
+          "button_board",
+          "knob_board",
+          "encoder",
+          "cable_1",
+          "cable_2",
+          "cable_3",
+          "cable_4",
+          "usb_cable",
+          "limiter",
+          "magnet"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print and seal the magnets",
+        "detail": "Print two shells first and check that they pull together. Pause each shell at 6.6 mm, just before the pockets close, and slide one magnet into each side. The +X and +Y sides, marked with a plus, face N outward and the other two face S outward. Resume to seal them, then print the other pieces.",
+        "caution": "Mark N on every magnet first. A backward one can't be taken out safely. Each magnet must sit below the top layer, because a steel nozzle can pull it up. Keep hands clear of the hot nozzle.",
+        "action": "print",
+        "components": [
+          "magnet"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Load the brain's program",
+        "detail": "Plug the bare brain board into your computer and load the Link program. It isn't written yet, so for now use a simple I2C scanner that lists the addresses it finds. Set it to the board's STEMMA QT port, then unplug.",
+        "caution": "Check the port's pin numbers on the vendor's pin table. They haven't been confirmed here.",
+        "action": "flash",
+        "components": [
+          "mcu",
+          "usb_cable"
+        ],
+        "wires": [
+          "usb_cable.5V->mcu.5V",
+          "usb_cable.GND->mcu.GND",
+          "usb_cable.D+->mcu.D+",
+          "usb_cable.D-->mcu.D-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Solder the encoder",
+        "detail": "Push the encoder's five pins into the knob board and solder them from behind. Keep the body flat and the shaft upright. Skip this if yours came fitted.",
+        "caution": "The iron is very hot. Work in fresh air and let the board cool before you touch it.",
+        "action": "solder",
+        "components": [
+          "encoder",
+          "knob_board"
+        ],
+        "wires": [
+          "encoder.A->knob_board.A",
+          "encoder.B->knob_board.B",
+          "encoder.C->knob_board.GND",
+          "encoder.S1->knob_board.SW",
+          "encoder.S2->knob_board.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Lay down the base plate",
+        "detail": "Put the base plate on a flat table with its pegs up. Turn it so the words FLIP > DO > SET > FLIP are nearest you.",
+        "caution": null,
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Seat the five shells",
+        "detail": "Set three shells in the front row, and two in the back row from the left. Point every wide door towards you. The off-centre pegs stop a shell from sitting flat if it's turned around.",
+        "caution": "Keep fingers out of the gaps. The magnets can snap the shells together.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Tape in the boards",
+        "detail": "Use small pieces of tape to hold each board on its six posts. Front row, left to right: brain, button, knob. Back row: light, then sensor. Point the brain's USB-C port at the door, and centre the encoder shaft, the button and the sensor in their blocks.",
+        "caution": "Keep tape and bare metal from bridging any contacts. If the knob board twists when turned, it needs a firmer hold.",
+        "action": "insert",
+        "components": [
+          "mcu",
+          "button_board",
+          "knob_board",
+          "light_board",
+          "sensor_board"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Connect the four cables",
+        "detail": "With USB unplugged, run one cable from brain to light, then light to sensor, sensor to button, and button to knob. Lay each one through the openings between the blocks. Tuck any slack beside or under the boards.",
+        "caution": "The plugs fit one way only, so don't force them. Avoid sharp bends near a plug.",
+        "action": "wire",
+        "components": [
+          "cable_1",
+          "cable_2",
+          "cable_3",
+          "cable_4"
+        ],
+        "wires": [
+          "mcu.3V->light_board.VIN",
+          "mcu.GND->light_board.GND",
+          "mcu.SDA1->light_board.SDA",
+          "mcu.SCL1->light_board.SCL",
+          "light_board.VIN->sensor_board.VIN",
+          "light_board.GND->sensor_board.GND",
+          "light_board.SDA->sensor_board.SDA",
+          "light_board.SCL->sensor_board.SCL",
+          "sensor_board.VIN->button_board.VIN",
+          "sensor_board.GND->button_board.GND",
+          "sensor_board.SDA->button_board.SDA",
+          "sensor_board.SCL->button_board.SCL",
+          "button_board.VIN->knob_board.VIN",
+          "button_board.GND->knob_board.GND",
+          "button_board.SDA->knob_board.SDA",
+          "button_board.SCL->knob_board.SCL"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Test while it's open",
+        "detail": "Plug the limiter into USB, then the cable into the limiter and the brain. The scanner should list four addresses, with the knob at 0x36 unless you changed it. If one is missing, unplug and check its cable and whether two boards share an address. Unplug when you're done.",
+        "caution": "If anything gets hot or smells, unplug at once. To see the list on a computer, the limiter must pass USB data.",
+        "action": "test",
+        "components": [
+          "limiter",
+          "usb_cable",
+          "mcu",
+          "light_board",
+          "sensor_board",
+          "button_board",
+          "knob_board"
+        ],
+        "wires": [
+          "limiter.OUT_5V->usb_cable.5V",
+          "limiter.OUT_GND->usb_cable.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Add the blank block",
+        "detail": "Set the blank block in the empty back right space with its plain face up. It has no electronics. It holds the place for your own idea.",
+        "caution": null,
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          12
+        ]
+      },
+      {
+        "title": "Fit the knob, light and sensor",
+        "detail": "Free the printed knob with one firm twist. Line up its flat with the encoder shaft and lower it on. Add the lantern over the light and the horn over the sensor, then fix each top with four screws.",
+        "caution": "Stop turning when each screw is snug. Check that no cable is pinched under a top.",
+        "action": "fasten",
+        "components": [],
+        "wires": [],
+        "printed": [
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "title": "Close the button and brain",
+        "detail": "Turn one plunger screw into the underside of each top, in the small hole that sits over the board's button. Its head should rest just clear of that button. Fix both tops with four screws each, with the TEACH side facing you.",
+        "caution": "You should feel a small click when you press, and it should let go by itself. If the button stays pressed, back the plunger off.",
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          7,
+          8
+        ]
+      },
+      {
+        "title": "Power it on",
+        "detail": "Plug USB-C into the brain's front door through the limiter. Check that all four addresses still appear. Once the Link program exists, try the first rule: flip, press the button, set the light with the knob, and flip again.",
+        "caution": "Don't hold the paddle while plugging in, because it presses the brain's boot button. Unplug before changing any cable. Stop using any block that cracks.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "usb_cable",
+          "limiter"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798834268
+  }
+}

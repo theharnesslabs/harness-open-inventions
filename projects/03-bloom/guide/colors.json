@@ -1,0 +1,53 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Moonlit Lagoon",
+      "why": "Calm and a little magical, like a pool at dusk; suits a bedside table or reading corner.",
+      "colors": {
+        "outer_planter": "#1f5c63",
+        "inner_liner": "#efe6d2",
+        "electronics_pod": "#f2b84b",
+        "pod_gasket": "#1f5c63",
+        "cable_plug": "#efe6d2",
+        "light_diffuser": "#fffdf7"
+      }
+    },
+    {
+      "name": "Oat and Sage",
+      "why": "Quiet, soft and natural; suits pale wood, linen and a slow morning kitchen.",
+      "colors": {
+        "outer_planter": "#e6dcc8",
+        "inner_liner": "#b59f84",
+        "electronics_pod": "#7f9878",
+        "pod_gasket": "#e6dcc8",
+        "cable_plug": "#e6dcc8",
+        "light_diffuser": "#ffffff"
+      }
+    },
+    {
+      "name": "Desert Noon",
+      "why": "Sunny, warm and outgoing; suits a bright windowsill and a plant lover who enjoys bold color.",
+      "colors": {
+        "outer_planter": "#c8613c",
+        "inner_liner": "#f4e3c3",
+        "electronics_pod": "#17777a",
+        "pod_gasket": "#f4e3c3",
+        "cable_plug": "#f4e3c3",
+        "light_diffuser": "#fffaf0"
+      }
+    },
+    {
+      "name": "Midnight Plum",
+      "why": "Rich and theatrical, like a theater before the lights come up; suits a moody living room or evening bar cart.",
+      "colors": {
+        "outer_planter": "#4f1f33",
+        "inner_liner": "#e3b7ab",
+        "electronics_pod": "#ee7b5b",
+        "pod_gasket": "#4f1f33",
+        "cable_plug": "#4f1f33",
+        "light_diffuser": "#fff8f0"
+      }
+    }
+  ]
+}

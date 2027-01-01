@@ -1,0 +1,45 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Lost Key Yellow",
+      "why": "Bright and clever, like finding the key that fits; suits a busy kitchen, a workshop wall or a first-time maker's desk.",
+      "colors": {
+        "drawer_clip": "#1f4e5f",
+        "appliance_knob": "#1f4e5f",
+        "battery_cover": "#f3ead7",
+        "fit_coupon": "#f6b51e"
+      }
+    },
+    {
+      "name": "Quiet Linen",
+      "why": "Calm and soft, with a clay key that stands out gently; suits pale wood, white drawers and tidy homes.",
+      "colors": {
+        "drawer_clip": "#d9cdb8",
+        "appliance_knob": "#f4efe4",
+        "battery_cover": "#d9cdb8",
+        "fit_coupon": "#b9694a"
+      }
+    },
+    {
+      "name": "Poolside Repair",
+      "why": "Sunny and playful, with a coral key you won't lose in a drawer; suits families, classrooms and colorful kitchens.",
+      "colors": {
+        "drawer_clip": "#8fd0c6",
+        "appliance_knob": "#2463b0",
+        "battery_cover": "#8fd0c6",
+        "fit_coupon": "#ff6b4f"
+      }
+    },
+    {
+      "name": "Midnight Workshop",
+      "why": "Dark and sure of itself, with one hot orange key; suits black appliances, studios and serious tool drawers.",
+      "colors": {
+        "drawer_clip": "#25282c",
+        "appliance_knob": "#25282c",
+        "battery_cover": "#8b9096",
+        "fit_coupon": "#f26419"
+      }
+    }
+  ]
+}

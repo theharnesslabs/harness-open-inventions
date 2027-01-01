@@ -1,0 +1,43 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: BLOOM-F1, BLOOM-F2, BLOOM-F3, BLOOM-F4, BLOOM-F5, BLOOM-F6, BLOOM-A1, BLOOM-A2.
+TAI-17 failed: src/bloom.cpp:19:15: error: 'NIGHT_START_HOUR' was not declared in this scope
+src/bloom.cpp:19:40: error: 'NIGHT_START_HOUR' was not declared in this scope
+src/bloom.cpp:19:65: error: 'NIGHT_END_HOUR' was not declared in this scope
+src/bloom.cpp:19:88: error: 'NIGHT_END_HOUR' was not declared in this scope
+src/bloom.cpp:20:15: error: 'WATER_BELOW' was not declared in this scope
+src/bloom.cpp:20:34: error: 'WATER_BELOW' was not declared in this scope
+src/bloom.cpp:20:48: error: 'HYSTERESIS' was not declared in this scope
+src/bloom.cpp:20:62: error: 'SOON_BELOW' was not declared in this scope
+src/bloom.cpp:20:76: error: 'SOON_BELOW' was not declared in this scope
+src/bloom.cpp:20:89: error: 'HYSTERESIS' was not declared in this scope
+src/bloom.cpp:21:15: error: 'HYSTERESIS' was not declared in this scope
+src/bloom.cpp:21:34: error: 'LED_PERCENT' was not declared in this scope
+src/bloom.cpp:21:54: error: 'LED_PERCENT' was not declared in this scope
+src/bloom.cpp:36:46: error: 'LED_PERCENT' was not declared in this scope
+src/bloom.cpp:41:17: error: 'SOON_BELOW' was not declared in this scope
+src/bloom.cpp:42:18: error: 'WATER_BELOW' was not declared in this scope
+src/bloom.cpp:43:18: error: 'HYSTERESIS' was not declared in this scope
+src/bloom.cpp:44:47: error: 'NIGHT_START_HOUR' was not declared in this scope
+src/bloom.cpp:45:43: error: 'NIGHT_END_HOUR' was not declared in this scope
+========================== [FAILED] Took 2.17 seconds ==========================
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: BLOOM-F1, BLOOM-F2, BLOOM-F3, BLOOM-F4, BLOOM-F5, BLOOM-F6, BLOOM-A1, BLOOM-A2.
+TAI-17 failed: src/bloom.cpp:15:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 1.98 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: BLOOM-F1, BLOOM-F2, BLOOM-F3, BLOOM-F4, BLOOM-F5, BLOOM-F6, BLOOM-A1, BLOOM-A2.
+TAI-17 passed: Compiles for bloom (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   7.5% (used 24632 bytes from 327680 bytes)
+Flash: [=         ]  11.3% (used 354969 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 27.72 seconds =========================
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: BLOOM-F1, BLOOM-F2, BLOOM-F3, BLOOM-F4, BLOOM-F5, BLOOM-F6, BLOOM-A1, BLOOM-A2.
+TAI-17 passed: Compiles for bloom (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   7.5% (used 24632 bytes from 327680 bytes)
+Flash: [=         ]  11.3% (used 354953 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 31.86 seconds =========================

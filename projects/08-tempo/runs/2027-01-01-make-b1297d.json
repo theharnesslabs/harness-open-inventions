@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-make-b1297d",
+  "project_id": "08-tempo",
+  "stage": "make",
+  "started_at": "2027-01-01T19:33:09Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (94119af)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/08-tempo/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Start from 02-orbit's firmware",
+      "reason": "The requirements ask for shared code (TAI-12).",
+      "decided_by": "claude-code"
+    },
+    {
+      "decision": "Firmware draft",
+      "reason": "This is a firmware draft for Tempo's Low Tide concept. Both builds compile and the logic tests pass on a computer. Nothing has run on a board yet.\n\n**Two builds**\n- `tempo` is the dial: src/tempo.cpp with the logic in src/tempo.h.\n- `light` is a small ESP32-C3 in the base: src/light.cpp with the logic in src/light.h.\n- Both read the same settings. Copy config.example.h to src/tempo_config.h and flash both boards.\n\n**How it behaves**\n- **Set:** One click is one minute, from 1 to 90. Each minute gives a pulse and every fifth minute a stronger double pulse. At very fast speeds minute pulses can merge.\n- **Run:** Tap to start, pause or resume. Turning is ignored while running. To change the time, pause and turn, which starts a new setting.\n- **Vibration:** Swipe right for stronger or left for weaker: off, low, medium, high. The dial remembers the choice.\n- **Screen:** Large digits, a plain word for the state and an arc where the full circle is always 90 minutes. Arc colors too dark to read without color vision are refused.\n- **Light:** It starts at full tide and dims along a curve meant to make the glow sink at a steady speed. tide_halvings tunes it to the printed wall.\n- **End:** The light swells slowly for 30 seconds with 10 buzzes, then goes dark. A tap ends it early.\n\n**Radio:** The dial sends the light short unencrypted ESP-NOW broadcasts and joins no Wi-Fi network. Build step 5 asks for this wireless link. Set light_pair to 0 to turn it off. If the dial goes silent, the light fades out after 3 seconds.\n\n**Before first power-up**\n- Check every pin in board.h against the Waveshare schematic. All are UNCONFIRMED.\n- Count the ring's LEDs and enter their current from the datasheet. The 300 mA limit is only an estimate based on those two numbers.\n- Fit the fuse or limiter in the ring's 5 V wire.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: TEMPO-A1, TEMPO-A2, TEMPO-F1, TEMPO-F2, TEMPO-F3, TEMPO-F4, TEMPO-F5, TEMPO-F6."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for tempo (esp32-s3-devkitc-1), light (esp32-c3-devkitm-1). It has never run on a board. RAM:   [=         ]  13.7% (used 44736 bytes from 327680 bytes)\nFlash: [===       ]  25.9% (used 813613 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 24.49 seconds =========================\nRAM:   [=         ]  11.5% (used 37804 bytes from 327680 bytes)\nFlash: [==        ]  23.4% (used 735912 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 11.29 seconds =========================\ntempo          SUCCESS   00:00:24.485\nlight          SUCCESS   00:00:11.293"
+    },
+    {
+      "requirement_id": "TEMPO-F1 (vibration part)",
+      "result": "not_run",
+      "detail": "Rotation and touch come from Orbit's inputs.h, copied unchanged. The Orbit files I was given had no separate vibration driver, so Tempo has its own small one using Orbit's four-effect format. Moving both into a shared library is still to do."
+    },
+    {
+      "requirement_id": "TEMPO-F5 (optional sound)",
+      "result": "not_run",
+      "detail": "Vibration and light are done and there is no sound at all, so it is silent by default. There is no option to turn sound on, because the audio pins are unconfirmed and the board needs an external speaker."
+    },
+    {
+      "requirement_id": "TEMPO-A3",
+      "result": "not_run",
+      "detail": "A CI script has to compare Tempo's files and parts with Orbit's, and I can only write firmware files. In the firmware, only inputs.h is an unchanged copy. board.h keeps Orbit's dial pin values with new comments."
+    },
+    {
+      "requirement_id": "TEMPO-T5 (at least half of Orbit's code)",
+      "result": "not_run",
+      "detail": "Not measured, and the firmware probably misses it: one header is shared unchanged, while most of Orbit's other code is for Bluetooth and app modes that Tempo doesn't use."
+    },
+    {
+      "requirement_id": "TEMPO-T1 to TEMPO-T4",
+      "result": "not_run",
+      "detail": "These need a person and real hardware. The simulated drift test assumes a perfect clock, so it does not show the board's crystal accuracy. The setting-speed test shows only that the logic keeps up with 24 clicks in 2.9 s."
+    },
+    {
+      "requirement_id": "Confirmed pins and addresses",
+      "result": "not_run",
+      "detail": "No vendor page could be opened. All dial pins are leads from Orbit or third-party sites, and touch reset is off (-1) because the leads disagree. The ring's data pin, GPIO 4, is our own choice because no light board is named."
+    },
+    {
+      "requirement_id": "Safety: LED ring current limit on real hardware",
+      "result": "not_run",
+      "detail": "Firmware limits an estimate that assumes 20 mA per color and 1 mA per LED at rest. The ring has no named model, so measure the real current. The fuse or limiter is a hardware part that firmware can't provide."
+    },
+    {
+      "requirement_id": "Display, vibration and ring hardware behavior",
+      "result": "not_run",
+      "detail": "Compiled only. The ST77916 start-up list, the vibration motor type, how each effect number feels, the ring's color order and whether it accepts 3.3 V data all need checking on the real parts."
+    },
+    {
+      "requirement_id": "Low Tide's sinking glow",
+      "result": "not_run",
+      "detail": "The tests show the dimming curve, not what the eye sees. Whether the glow appears to sink depends on the filament, wall thickness and room light, so print a short test sleeve first."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/08-tempo/firmware/config.example.h",
+      "sha256": "1d63b3bc450d63fd3869ce02cf21a9ffe131ca642ff8f2c20f35ea156ea8448c",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/board.h",
+      "sha256": "deaa1d8523f3e7af8e489ecad17bc7278410ee0ba762d3c31e40c34667b108f5",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/inputs.h",
+      "sha256": "1b1b0e42488e4c679d20eeecad44e38960a45fd02357d7a0320c9afd5a3e4f7d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/light.cpp",
+      "sha256": "4a26cc099a403b51f03ace30f9a092a47f523de29492e59987c5b52754b08404",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/light.h",
+      "sha256": "34a937202acc10c63c68def44dd8fa8a4c98b0bacb9876c8937082a650f41084",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/tempo.cpp",
+      "sha256": "aa91f05e6bf679508864ef017168bd71ac3ef2bf4e1b076a3aa93eae677c27ac",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/tempo.h",
+      "sha256": "93253ce3b748be91ce914651d3ac4e7c7e9b29fe2c044f1cbbccb9c6447e6244",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/src/tempo_settings.h",
+      "sha256": "2f61845416fbdc010d39aa6ca1863cbed5e519fda77064175e644b096e537147",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/test/test_logic.cpp",
+      "sha256": "38028f322783c5c9aa2a3e4cd8f3fc80b4ef535e5f4c4eb8ee6cd1f8e2dc3491",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/08-tempo/firmware/platformio.ini",
+      "sha256": "9b6288867dd82a9a6112ea44e6feaf4be091de06da0b50ca0981e1078bc2cc17",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.4984,
+  "is_example": false,
+  "duration_seconds": 515.4
+}

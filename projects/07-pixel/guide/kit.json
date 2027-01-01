@@ -1,0 +1,2443 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "Pick a face, and the game begins",
+    "subhead": "Open Handheld is a game console for makers to print and build themselves, where each faceplate is designed to open its own game.",
+    "problem": "You have ten minutes and you want to play. First comes a menu, then another menu, and the mood is gone. And when one button wears out, the whole thing often ends up in a drawer.",
+    "what": "Open Handheld is a two-handed console with a 2.8-inch screen, a D-pad, four action buttons and two shoulder buttons. Its faceplates are game masks, each with its own outline and raised pattern. Small pegs behind the mask press two hidden switches, and that tells the console which game you chose.",
+    "how": "Hook a mask over the top edge and fasten two screws at the bottom. Switch on, and the matching game is designed to open. Want something else? The menu is planned to open any game with any mask.",
+    "world": "When people can open up a console, they can repair it, reshape it and teach with it. One person makes a game, another draws its mask, and a third moves the buttons for a left-handed friend. The plans are open, so each good idea can become the next person's starting point.",
+    "who": "It's for advanced makers who enjoy printing, soldering and careful battery work, and it isn't for anyone who wants a finished console out of a box.",
+    "pains": [
+      {
+        "pain": "Menus eat your ten free minutes",
+        "fix": "Fit the maze mask, switch on, and it's designed to go straight to the maze."
+      },
+      {
+        "pain": "One worn button can end a console",
+        "fix": "The D-pad, buttons and faceplate are separate prints, so you can replace the piece that wore out."
+      },
+      {
+        "pain": "Most consoles are made for someone else",
+        "fix": "Choose which thumb gets the action buttons, how deep the grip is and how tall the buttons stand, then print yours."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need a new mask for every game?",
+        "a": "No. The two hidden switches can tell three masks apart, plus no mask at all. The menu is planned for everything else, including games you make."
+      },
+      {
+        "q": "Does it come with games I already know?",
+        "a": "No. The plan is three original games: a runner, a puzzle and a maze. They still have to be written, and no commercial games are included."
+      },
+      {
+        "q": "What don't you know yet?",
+        "a": "Quite a lot. Nobody has built it, so the fit, the feel of the buttons, the battery life, the heat and the charging are all untested. Many part sizes are estimates, so measure yours before you print."
+      }
+    ],
+    "film": {
+      "hook": "Ten minutes to play. Why spend them in menus?",
+      "turn": "What if you could pick a game by hand?",
+      "reveal": "A handheld console with a face per game",
+      "inside": "Small pegs press hidden switches to choose the game.",
+      "build": "Print it. Build it. Make the next mask yours.",
+      "promise": "Change the face. Change the game.",
+      "front": "+z"
+    },
+    "works": [
+      {
+        "say": "Choose the maze mask and fit it on.",
+        "moves": [
+          {
+            "what": "faceplate",
+            "do": "slide",
+            "axis": "z",
+            "how": "arrive",
+            "amount": 14.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Two pegs press two hidden switches.",
+        "moves": [
+          {
+            "what": "code_in",
+            "do": "press",
+            "axis": "z",
+            "how": "go",
+            "amount": -0.4,
+            "color": ""
+          },
+          {
+            "what": "code_out",
+            "do": "press",
+            "axis": "z",
+            "how": "go",
+            "amount": -0.4,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "The screen lights, and the maze opens.",
+        "moves": [
+          {
+            "what": "lcd",
+            "do": "glow",
+            "axis": "z",
+            "how": "go",
+            "amount": 0.8,
+            "color": "#9fd8ff"
+          }
+        ]
+      },
+      {
+        "say": "Press the D-pad to find your way.",
+        "moves": [
+          {
+            "what": "dpad",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -0.5,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "The speaker plays a sound as you turn.",
+        "moves": [
+          {
+            "what": "speaker",
+            "do": "shake",
+            "axis": "z",
+            "how": "return",
+            "amount": 0.3,
+            "color": ""
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "A small game board reads fourteen switches, draws on a 2.8-inch screen, plays sound and saves to a microSD card. Two of the switches sit behind the faceplate, where pegs on each game mask press them. A ready-made charger and 5 V board runs it from a protected battery. Nobody has built it, and no program has been checked against this wiring.",
+    "board": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, with USB-C (exact model to be chosen)",
+    "power": {
+      "source": "Ready-made protected 2,000 mAh lithium battery through a ready-made charger and 5 V board with power sharing. For first tests, USB-C into the game board with the battery left out.",
+      "voltage": "3.7 V battery, 5 V from the charger board, 3.3 V from the game board",
+      "notes": "The supply limits aren't confirmed, so no current budget has been added up. Check the datasheets of the exact boards you buy. A diode stops the data port's USB power from flowing back into the charger board. Volume is a button combination in the program, so there is no volume part. The case has no opening for a power switch, so the program needs a sleep mode, and the boards still draw a little power while asleep.",
+      "rails": []
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C",
+        "role": "Runs the games. Its data port faces the bottom edge on the button side. Must fit in about 23 x 54 mm with no header pins fitted.",
+        "quantity": 1,
+        "size_mm": [
+          23,
+          54,
+          5.8
+        ],
+        "position_mm": [
+          48.5,
+          -5.5,
+          5.0
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C",
+          "size_mm": [
+            23,
+            54,
+            5.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "lcd",
+        "name": "2.8-inch SPI LCD, 320 x 240, ILI9341 (MSP2806 type)",
+        "role": "The screen, behind its window. The box shows the circuit board and its back parts; the glass reaches about 1.2 mm further into its pocket. Outline is published, depth is assumed.",
+        "quantity": 1,
+        "size_mm": [
+          86,
+          50,
+          4.9
+        ],
+        "position_mm": [
+          0,
+          0,
+          14.9
+        ],
+        "size_source": "assumed",
+        "power_w": 0.31,
+        "options": [],
+        "pick": {
+          "name": "2.8-inch SPI LCD, 320 x 240, ILI9341 (MSP2806 type)",
+          "size_mm": [
+            86,
+            50,
+            4.9
+          ],
+          "size_source": "assumed",
+          "power_w": 0.31
+        },
+        "chosen": -1
+      },
+      {
+        "id": "charger",
+        "name": "USB-C charger and 5 V board with power sharing",
+        "role": "Charges the battery and makes 5 V. Its port faces the bottom edge on the D-pad side. Leave off any USB-A socket. Length and width are published for the Adafruit 2465; the height without USB-A is assumed.",
+        "quantity": 1,
+        "size_mm": [
+          23,
+          45,
+          5.8
+        ],
+        "position_mm": [
+          -48.5,
+          -10,
+          5.0
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "USB-C charger and 5 V board with power sharing",
+          "size_mm": [
+            23,
+            45,
+            5.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "battery",
+        "name": "Protected 2,000 mAh lithium battery with lead",
+        "role": "Powers the console from its own smooth-walled bay, with room on every side",
+        "quantity": 1,
+        "size_mm": [
+          60,
+          36,
+          7
+        ],
+        "position_mm": [
+          0,
+          9.2,
+          6.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Protected 2,000 mAh lithium battery with lead",
+          "size_mm": [
+            60,
+            36,
+            7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sd",
+        "name": "microSD card breakout, 3.3 V",
+        "role": "Holds games and saves. Its slot faces the bottom edge; raise it on foam tape to meet the opening.",
+        "quantity": 1,
+        "size_mm": [
+          18,
+          18,
+          3.4
+        ],
+        "position_mm": [
+          17,
+          -23.3,
+          5.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "microSD card breakout, 3.3 V",
+          "size_mm": [
+            18,
+            18,
+            3.4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "amp",
+        "name": "MAX98357A amplifier board",
+        "role": "Drives the speaker. Sits above the card board on insulating foam tape.",
+        "quantity": 1,
+        "size_mm": [
+          18,
+          18,
+          2.7
+        ],
+        "position_mm": [
+          17,
+          -22.5,
+          8.8
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "MAX98357A amplifier board",
+          "size_mm": [
+            18,
+            18,
+            2.7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "speaker",
+        "name": "Small speaker, about 30 x 20 mm",
+        "role": "Plays sound through the grille in the back",
+        "quantity": 1,
+        "size_mm": [
+          30,
+          20,
+          4
+        ],
+        "position_mm": [
+          -17,
+          -21.8,
+          4.05
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Small speaker, about 30 x 20 mm",
+          "size_mm": [
+            30,
+            20,
+            4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "board_l",
+        "name": "Prototype board, D-pad side",
+        "role": "Carries the D-pad and two mask switches. The box shows the main area; a tongue of the same piece runs down to the mask switches, notched around the battery bay ear.",
+        "quantity": 1,
+        "size_mm": [
+          26.4,
+          27.7,
+          1.6
+        ],
+        "position_mm": [
+          -57.2,
+          6.65,
+          10.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Prototype board, D-pad side",
+          "size_mm": [
+            26.4,
+            27.7,
+            1.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "board_r",
+        "name": "Prototype board, button side",
+        "role": "Carries the four action switches, Select and Start. The box shows the main area; a tongue of the same piece runs down to Select and Start, notched around the battery bay ear.",
+        "quantity": 1,
+        "size_mm": [
+          26.4,
+          27.7,
+          1.6
+        ],
+        "position_mm": [
+          57.2,
+          6.65,
+          10.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Prototype board, button side",
+          "size_mm": [
+            26.4,
+            27.7,
+            1.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "board_sl",
+        "name": "Prototype board strip, left shoulder",
+        "role": "Stands in the back shell's slots behind the left shoulder button",
+        "quantity": 1,
+        "size_mm": [
+          14.4,
+          1.6,
+          8
+        ],
+        "position_mm": [
+          -53,
+          24.95,
+          6.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Prototype board strip, left shoulder",
+          "size_mm": [
+            14.4,
+            1.6,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "board_sr",
+        "name": "Prototype board strip, right shoulder",
+        "role": "Stands in the back shell's slots behind the right shoulder button",
+        "quantity": 1,
+        "size_mm": [
+          14.4,
+          1.6,
+          8
+        ],
+        "position_mm": [
+          53,
+          24.95,
+          6.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Prototype board strip, right shoulder",
+          "size_mm": [
+            14.4,
+            1.6,
+            8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_up",
+        "name": "Tactile switch with silicone pad",
+        "role": "D-pad up",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          -58.7,
+          15.5,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_down",
+        "name": "Tactile switch with silicone pad",
+        "role": "D-pad down",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          -58.7,
+          -1.5,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_left",
+        "name": "Tactile switch with silicone pad",
+        "role": "D-pad left",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          -67.2,
+          7,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_right",
+        "name": "Tactile switch with silicone pad",
+        "role": "D-pad right",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          -50.2,
+          7,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_1",
+        "name": "Tactile switch with silicone pad",
+        "role": "Action button with one dot, right",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          67.2,
+          7,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_2",
+        "name": "Tactile switch with silicone pad",
+        "role": "Action button with two dots, top",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          58.7,
+          15.5,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_3",
+        "name": "Tactile switch with silicone pad",
+        "role": "Action button with three dots, left",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          50.2,
+          7,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_4",
+        "name": "Tactile switch with silicone pad",
+        "role": "Action button with four dots, bottom",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          58.7,
+          -1.5,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_select",
+        "name": "Tactile switch with silicone pad",
+        "role": "Select",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          52.9,
+          -18,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_start",
+        "name": "Tactile switch with silicone pad",
+        "role": "Start, and the wake button",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          5
+        ],
+        "position_mm": [
+          64.5,
+          -18,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_l",
+        "name": "Tactile switch with silicone pad",
+        "role": "Left shoulder button",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          5,
+          6
+        ],
+        "position_mm": [
+          -53,
+          28.3,
+          7.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            5,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "sw_r",
+        "name": "Tactile switch with silicone pad",
+        "role": "Right shoulder button",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          5,
+          6
+        ],
+        "position_mm": [
+          53,
+          28.3,
+          7.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            5,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "code_in",
+        "name": "Tactile switch with silicone pad",
+        "role": "Hidden mask switch, inner peg. Shown pressed by the maze mask.",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          4.6
+        ],
+        "position_mm": [
+          -52.9,
+          -18,
+          13.3
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            4.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "code_out",
+        "name": "Tactile switch with silicone pad",
+        "role": "Hidden mask switch, outer peg. Shown pressed by the maze mask.",
+        "quantity": 1,
+        "size_mm": [
+          6,
+          6,
+          4.6
+        ],
+        "position_mm": [
+          -64.5,
+          -18,
+          13.3
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Tactile switch with silicone pad",
+          "size_mm": [
+            6,
+            6,
+            4.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "diode",
+        "name": "1N5819 Schottky diode",
+        "role": "Keeps USB power at the data port out of the charger board",
+        "quantity": 1,
+        "size_mm": [
+          3,
+          5.5,
+          3
+        ],
+        "position_mm": [
+          -64,
+          -2,
+          4
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "1N5819 Schottky diode",
+          "size_mm": [
+            3,
+            5.5,
+            3
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "r_top",
+        "name": "100 kilohm resistor",
+        "role": "Upper half of the battery voltage divider",
+        "quantity": 1,
+        "size_mm": [
+          2.5,
+          5,
+          2.5
+        ],
+        "position_mm": [
+          -64,
+          7,
+          4
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "100 kilohm resistor",
+          "size_mm": [
+            2.5,
+            5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "r_bot",
+        "name": "100 kilohm resistor",
+        "role": "Lower half of the battery voltage divider",
+        "quantity": 1,
+        "size_mm": [
+          2.5,
+          5,
+          2.5
+        ],
+        "position_mm": [
+          -64,
+          14,
+          4
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "100 kilohm resistor",
+          "size_mm": [
+            2.5,
+            5,
+            2.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "battery.+",
+        "to": "charger.BAT",
+        "signal": "Battery +",
+        "note": "Check polarity with a meter first. Connect last."
+      },
+      {
+        "from": "battery.-",
+        "to": "charger.GND",
+        "signal": "Battery -",
+        "note": "Check polarity with a meter first. Connect last."
+      },
+      {
+        "from": "charger.5V",
+        "to": "diode.A",
+        "signal": "5V",
+        "note": null
+      },
+      {
+        "from": "diode.K",
+        "to": "mcu.5V",
+        "signal": "5V",
+        "note": "The striped end goes to the game board"
+      },
+      {
+        "from": "charger.GND",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "charger.BAT",
+        "to": "r_top.1",
+        "signal": "Battery sense",
+        "note": null
+      },
+      {
+        "from": "r_top.2",
+        "to": "r_bot.1",
+        "signal": "Half battery voltage",
+        "note": null
+      },
+      {
+        "from": "r_bot.1",
+        "to": "mcu.GPIO1",
+        "signal": "Analog battery sense",
+        "note": "Half the battery voltage"
+      },
+      {
+        "from": "r_bot.2",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.5V",
+        "to": "lcd.VCC",
+        "signal": "5V",
+        "note": "Module is published for 3.3 to 5 V"
+      },
+      {
+        "from": "mcu.GND",
+        "to": "lcd.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO10",
+        "to": "lcd.CS",
+        "signal": "SPI CS",
+        "note": null
+      },
+      {
+        "from": "mcu.EN",
+        "to": "lcd.RESET",
+        "signal": "Reset",
+        "note": "Shared with the board's reset pin, sometimes marked RST"
+      },
+      {
+        "from": "mcu.GPIO9",
+        "to": "lcd.DC/RS",
+        "signal": "Data/command",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO11",
+        "to": "lcd.SDI(MOSI)",
+        "signal": "SPI MOSI",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO12",
+        "to": "lcd.SCK",
+        "signal": "SPI clock",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO18",
+        "to": "lcd.LED",
+        "signal": "Backlight PWM",
+        "note": "Check the module's LED pin current first"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "sd.VCC",
+        "signal": "3.3V",
+        "note": null
+      },
+      {
+        "from": "mcu.GND",
+        "to": "sd.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO14",
+        "to": "sd.CS",
+        "signal": "SPI CS",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO11",
+        "to": "sd.MOSI",
+        "signal": "SPI MOSI",
+        "note": "Shared with the screen"
+      },
+      {
+        "from": "mcu.GPIO13",
+        "to": "sd.MISO",
+        "signal": "SPI MISO",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO12",
+        "to": "sd.SCK",
+        "signal": "SPI clock",
+        "note": "Shared with the screen"
+      },
+      {
+        "from": "mcu.5V",
+        "to": "amp.VIN",
+        "signal": "5V",
+        "note": null
+      },
+      {
+        "from": "mcu.GND",
+        "to": "amp.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO15",
+        "to": "amp.BCLK",
+        "signal": "I2S bit clock",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO16",
+        "to": "amp.LRC",
+        "signal": "I2S word clock",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO17",
+        "to": "amp.DIN",
+        "signal": "I2S data",
+        "note": null
+      },
+      {
+        "from": "amp.+",
+        "to": "speaker.+",
+        "signal": "Speaker +",
+        "note": null
+      },
+      {
+        "from": "amp.-",
+        "to": "speaker.-",
+        "signal": "Speaker -",
+        "note": "Never join this to GND"
+      },
+      {
+        "from": "sw_up.A",
+        "to": "mcu.GPIO4",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_up.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_down.A",
+        "to": "mcu.GPIO5",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_down.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_left.A",
+        "to": "mcu.GPIO6",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_left.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_right.A",
+        "to": "mcu.GPIO7",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_right.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_1.A",
+        "to": "mcu.GPIO38",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_1.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_2.A",
+        "to": "mcu.GPIO39",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_2.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_3.A",
+        "to": "mcu.GPIO40",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_3.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_4.A",
+        "to": "mcu.GPIO41",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_4.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_select.A",
+        "to": "mcu.GPIO42",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_select.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_start.A",
+        "to": "mcu.GPIO2",
+        "signal": "Button and wake",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_start.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_l.A",
+        "to": "mcu.GPIO47",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_l.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "sw_r.A",
+        "to": "mcu.GPIO48",
+        "signal": "Button",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "sw_r.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "code_in.A",
+        "to": "mcu.GPIO8",
+        "signal": "Mask code",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "code_in.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "code_out.A",
+        "to": "mcu.GPIO21",
+        "signal": "Mask code",
+        "note": "Internal pull-up"
+      },
+      {
+        "from": "code_out.B",
+        "to": "mcu.GND",
+        "signal": "GND",
+        "note": null
+      }
+    ],
+    "cautions": [
+      "This uses a rechargeable lithium battery, which can catch fire if it's crushed, punctured, overheated or wired backwards. Buy a ready-made one with built-in protection, and use a ready-made charging board.",
+      "Check the battery's plus and minus wires with a meter before connecting. Watch the first charge, never charge unattended during testing, and stop if anything gets hot or swells.",
+      "Nobody has tested the fit, the heat or the charging.",
+      "Get everything working on USB power at the data port first, with the battery left out.",
+      "Use one USB port at a time. Disconnect the battery when loading programs.",
+      "The wiring hasn't been checked against a program. No pin file exists yet.",
+      "The wiring uses 25 GPIO pins and leaves no easy spares. Check that your exact board brings them all out and doesn't use GPIO38 or GPIO48 for a light. If it does, this plan needs a pin expander.",
+      "Confirm that the charger board has USB-C, power sharing and a charge current your battery allows. The published facts for the Adafruit 2465 don't confirm its port type.",
+      "The screen's published page says its data/command pin is high for register and low for data. Check that against the ILI9341 datasheet before writing the driver.",
+      "Most part sizes are assumed. Measure every part before printing.",
+      "There is no power switch opening in the case. Disconnect the battery before storing the console."
+    ],
+    "version": 1,
+    "written_at": 1798833470,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 1.0,
+              "-x": 5.0,
+              "+y": 12.0,
+              "-y": 0.5,
+              "+z": 12.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 2,
+            "message": "Little room to get fingers in: the most is 12 mm on the back; tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "lcd",
+          "name": "2.8-inch SPI LCD, 320 x 240, ILI9341 (MSP2806 type)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 8.0,
+              "-y": 8.0,
+              "+z": 2.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 3,
+            "message": "Little room to get fingers in: the most is 8 mm on the back; tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "charger",
+          "name": "USB-C charger and 5 V board with power sharing",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 3.0,
+              "-x": 1.0,
+              "+y": 20.0,
+              "-y": 0.5,
+              "+z": 3.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 2,
+            "message": "Room to get it in from the back (20 mm clear); tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "battery",
+          "name": "Protected 2,000 mAh lithium battery with lead",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": 2.0,
+              "-y": 2.0,
+              "+z": 1.0,
+              "-z": 2.0
+            },
+            "finger_room": false,
+            "tight_sides": 0,
+            "message": "Little room to get fingers in: the most is 2 mm on the right"
+          }
+        },
+        {
+          "id": "sd",
+          "name": "microSD card breakout, 3.3 V",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 30.0,
+              "+y": 3.0,
+              "-y": "open",
+              "+z": 12.0,
+              "-z": 2.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the front (open)"
+          }
+        },
+        {
+          "id": "amp",
+          "name": "MAX98357A amplifier board",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 30.0,
+              "+y": 2.0,
+              "-y": 2.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "speaker",
+          "name": "Small speaker, about 30 x 20 mm",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 1.0,
+              "+z": 12.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 4,
+            "message": "Little room to get fingers in: the most is 12 mm on the top; tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "board_l",
+          "name": "Prototype board, D-pad side",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 0.5,
+              "+y": 2.0,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 8.0
+            },
+            "finger_room": false,
+            "tight_sides": 3,
+            "message": "Little room to get fingers in: the most is 12 mm on the right; tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "board_r",
+          "name": "Prototype board, button side",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 12.0,
+              "+y": 2.0,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 8.0
+            },
+            "finger_room": false,
+            "tight_sides": 3,
+            "message": "Little room to get fingers in: the most is 12 mm on the left; tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "board_sl",
+          "name": "Prototype board strip, left shoulder",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 8.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 5,
+            "message": "Little room to get fingers in: the most is 8 mm on the top; tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "board_sr",
+          "name": "Prototype board strip, right shoulder",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 8.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 5,
+            "message": "Little room to get fingers in: the most is 8 mm on the top; tight against plastic on 5 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "sw_up",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 12.0,
+              "+y": 16.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_down",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 12.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_left",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 0.5,
+              "+y": 16.0,
+              "-y": 16.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 2,
+            "message": "Room to get it in from the bottom (open); tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "sw_right",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 16.0,
+              "-x": 20.0,
+              "+y": 8.0,
+              "-y": 12.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_1",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 30.0,
+              "+y": 16.0,
+              "-y": 16.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 2,
+            "message": "Room to get it in from the bottom (open); tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "sw_2",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 8.0,
+              "+y": 16.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_3",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 20.0,
+              "-x": 16.0,
+              "+y": 8.0,
+              "-y": 12.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_4",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        },
+        {
+          "id": "sw_select",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": "open",
+              "-x": 5.0,
+              "+y": 30.0,
+              "-y": 5.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the right (open)"
+          }
+        },
+        {
+          "id": "sw_start",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": "open",
+              "-x": 30.0,
+              "+y": 30.0,
+              "-y": 2.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the right (open)"
+          }
+        },
+        {
+          "id": "sw_l",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": 0.5,
+              "-y": 30.0,
+              "+z": 8.0,
+              "-z": 3.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the front (30 mm clear)"
+          }
+        },
+        {
+          "id": "sw_r",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 2.0,
+              "+y": 0.5,
+              "-y": 30.0,
+              "+z": 8.0,
+              "-z": 3.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the front (30 mm clear)"
+          }
+        },
+        {
+          "id": "code_in",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 5.0,
+              "-x": "open",
+              "+y": 30.0,
+              "-y": 5.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the left (open)"
+          }
+        },
+        {
+          "id": "code_out",
+          "name": "Tactile switch with silicone pad",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": "open",
+              "+y": 30.0,
+              "-y": 2.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the left (open)"
+          }
+        },
+        {
+          "id": "diode",
+          "name": "1N5819 Schottky diode",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 8.0,
+              "+y": 20.0,
+              "-y": 16.0,
+              "+z": 12.0,
+              "-z": 1.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "r_top",
+          "name": "100 kilohm resistor",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 8.0,
+              "+y": 12.0,
+              "-y": 30.0,
+              "+z": 12.0,
+              "-z": 1.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "r_bot",
+          "name": "100 kilohm resistor",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 8.0,
+              "+y": 5.0,
+              "-y": 30.0,
+              "+z": 16.0,
+              "-z": 1.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.31,
+        "rise_c": 1.7,
+        "inside_c": 26.7,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C",
+          "USB-C charger and 5 V board with power sharing",
+          "Protected 2,000 mAh lithium battery with lead",
+          "microSD card breakout, 3.3 V",
+          "MAX98357A amplifier board",
+          "Small speaker, about 30 x 20 mm",
+          "Prototype board, D-pad side",
+          "Prototype board, button side",
+          "Prototype board strip, left shoulder",
+          "Prototype board strip, right shoulder",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "Tactile switch with silicone pad",
+          "1N5819 Schottky diode",
+          "100 kilohm resistor",
+          "100 kilohm resistor"
+        ],
+        "message": "About 2 °C above the room in a closed case (0.31 W over 369 cm²). Not counted (no datasheet power): ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C, USB-C charger and 5 V board with power sharing, Protected 2,000 mAh lithium battery with lead, microSD card breakout, 3.3 V….",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "fits",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C",
+        "2.8-inch SPI LCD, 320 x 240, ILI9341 (MSP2806 type)",
+        "USB-C charger and 5 V board with power sharing",
+        "Protected 2,000 mAh lithium battery with lead",
+        "microSD card breakout, 3.3 V",
+        "MAX98357A amplifier board",
+        "Small speaker, about 30 x 20 mm",
+        "Prototype board, D-pad side",
+        "Prototype board, button side",
+        "Prototype board strip, left shoulder",
+        "Prototype board strip, right shoulder",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "Tactile switch with silicone pad",
+        "1N5819 Schottky diode",
+        "100 kilohm resistor",
+        "100 kilohm resistor"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build your Open Handheld",
+    "time_estimate": null,
+    "tools_needed": [
+      "Soldering iron and solder",
+      "Multimeter",
+      "Calipers",
+      "Screwdrivers for your M3 and M2.5 screws",
+      "Wire strippers and flush cutters",
+      "Small saw or cutter for prototype board",
+      "Small drill for the switch board holes",
+      "Computer and USB-C data cable",
+      "Soft cloth"
+    ],
+    "printed_parts": [
+      {
+        "name": "front_shell",
+        "quantity": 1,
+        "note": "Prints with its front face down"
+      },
+      {
+        "name": "back_shell",
+        "quantity": 1,
+        "note": "Prints with its outside face down"
+      },
+      {
+        "name": "faceplate",
+        "quantity": 1,
+        "note": "Prints with its patterned face down. The default is the maze mask."
+      },
+      {
+        "name": "dpad",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "face_buttons",
+        "quantity": 1,
+        "note": "Six caps joined by a thin spring web. Don't cut them apart."
+      },
+      {
+        "name": "shoulder_buttons",
+        "quantity": 1,
+        "note": "Two buttons joined by one strap"
+      },
+      {
+        "name": "battery_bay",
+        "quantity": 1,
+        "note": "Smooth any rough spots inside before use"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, USB-C, no header pins fitted",
+        "quantity": 1
+      },
+      {
+        "name": "2.8-inch SPI LCD, 320 x 240, ILI9341",
+        "quantity": 1
+      },
+      {
+        "name": "USB-C charger and 5 V board with power sharing",
+        "quantity": 1
+      },
+      {
+        "name": "Protected 2,000 mAh lithium battery with lead",
+        "quantity": 1
+      },
+      {
+        "name": "3.3 V microSD card breakout",
+        "quantity": 1
+      },
+      {
+        "name": "microSD card",
+        "quantity": 1
+      },
+      {
+        "name": "MAX98357A amplifier board",
+        "quantity": 1
+      },
+      {
+        "name": "Small speaker, about 30 x 20 mm",
+        "quantity": 1
+      },
+      {
+        "name": "Tactile switch",
+        "quantity": 14
+      },
+      {
+        "name": "Silicone pad",
+        "quantity": 14
+      },
+      {
+        "name": "1.6 mm prototype board, enough to cut four pieces",
+        "quantity": 1
+      },
+      {
+        "name": "1N5819 Schottky diode",
+        "quantity": 1
+      },
+      {
+        "name": "100 kilohm resistor",
+        "quantity": 2
+      },
+      {
+        "name": "M3 x 12 mm screw, for the case",
+        "quantity": 4
+      },
+      {
+        "name": "M3 x 6 mm low-profile screw, for the battery bay",
+        "quantity": 4
+      },
+      {
+        "name": "M3 x 8 mm countersunk screw, for the mask",
+        "quantity": 2
+      },
+      {
+        "name": "M2.5 x 6 mm low-profile screw, for the switch boards",
+        "quantity": 6
+      },
+      {
+        "name": "Thin flexible hook-up wire, assorted colors",
+        "quantity": 1
+      },
+      {
+        "name": "Insulating foam tape",
+        "quantity": 1
+      },
+      {
+        "name": "Heat-shrink tube, assorted",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure the parts",
+        "detail": "Lay out every part and measure the battery, screen, switches and boards. Compare them with the Fit settings and change those before you print. Try one M3 screw in a scrap print too.",
+        "caution": "Nobody has built this yet, and most part sizes and screw lengths are estimates. Keep the battery disconnected and away from metal tools.",
+        "action": "check",
+        "components": [
+          "mcu",
+          "lcd",
+          "charger",
+          "battery",
+          "sd",
+          "amp",
+          "speaker"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the switches",
+        "detail": "Cut two wing boards and two small shoulder strips. Notch each wing board around the battery bay ear and drill it to match the three posts in the front shell. Solder each switch under its button, then add its silicone pad.",
+        "caution": "Check the switch positions against the printed shell before soldering.",
+        "action": "solder",
+        "components": [
+          "board_l",
+          "board_r",
+          "board_sl",
+          "board_sr",
+          "sw_up",
+          "sw_down",
+          "sw_left",
+          "sw_right",
+          "sw_1",
+          "sw_2",
+          "sw_3",
+          "sw_4",
+          "sw_select",
+          "sw_start",
+          "sw_l",
+          "sw_r",
+          "code_in",
+          "code_out"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the game mask",
+        "detail": "Hook the faceplate over the top edge of the front shell. Lower it until it sits flat, then fit the two countersunk M3 screws at the bottom.",
+        "caution": "Don't force the screws. They cut their own thread in the plastic.",
+        "action": "fasten",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1,
+          3
+        ]
+      },
+      {
+        "title": "Drop in the controls",
+        "detail": "Lay the front shell face down on a soft cloth. Drop the D-pad and the joined buttons into their openings from behind. Check that every cap moves freely.",
+        "caution": "The thin web between the buttons is a spring, so handle it gently.",
+        "action": "place",
+        "components": [],
+        "wires": [],
+        "printed": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Fasten the switch boards",
+        "detail": "Set each wing board on its three posts with the switches facing the caps. Fasten each with three M2.5 screws, then press every button and feel for a click. The maze mask's pegs should hold both hidden switches down.",
+        "caution": "Stop if a switch binds. Check the switch plus pad height before tightening more.",
+        "action": "fasten",
+        "components": [
+          "board_l",
+          "board_r",
+          "sw_up",
+          "sw_down",
+          "sw_left",
+          "sw_right",
+          "sw_1",
+          "sw_2",
+          "sw_3",
+          "sw_4",
+          "sw_select",
+          "sw_start",
+          "code_in",
+          "code_out"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit screen and battery bay",
+        "detail": "Solder long wires to the screen's pins, then lay it glass down between the corner ribs. Route the wires out to the side, set the empty battery bay over it and fasten its four ears with low-profile M3 screws.",
+        "caution": "The bay must not press on the screen. Stop if it doesn't sit flat on its posts.",
+        "action": "fasten",
+        "components": [
+          "lcd"
+        ],
+        "wires": [],
+        "printed": [
+          7
+        ]
+      },
+      {
+        "title": "Mount the back boards",
+        "detail": "Use foam tape to fix the game board, charger, card board and speaker inside the back shell. Line up both USB-C ports and the card slot with their openings. Tape the amplifier above the card board with insulation between them.",
+        "caution": "Keep solder joints from touching other boards, and keep the vent slots as clear as you can.",
+        "action": "place",
+        "components": [
+          "mcu",
+          "charger",
+          "sd",
+          "amp",
+          "speaker"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the shoulder buttons",
+        "detail": "Slide the two shoulder strips into the slots in the back shell, switches facing out. Lower the shoulder strap into the notches along the top wall and check that both buttons click.",
+        "caution": null,
+        "action": "insert",
+        "components": [
+          "board_sl",
+          "board_sr",
+          "sw_l",
+          "sw_r"
+        ],
+        "wires": [],
+        "printed": [
+          6
+        ]
+      },
+      {
+        "title": "Wire the controls",
+        "detail": "Lay the two halves side by side like an open book. Run one wire from each switch to its own pin, and join the other side of each switch to ground. Leave enough slack to open the case again.",
+        "caution": "Use the meter to check that no button pin is shorted to ground while its switch is released. The two mask switches will read closed while the maze mask is fitted.",
+        "action": "wire",
+        "components": [
+          "mcu",
+          "sw_up",
+          "sw_down",
+          "sw_left",
+          "sw_right",
+          "sw_1",
+          "sw_2",
+          "sw_3",
+          "sw_4",
+          "sw_select",
+          "sw_start",
+          "sw_l",
+          "sw_r",
+          "code_in",
+          "code_out"
+        ],
+        "wires": [
+          "sw_up.A->mcu.GPIO4",
+          "sw_up.B->mcu.GND",
+          "sw_down.A->mcu.GPIO5",
+          "sw_down.B->mcu.GND",
+          "sw_left.A->mcu.GPIO6",
+          "sw_left.B->mcu.GND",
+          "sw_right.A->mcu.GPIO7",
+          "sw_right.B->mcu.GND",
+          "sw_1.A->mcu.GPIO38",
+          "sw_1.B->mcu.GND",
+          "sw_2.A->mcu.GPIO39",
+          "sw_2.B->mcu.GND",
+          "sw_3.A->mcu.GPIO40",
+          "sw_3.B->mcu.GND",
+          "sw_4.A->mcu.GPIO41",
+          "sw_4.B->mcu.GND",
+          "sw_select.A->mcu.GPIO42",
+          "sw_select.B->mcu.GND",
+          "sw_start.A->mcu.GPIO2",
+          "sw_start.B->mcu.GND",
+          "sw_l.A->mcu.GPIO47",
+          "sw_l.B->mcu.GND",
+          "sw_r.A->mcu.GPIO48",
+          "sw_r.B->mcu.GND",
+          "code_in.A->mcu.GPIO8",
+          "code_in.B->mcu.GND",
+          "code_out.A->mcu.GPIO21",
+          "code_out.B->mcu.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Wire screen, sound and power",
+        "detail": "Solder the screen, card board, amplifier and speaker wires. Then add the diode and the two resistors, cover their bare legs with heat-shrink and tape them beside the charger. Point the diode's stripe toward the game board.",
+        "caution": "Leave the battery out. Use the meter to check that neither 5 V nor 3.3 V is shorted to ground.",
+        "action": "solder",
+        "components": [
+          "mcu",
+          "lcd",
+          "sd",
+          "amp",
+          "speaker",
+          "charger",
+          "diode",
+          "r_top",
+          "r_bot"
+        ],
+        "wires": [
+          "charger.5V->diode.A",
+          "diode.K->mcu.5V",
+          "charger.GND->mcu.GND",
+          "charger.BAT->r_top.1",
+          "r_top.2->r_bot.1",
+          "r_bot.1->mcu.GPIO1",
+          "r_bot.2->mcu.GND",
+          "mcu.5V->lcd.VCC",
+          "mcu.GND->lcd.GND",
+          "mcu.GPIO10->lcd.CS",
+          "mcu.EN->lcd.RESET",
+          "mcu.GPIO9->lcd.DC/RS",
+          "mcu.GPIO11->lcd.SDI(MOSI)",
+          "mcu.GPIO12->lcd.SCK",
+          "mcu.GPIO18->lcd.LED",
+          "mcu.3V3->sd.VCC",
+          "mcu.GND->sd.GND",
+          "mcu.GPIO14->sd.CS",
+          "mcu.GPIO11->sd.MOSI",
+          "mcu.GPIO13->sd.MISO",
+          "mcu.GPIO12->sd.SCK",
+          "mcu.5V->amp.VIN",
+          "mcu.GND->amp.GND",
+          "mcu.GPIO15->amp.BCLK",
+          "mcu.GPIO16->amp.LRC",
+          "mcu.GPIO17->amp.DIN",
+          "amp.+->speaker.+",
+          "amp.-->speaker.-"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Test on USB power",
+        "detail": "With the battery left out, connect the game board's data port to your computer. Load the program once it's written and matched to these pins, then check the screen, sound, card and every switch.",
+        "caution": "Use only the data port. Unplug at once if anything gets hot or smells. Don't go on until everything works.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "lcd",
+          "sd",
+          "amp",
+          "speaker"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Check and fit the battery",
+        "detail": "Unplug USB. Use the meter to find the battery's plus and minus wires and match them to the charger board's markings. Lay the battery loosely in its bay, lead the wires out of a side opening and connect it.",
+        "caution": "A battery wired backwards can catch fire. Never squeeze, bend or glue it. Leave at least 1 mm of room on every side.",
+        "action": "insert",
+        "components": [
+          "battery",
+          "charger"
+        ],
+        "wires": [
+          "battery.+->charger.BAT",
+          "battery.-->charger.GND"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Close the case",
+        "detail": "Fold the wires into the open space beside the battery. Bring the back shell onto the front, guide its tabs inside the walls and fit the four M3 case screws until they're just snug.",
+        "caution": "No wire may cross over the battery or sit in the seam. If the case won't close easily, open it and look.",
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "First power-on and charge",
+        "detail": "Press Start to wake the console and check that it opens the maze. Then plug a USB-C cable into the port with the bolt mark and stay with it for the whole first charge.",
+        "caution": "The heat and charging are untested. Unplug it and move away from anything that burns if it gets hot or swells. Disconnect the battery before storing the console.",
+        "action": "test",
+        "components": [
+          "charger",
+          "battery",
+          "mcu",
+          "lcd"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798833552
+  }
+}

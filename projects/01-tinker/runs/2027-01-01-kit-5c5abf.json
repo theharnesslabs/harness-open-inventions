@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-5c5abf",
+  "project_id": "01-tinker",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:13:15Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/01-tinker/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Hold its paw to talk. Let go to stop.",
+      "reason": "Tinker Pocket Pet is a small AI companion with an animated face and a paw you squeeze to speak, for makers who want to build their own.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: USB-C cable (data and power): Pokes out past the outside of the part."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/01-tinker/guide/kit.json",
+      "sha256": "7c68de68c46f61ba71d7b2b6e94bb404c46b2bc1fd722ceff1d82bd676ab02ed",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/guide/PRESS_RELEASE.md",
+      "sha256": "fd25e1f0fba8179fa41a49e9f578f2225fc70dbc9723c6cf970d10502705fec3",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.4334,
+  "is_example": false,
+  "duration_seconds": 110.7
+}

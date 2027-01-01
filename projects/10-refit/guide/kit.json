@@ -1,0 +1,290 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "One broken part no longer ends a good drawer",
+    "subhead": "ReFit is a small printed key, with matching designs for clips, knobs and battery covers, for beginner makers who want to replace a broken part at home.",
+    "problem": "The clip snaps, and the drawer never sits right again. The drawer is fine, but the piece you need is a little lump of plastic nobody seems to sell. You could print one, but you'd be guessing the size, and a guess is either too loose or too tight.",
+    "what": "ReFit starts with the Fit Key, a flat key with five test fits along its edge. Each fit has its own count of raised dots, from one for the tightest to five for the loosest. Choose the one that feels right, and the replacement is drawn to match, with the same dots pressed into its surface for next time.",
+    "how": "Measure the place where the old part sat, then print the key. Try its steps on the real thing and count the dots beside the one you like. Enter that number in the matching design and print your replacement.",
+    "world": "A lot of good things are thrown out over a small piece of plastic. When the design is open, one person's fix can become the next person's starting point. Change the size, the feel or the shape, and keep the drawer.",
+    "who": "It's for beginners with a 3D printer, calipers and a simple broken household part, and not for vehicle, bicycle, ladder, climbing, child-seat, medical, gas, pressure, mains electrical or food-contact parts.",
+    "pains": [
+      {
+        "pain": "A tiny part spoils the whole thing",
+        "fix": "ReFit gives you editable designs for three common breakages: a drawer clip, a knob and a battery cover."
+      },
+      {
+        "pain": "The right size is a guess",
+        "fix": "One small key offers five slightly different fits, so your hand can choose on the real object."
+      },
+      {
+        "pain": "Failed prints pile up",
+        "fix": "You find the fit on a small key before printing the full part, with the goal of a good fit within two prints."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not just measure the old part and print it?",
+        "a": "Measuring comes first, but printers vary, and a correct number can still feel too tight or too loose. The key lets you feel five choices on the real object before you print the full part."
+      },
+      {
+        "q": "Can I use it to replace any knob or cover?",
+        "a": "No. Leave out anything for mains power, gas, pressure, medical use, food contact, vehicles, bicycles, ladders, climbing or child seats. ReFit is for simple household parts where a failure would be a nuisance, not a danger."
+      },
+      {
+        "q": "What isn't known yet?",
+        "a": "Nobody has built it. We don't yet know how strong the parts are, how long they last, or whether neighbouring steps feel different on every printer. Fitting within two prints, with key sizes within 0.2 mm, is the goal and not a result."
+      }
+    ],
+    "film": {
+      "hook": "Why does one broken clip ruin a good drawer?",
+      "turn": "What if you could feel the right fit first?",
+      "reveal": "A small key that finds the right fit",
+      "inside": "Five test fits, with raised dots counted by touch",
+      "build": "Print it, change it, make it fit yours",
+      "promise": "Feel the fit. Then print the part.",
+      "front": "+z"
+    },
+    "works": [
+      {
+        "say": "Lower the five-dot hole onto the bare shaft.",
+        "moves": [
+          {
+            "what": "fit_coupon",
+            "do": "slide",
+            "axis": "z",
+            "how": "arrive",
+            "amount": 14.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Wiggle it. This one is too loose.",
+        "moves": [
+          {
+            "what": "fit_coupon",
+            "do": "shake",
+            "axis": "x",
+            "how": "return",
+            "amount": 0.5,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Lift it and move two holes along.",
+        "moves": [
+          {
+            "what": "fit_coupon",
+            "do": "slide",
+            "axis": "z",
+            "how": "return",
+            "amount": 10.0,
+            "color": ""
+          },
+          {
+            "what": "fit_coupon",
+            "do": "slide",
+            "axis": "x",
+            "how": "go",
+            "amount": -21.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Press gently. This one feels right.",
+        "moves": [
+          {
+            "what": "fit_coupon",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -2.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "Lift it off and count three dots.",
+        "moves": [
+          {
+            "what": "fit_coupon",
+            "do": "slide",
+            "axis": "z",
+            "how": "go",
+            "amount": 14.0,
+            "color": ""
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": null,
+  "assembly": {
+    "title": "Find your fit, then print your part",
+    "time_estimate": null,
+    "tools_needed": [
+      "3D printer",
+      "Calipers with a depth rod",
+      "Radius gauge, for battery cover corners",
+      "Computer that can run the CadQuery design files",
+      "Pencil and paper"
+    ],
+    "printed_parts": [
+      {
+        "name": "fit_coupon",
+        "quantity": 1,
+        "note": "The Fit Key. Print this first, flat with the dots facing up."
+      },
+      {
+        "name": "drawer_clip",
+        "quantity": 1,
+        "note": "Only if you are replacing a clip. Prints on its side."
+      },
+      {
+        "name": "appliance_knob",
+        "quantity": 1,
+        "note": "Only if you are replacing a permitted knob. Prints front face down."
+      },
+      {
+        "name": "battery_cover",
+        "quantity": 1,
+        "note": "Only if you are replacing a battery cover. Prints hidden face down."
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "Radius and thread gauges",
+        "quantity": 1
+      },
+      {
+        "name": "PETG, TPU, nylon samples (start with PETG)",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check the part is suitable",
+        "detail": "Choose a broken drawer clip, simple knob or battery cover. If you can, keep an unbroken one beside you to compare.",
+        "caution": "Stop if the part is for a vehicle, bicycle, ladder, climbing gear, child seat, medical device, gas, pressure, mains electrical equipment or food contact.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Measure the real thing",
+        "detail": "For a knob, measure the shaft's round width and the size across its flat. For a clip, measure the panel thickness. For a cover, measure the tab slot width and the old tab's thickness. Measure each size three times and write down the middle value.",
+        "caution": "Take the batteries out before you measure a battery compartment.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Set up the Fit Key",
+        "detail": "Open fit_coupon.py and set the template to knob, clip or cover. Replace the example sizes with yours. Leave the middle clearance at 0.3 mm, the change per dot at 0.1 mm and the feel at snug for a first try, and write those three settings down.",
+        "caution": "The sizes already in the file are examples. Don't print until you have replaced the ones your template uses.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the Fit Key",
+        "detail": "Print the key flat with its raised dots facing up. It is drawn to need no supports. Let it cool before you lift it off the bed.",
+        "caution": "The nozzle and bed are hot.",
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Measure the printed key",
+        "detail": "Measure across the neck, the straight part between the handle and the steps. It is drawn 12 mm wide. Write down what you get, because the difference shows how your printer runs.",
+        "caution": "If the neck is more than 0.2 mm off, check your printer's settings and print the key again.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Try the five fits",
+        "detail": "Start with the five-dot step, which is the loosest. Try it on the shaft, panel or slot, then work down one dot at a time. Stop at the one that goes on by hand and feels right.",
+        "caution": "Never force it. Keep the object switched off with its batteries out.",
+        "action": "test",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Count the dots",
+        "detail": "Count the raised dots beside your best step and write the number down. If even five dots is too tight, or one dot is too loose, change the middle clearance and print another key.",
+        "caution": null,
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Set up the replacement",
+        "detail": "Open the file for your clip, knob or cover. Enter your dot count and the same clearance, change per dot and feel you used for the key. Then measure and fill in every other size marked UNCONFIRMED.",
+        "caution": "Don't leave an example size in place. If you don't know a size, go back and measure it.",
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the replacement",
+        "detail": "Print only the part you need, in the position the file gives you. The clip lies on its side, the knob sits front face down and the cover sits hidden face down. Start with PETG.",
+        "caution": "The nozzle and bed are hot.",
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Check the replacement's sizes",
+        "detail": "Measure the fitting sizes on the finished part. Compare them with the sizes the design file printed out. The goal is to be within 0.2 mm.",
+        "caution": null,
+        "action": "check",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the replacement",
+        "detail": "Push the part into place by hand. A clip slides over the panel edge, a knob lines up with the shaft's flat, and a cover goes in tabs first before the latch clicks.",
+        "caution": "If it needs real force, take it off and go up one dot.",
+        "action": "insert",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Try it and record it",
+        "detail": "Use the part gently a few times and look for cracks, wobble or rubbing. Write down loose, snug or tight, then store the key with your notes for the next repair.",
+        "caution": "Strength and lasting use are not known yet. Check the part often and stop using it if it cracks or whitens.",
+        "action": "test",
+        "components": [],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      }
+    ],
+    "version": 1,
+    "written_at": 1798833716
+  }
+}

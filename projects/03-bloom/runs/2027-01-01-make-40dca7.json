@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-make-40dca7",
+  "project_id": "03-bloom",
+  "stage": "make",
+  "started_at": "2027-01-01T19:41:45Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/03-bloom/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "The Bloom firmware draft compiles for the ESP32-S3, and its logic tests pass on a computer. It has never run on a board.\n\n**Normal use**\n- Bloom takes ten good soil readings every 30 minutes and uses the median. It checks every minute while it confirms a change or retries a missing sensor.\n- It shows Happy, Soon or Water me after three matching checks, and redraws only when the screen text would differ.\n- The puddle light comes on only for Water me, outside night hours, and when the time is known.\n\n**Controls**\n- Hold BOOT for 3 seconds to start calibration. Press it to take each reading, or hold it again to cancel.\n- Outside calibration, a short press turns the light on or off.\n- Don't hold BOOT while plugging in, because that is the chip's download mode.\n- Over USB, send: `time 21:30`, `night 21 7`, `light on`, `light off`, `check`, `cal`, `next` or `cancel`.\n\n**Settings:** Copy `config.example.h` to `src/bloom_config.h`. The name `config.h` didn't work in the build, apparently because another file already uses it. Without a copy, the same defaults in `bloom.cpp` apply. Night hours and light on/off set over USB or the button are stored and override the file.\n\n**Wiring:** Power the soil sensor from 3V3, not 5V. The LED needs its resistor in series on IO1.\n\nEach check prints its ten readings as a `LOG` row, which you can paste into the test to replay a real plant.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: BLOOM-F1, BLOOM-F2, BLOOM-F3, BLOOM-F4, BLOOM-F5, BLOOM-F6, BLOOM-A1, BLOOM-A2."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for bloom (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   7.5% (used 24632 bytes from 327680 bytes)\nFlash: [=         ]  11.3% (used 354953 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 31.86 seconds ========================="
+    },
+    {
+      "requirement_id": "BLOOM-A1 (recorded readings)",
+      "result": "not_run",
+      "detail": "No recording from a real sensor exists yet. The test uses simulated data and a trace marked SYNTHETIC. Replace it with LOG rows from a real plant."
+    },
+    {
+      "requirement_id": "BLOOM-A3",
+      "result": "not_run",
+      "detail": "This is a CAD check. The firmware can't test pod height."
+    },
+    {
+      "requirement_id": "BLOOM-F2 (storage on the device)",
+      "result": "not_run",
+      "detail": "The tests show that both values are handed over to be stored. Writing them to flash and reading them back after a power cut needs a board."
+    },
+    {
+      "requirement_id": "BLOOM-F5 (time after a power cut)",
+      "result": "not_run",
+      "detail": "The clock is set over USB and lost when power is removed, since Bloom has no battery or network. The light then stays off and the screen says 'Light off: set clock'. The onboard clock chip is unused because its address is unconfirmed."
+    },
+    {
+      "requirement_id": "BLOOM-F6 (limits of fault detection)",
+      "result": "not_run",
+      "detail": "A sensor counts as stuck after 3 hours of identical readings, so a false state can show until then. Real sensor noise is unmeasured, so the limit may need tuning. A sensor pulled out into air may read as dry soil instead of a fault."
+    },
+    {
+      "requirement_id": "Screen on real hardware",
+      "result": "not_run",
+      "detail": "The panel driver (GxEPD2_154_D67) and the screen power level on GPIO6 are unconfirmed. A wrong choice may leave the screen blank."
+    },
+    {
+      "requirement_id": "Soil and air sensor addresses",
+      "result": "not_run",
+      "detail": "0x36 (soil) and 0x70 (onboard SHTC3 air sensor) come from search excerpts, not opened pages. Run an I2C scan. The expansion header's pin order is also unknown, so find 3V3, GND, IO1, IO47 and IO48 on the schematic before wiring."
+    },
+    {
+      "requirement_id": "Air temperature and humidity accuracy",
+      "result": "not_run",
+      "detail": "The onboard sensor sits inside the sealed pod, so it measures pod air warmed by the board. Room readings would need a vent or an outside sensor. No correction is applied."
+    },
+    {
+      "requirement_id": "Board V1 and V2",
+      "result": "not_run",
+      "detail": "One build is supplied. The vendor says V1 and V2 example programs aren't interchangeable, but its single pin table shows no difference. The build used an 8 MB board profile, so a V1 board with 4 MB flash needs a 4 MB flash setting and matching partition table."
+    },
+    {
+      "requirement_id": "Physical tests BLOOM-T1 to BLOOM-T5",
+      "result": "not_run",
+      "detail": "A person must run these. The soil limits (25% and 45%), the 100-count calibration minimum and the 20% LED brightness are starting guesses."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/03-bloom/firmware/config.example.h",
+      "sha256": "521c6028ac1f499d46e45e38ec7f7ec26256ab5486378bd664bba7bb77a94001",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/firmware/src/bloom.cpp",
+      "sha256": "bd6f736acd4f4ef12ccc905f8ff9c0f24c26fb289abdc015c0e15d27952d5188",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/firmware/src/bloom.h",
+      "sha256": "2239ea060334719e91a804502af1f8e899d205daf592b054d555e03d5f7f8426",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/firmware/src/board.h",
+      "sha256": "5d7017ac8d01bd3151e299fc1427251a683cc06fbdc430297351a7df88af0a43",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/firmware/test/test_logic.cpp",
+      "sha256": "860fbd3dd2f8455536c434af14ec8167dca1e42c862f32c708294472840417d4",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/firmware/platformio.ini",
+      "sha256": "58dadd6c742b1b95f152dc8bebda303a01c165e8a130ac18f7eb10cc39e6c654",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.3969,
+  "is_example": false,
+  "duration_seconds": 491.2
+}

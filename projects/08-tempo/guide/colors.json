@@ -1,0 +1,45 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Moonlit Tide",
+      "why": "Deep sea blue around a pale glowing wall, with coral tide lines that catch the eye and fingertips; made for a desk you want to return to.",
+      "colors": {
+        "collar": "#17365c",
+        "tall_base": "#17365c",
+        "diffuser": "#f8f5ec",
+        "raised_marks": "#ff6b4a"
+      }
+    },
+    {
+      "name": "Quiet Shore",
+      "why": "Soft and unhurried, like dry sand and sea grass; suits a bedroom, reading nook or calm studio.",
+      "colors": {
+        "collar": "#d8c7a9",
+        "tall_base": "#a98f70",
+        "diffuser": "#fffdf7",
+        "raised_marks": "#3f5f50"
+      }
+    },
+    {
+      "name": "Sunlit Lagoon",
+      "why": "Bright, cheerful and ready to play; suits a family table, classroom or maker's bench.",
+      "colors": {
+        "collar": "#f4b82e",
+        "tall_base": "#087f83",
+        "diffuser": "#ffffff",
+        "raised_marks": "#d93632"
+      }
+    },
+    {
+      "name": "Harbor Night",
+      "why": "Dark, focused and a little dramatic, with one warm signal; suits late workers and a tidy black desk.",
+      "colors": {
+        "collar": "#6b1f33",
+        "tall_base": "#202226",
+        "diffuser": "#faf3e6",
+        "raised_marks": "#f28c28"
+      }
+    }
+  ]
+}

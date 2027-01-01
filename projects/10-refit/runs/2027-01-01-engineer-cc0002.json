@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-cc0002",
+  "project_id": "10-refit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T21:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "The license is no longer a proposal",
+      "reason": "The owner chose CERN-OHL-P-2.0 for hardware. Only the license line in the file header changed.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "not_run",
+      "detail": "No geometry changed."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/10-refit/cad/appliance_knob.py",
+      "sha256": "512fbdc9cd72cb8381d1e8350edfeb71ccd4c7c50d580b55740b4c1bdb9b2ddf",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    },
+    {
+      "path": "projects/10-refit/cad/battery_cover.py",
+      "sha256": "9664b909ff4634b4971c4983e16d888b2f473c513d3e118b3ab092b198f92103",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    },
+    {
+      "path": "projects/10-refit/cad/drawer_clip.py",
+      "sha256": "0cda9efc0e07376e756eb5766a50476e6358a38288a993a49ef04c5fdf99e091",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    },
+    {
+      "path": "projects/10-refit/cad/fit_coupon.py",
+      "sha256": "16e87066e67dc98d2d72a5e7900098d804d075f1295ef031de840e356a63a5f0",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

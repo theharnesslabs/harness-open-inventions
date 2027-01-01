@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-76d7fe",
+  "project_id": "04-forma",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:07:56Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/04-forma/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Point the light once, then get on with it",
+      "reason": "Forma is a posable desk lamp for makers who want to print it, build it and change it themselves.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: channel and strip overlap by about 2.0 mm."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/04-forma/guide/kit.json",
+      "sha256": "a99344581504261d49bface35b5dccb291e9f9a365aa59c0e9c1d0c645c27373",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/guide/PRESS_RELEASE.md",
+      "sha256": "3f5c20d36cb575c198b4e7e9008ef95295d59afa0340e99f564557422b858f12",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.6536,
+  "is_example": false,
+  "duration_seconds": 181.8
+}

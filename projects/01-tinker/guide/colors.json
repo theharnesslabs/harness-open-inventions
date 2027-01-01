@@ -1,0 +1,57 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Coral Handshake",
+      "why": "Warm, curious and friendly, with a coral paw that asks to be held; suits a desk, a gift table or a design store shelf.",
+      "colors": {
+        "inner_frame": "#17404a",
+        "front_faceplate": "#f6ead6",
+        "shell_round": "#1f6f78",
+        "shell_square": "#1f6f78",
+        "shell_creature": "#1f6f78",
+        "button_cap": "#ff6b4f",
+        "bumper": "#17404a"
+      }
+    },
+    {
+      "name": "Oat and Moss",
+      "why": "Quiet, soft and natural, with a moss green paw; suits a bedside table or a calm reading corner.",
+      "colors": {
+        "inner_frame": "#a58e73",
+        "front_faceplate": "#faf6ec",
+        "shell_round": "#dccdb4",
+        "shell_square": "#dccdb4",
+        "shell_creature": "#dccdb4",
+        "button_cap": "#55704a",
+        "bumper": "#a58e73"
+      }
+    },
+    {
+      "name": "Blueberry Custard",
+      "why": "Playful and bright, with a sunny yellow paw on a bold blue body; suits kids, classrooms and cheerful backpacks.",
+      "colors": {
+        "inner_frame": "#1f3478",
+        "front_faceplate": "#dcebf8",
+        "shell_round": "#3d68d8",
+        "shell_square": "#3d68d8",
+        "shell_creature": "#3d68d8",
+        "button_cap": "#ffc933",
+        "bumper": "#1f3478"
+      }
+    },
+    {
+      "name": "Midnight Velvet",
+      "why": "Dramatic and a little mysterious, with a soft pink paw reaching out of the dark; suits evening desks and grown-up collectors.",
+      "colors": {
+        "inner_frame": "#242329",
+        "front_faceplate": "#f3e4dc",
+        "shell_round": "#74263c",
+        "shell_square": "#74263c",
+        "shell_creature": "#74263c",
+        "button_cap": "#f5a3a8",
+        "bumper": "#242329"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-ebae6a",
+  "project_id": "06-atlas",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:00:58Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/06-atlas/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: A desk robot that shows you its next move",
+      "reason": "Desktop Rover is a small, open-source robot with one expressive eye, for makers who want to build a rover they can read.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "passed",
+      "detail": "Every part's outline fits the finished shape on the computer."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/06-atlas/guide/kit.json",
+      "sha256": "0f7f17140ad76d13d3b59f94b728ca64948065cbf77a34de07df3056a9b839c2",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/guide/PRESS_RELEASE.md",
+      "sha256": "a34ee537b4dbef8ef364d4fa3b97badc0d6010ab6865fcb8f35c9bafcdd1ce6c",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.7464,
+  "is_example": false,
+  "duration_seconds": 234.9
+}

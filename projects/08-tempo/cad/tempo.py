@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2027 Harness Labs
 # SPDX-License-Identifier: CERN-OHL-P-2.0
 # Tempo "Low Tide": a focus timer whose glow sinks down the wall. Remixed from Orbit "Shoreline".
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 import cadquery as cq
 import math
 

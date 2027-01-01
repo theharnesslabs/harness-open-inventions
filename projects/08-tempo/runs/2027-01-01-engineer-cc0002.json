@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-cc0002",
+  "project_id": "08-tempo",
+  "stage": "engineer",
+  "started_at": "2027-01-01T21:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/08-tempo/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "The license is no longer a proposal",
+      "reason": "The owner chose CERN-OHL-P-2.0 for hardware. Only the license line in the file header changed.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "not_run",
+      "detail": "No geometry changed."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/08-tempo/cad/tempo.py",
+      "sha256": "1221da94e46e7a6e3f1406d4199445c331a9f6d6f9a4bfc4951503d1cd984865",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

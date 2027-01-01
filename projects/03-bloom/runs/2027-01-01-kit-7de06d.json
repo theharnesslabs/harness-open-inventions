@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-7de06d",
+  "project_id": "03-bloom",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:04:21Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/03-bloom/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Your thirsty plant can finally ask for water",
+      "reason": "Bloom is a planter you print and build yourself, for anyone who loves plants and loses track of watering.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: Warm white 5 mm LED: About 3% of its outline is inside solid plastic."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/03-bloom/guide/kit.json",
+      "sha256": "97b4938031b5b5e037872962595869b744856e2c83421ef68fd3c50dd278281c",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/03-bloom/guide/PRESS_RELEASE.md",
+      "sha256": "be0e7e354334f9b018ff00c83cd3df3579602b56aa10d6c71d6eacf80501b9c8",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.5309,
+  "is_example": false,
+  "duration_seconds": 139.2
+}

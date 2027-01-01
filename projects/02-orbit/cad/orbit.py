@@ -1,6 +1,6 @@
 # Orbit: Orbit Shoreline Weighted Dial
 # Designed by Tinker AI (Harness Labs). Run 2027-01-01-engineer-dc3854.
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 import cadquery as cq
 import math
 

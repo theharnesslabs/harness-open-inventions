@@ -1,0 +1,57 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Shuffled Deck",
+      "why": "Crisp and playful: ivory cards flicker through deep ink joints, with a vermilion knob that asks to be turned, for a desk people stop to look at.",
+      "colors": {
+        "base": "#1f3557",
+        "arm_lower": "#1f3557",
+        "arm_upper": "#1f3557",
+        "hinge_half_a": "#f3ead7",
+        "hinge_half_b": "#6f9fc8",
+        "lamp_head": "#f3ead7",
+        "control_knob": "#e5482d"
+      }
+    },
+    {
+      "name": "Quiet Linen",
+      "why": "Soft and calm, with sage and oat stripes and a small clay knob, for a bedside table or a slow reading corner.",
+      "colors": {
+        "base": "#e9dfcd",
+        "arm_lower": "#e9dfcd",
+        "arm_upper": "#e9dfcd",
+        "hinge_half_a": "#8fa08a",
+        "hinge_half_b": "#f7f3ea",
+        "lamp_head": "#8fa08a",
+        "control_knob": "#b9694a"
+      }
+    },
+    {
+      "name": "Glasshouse",
+      "why": "Lush and confident, with deep green limbs, blush cards and a marigold knob, for a studio full of plants and books.",
+      "colors": {
+        "base": "#1e4d3b",
+        "arm_lower": "#1e4d3b",
+        "arm_upper": "#1e4d3b",
+        "hinge_half_a": "#efb8ae",
+        "hinge_half_b": "#fbf1e3",
+        "lamp_head": "#efb8ae",
+        "control_knob": "#f2a51f"
+      }
+    },
+    {
+      "name": "Midnight Cherry",
+      "why": "Dark and theatrical, with burgundy limbs, pale pink and black stripes and a bright coral knob, for late-night work and moody rooms.",
+      "colors": {
+        "base": "#5e1730",
+        "arm_lower": "#5e1730",
+        "arm_upper": "#5e1730",
+        "hinge_half_a": "#f0cfcb",
+        "hinge_half_b": "#1d1a1f",
+        "lamp_head": "#f0cfcb",
+        "control_knob": "#ff6b4a"
+      }
+    }
+  ]
+}

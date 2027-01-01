@@ -1,0 +1,1781 @@
+{
+  "note": "Made by Tinker AI with the studio's own checks. Nobody has wired or built this yet.",
+  "press": {
+    "headline": "A desk robot that shows you its next move",
+    "subhead": "Desktop Rover is a small, open-source robot with one expressive eye, for makers who want to build a rover they can read.",
+    "problem": "A little robot rolls across the room, stops, and spins. Did it see the chair, or is something wrong? You lean in, watch the wheels and guess.",
+    "what": "Desktop Rover is a two-wheeled robot with one wide eye under a big, crooked brow. It is designed to look for open space, steer around obstacles and stop at edges. The face does a real job: it shows you what the rover has noticed and where it plans to go.",
+    "how": "Set it on the floor, switch it on and press Start. The eye glances toward the clearest side, pauses, and then the rover turns that way. As something gets close, the pupil shrinks, so you can see that it has noticed.",
+    "world": "Robots are easier to learn from when you can see what they are deciding. With open files, a classroom or a club could each give the same rover a different temper, then share what they changed. Every new version can teach the next builder something.",
+    "who": "It's for advanced makers who enjoy printing, soldering and tuning, and it isn't for anyone who wants a finished toy or a first electronics project.",
+    "pains": [
+      {
+        "pain": "You can't tell what it will do",
+        "fix": "Its eye is designed to glance toward the clearest side before the wheels turn."
+      },
+      {
+        "pain": "A table edge can end the fun",
+        "fix": "Two sensors look down ahead of the wheels, and an edge stop is meant to overrule everything else."
+      },
+      {
+        "pain": "It drives off before you're ready",
+        "fix": "After power-up, it is designed to stay still until you press Start."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the face just decoration?",
+        "a": "No. The glance is designed to show the next turn, and the pupil to show how close an obstacle is. An edge stop must never wait for the face to finish moving."
+      },
+      {
+        "q": "Can I trust it on my table?",
+        "a": "Not yet. Start on the floor. Glass, glossy, black or patterned surfaces may fool the edge sensors, and they can't see a drop behind or beside the rover."
+      },
+      {
+        "q": "What isn't known yet?",
+        "a": "Nobody has built it, and the firmware isn't written. Part fit, stopping distance, battery life and how well the eye reads across a room all still need testing."
+      }
+    ],
+    "film": {
+      "hook": "Ever wonder what a robot will do next?",
+      "turn": "What if its face told you first?",
+      "reveal": "A little rover that looks before it turns",
+      "inside": "A depth sensor, two edge sensors and one expressive eye",
+      "build": "Print it, build it, and change its brow",
+      "promise": "It looks where it's about to go",
+      "front": "+x"
+    },
+    "works": [
+      {
+        "say": "Press Start. Until then, it stays put.",
+        "moves": [
+          {
+            "what": "start_button",
+            "do": "press",
+            "axis": "z",
+            "how": "return",
+            "amount": -1.5,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "The eye wakes as it checks the space ahead.",
+        "moves": [
+          {
+            "what": "oled",
+            "do": "glow",
+            "axis": "x",
+            "how": "go",
+            "amount": 0.8,
+            "color": "#bfeaff"
+          },
+          {
+            "what": "tof",
+            "do": "glow",
+            "axis": "x",
+            "how": "return",
+            "amount": 0.3,
+            "color": "#ff5a5a"
+          }
+        ]
+      },
+      {
+        "say": "The way is clear, so it rolls forward.",
+        "moves": [
+          {
+            "what": "everything",
+            "do": "slide",
+            "axis": "x",
+            "how": "go",
+            "amount": 30.0,
+            "color": ""
+          },
+          {
+            "what": "wheel",
+            "do": "spin",
+            "axis": "y",
+            "how": "go",
+            "amount": 86.0,
+            "color": ""
+          },
+          {
+            "what": "tire_tpu",
+            "do": "spin",
+            "axis": "y",
+            "how": "go",
+            "amount": 86.0,
+            "color": ""
+          }
+        ]
+      },
+      {
+        "say": "At an edge, the wheels stop and the eye reacts.",
+        "moves": [
+          {
+            "what": "edge_l",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 0.3,
+            "color": "#ff5a5a"
+          },
+          {
+            "what": "edge_r",
+            "do": "glow",
+            "axis": "z",
+            "how": "return",
+            "amount": 0.3,
+            "color": "#ff5a5a"
+          },
+          {
+            "what": "oled",
+            "do": "glow",
+            "axis": "x",
+            "how": "go",
+            "amount": 1,
+            "color": "#ffffff"
+          }
+        ]
+      }
+    ]
+  },
+  "electronics": {
+    "summary": "An ESP32-S3 reads a depth grid, two downward edge sensors, a motion sensor and two wheel encoders, drives two N20 motors through a TB6612, and shows its next move on a small OLED. Five NiMH AA cells feed the motors through a fuse and switch, and a 5 V regulator feeds the controller. Positions are for the default settings.",
+    "board": "ESP32-S3-DevKitC-1 v1.1 (candidate; the brief names no exact board)",
+    "power": {
+      "source": "Five NiMH AA cells in a ready-made holder, through an inline fuse and a rocker switch",
+      "voltage": "6 V nominal battery, 5 V regulated, 3.3 V from the controller board",
+      "notes": "The battery feeds the motor driver directly and the regulator feeds the controller's 5V pin. Five NiMH cells can sit above or below 5 V, so choose a buck-boost regulator. No current budget is given because the cell, regulator, motor and board ratings are unconfirmed. Choose the fuse and wire after measuring running and stall current.",
+      "rails": []
+    },
+    "components": [
+      {
+        "id": "mcu",
+        "name": "ESP32-S3-DevKitC-1 v1.1",
+        "role": "Runs the rover; USB faces the left wall opening",
+        "quantity": 1,
+        "size_mm": [
+          25.4,
+          62.7,
+          7
+        ],
+        "position_mm": [
+          -21,
+          8,
+          17.6
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "ESP32-S3-DevKitC-1 v1.1",
+          "size_mm": [
+            25.4,
+            62.7,
+            7
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "driver",
+        "name": "TB6612FNG motor driver carrier (Pololu 713 pin names)",
+        "role": "Drives both motors",
+        "quantity": 1,
+        "size_mm": [
+          20.3,
+          15.2,
+          4
+        ],
+        "position_mm": [
+          -48.5,
+          27.8,
+          14
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "TB6612FNG motor driver carrier (Pololu 713 pin names)",
+          "size_mm": [
+            20.3,
+            15.2,
+            4
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "motor_l",
+        "name": "N20 6 V gear motor with encoder, left",
+        "role": "Turns the left wheel and counts its rotation",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          34,
+          10
+        ],
+        "position_mm": [
+          12,
+          22.3,
+          20
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "N20 6 V gear motor with encoder, left",
+          "size_mm": [
+            12,
+            34,
+            10
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "motor_r",
+        "name": "N20 6 V gear motor with encoder, right",
+        "role": "Turns the right wheel and counts its rotation",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          34,
+          10
+        ],
+        "position_mm": [
+          12,
+          -22.3,
+          20
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "N20 6 V gear motor with encoder, right",
+          "size_mm": [
+            12,
+            34,
+            10
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "tof",
+        "name": "VL53L5CX depth sensor breakout (PIM622)",
+        "role": "Measures the space ahead as an 8 x 8 grid",
+        "quantity": 1,
+        "size_mm": [
+          4.6,
+          19,
+          19
+        ],
+        "position_mm": [
+          56.8,
+          0,
+          55
+        ],
+        "size_source": "datasheet",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "VL53L5CX depth sensor breakout (PIM622)",
+          "size_mm": [
+            4.6,
+            19,
+            19
+          ],
+          "size_source": "datasheet",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "oled",
+        "name": "Small I2C OLED, 128 x 64 type",
+        "role": "The eye, behind the face window",
+        "quantity": 1,
+        "size_mm": [
+          3.9,
+          27.3,
+          27.8
+        ],
+        "position_mm": [
+          46,
+          0,
+          71.25
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Small I2C OLED, 128 x 64 type",
+          "size_mm": [
+            3.9,
+            27.3,
+            27.8
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "imu",
+        "name": "I2C motion sensor breakout, MPU-6050 type",
+        "role": "Senses turning and tilt; stands against the front of the motor cradle",
+        "quantity": 1,
+        "size_mm": [
+          3.5,
+          21,
+          15.6
+        ],
+        "position_mm": [
+          23.5,
+          0,
+          19.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "I2C motion sensor breakout, MPU-6050 type",
+          "size_mm": [
+            3.5,
+            21,
+            15.6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "edge_l",
+        "name": "Reflective edge sensor, 3.3 V analog, left",
+        "role": "Looks down for a table edge ahead of the left wheel",
+        "quantity": 1,
+        "size_mm": [
+          7.6,
+          23,
+          6
+        ],
+        "position_mm": [
+          54.2,
+          41,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Reflective edge sensor, 3.3 V analog, left",
+          "size_mm": [
+            7.6,
+            23,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "edge_r",
+        "name": "Reflective edge sensor, 3.3 V analog, right",
+        "role": "Looks down for a table edge ahead of the right wheel",
+        "quantity": 1,
+        "size_mm": [
+          7.6,
+          23,
+          6
+        ],
+        "position_mm": [
+          54.2,
+          -41,
+          13.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Reflective edge sensor, 3.3 V analog, right",
+          "size_mm": [
+            7.6,
+            23,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "buzzer",
+        "name": "Passive piezo buzzer, 3.3 V drive",
+        "role": "Makes sounds through the three roof holes",
+        "quantity": 1,
+        "size_mm": [
+          12,
+          12,
+          9.5
+        ],
+        "position_mm": [
+          -8,
+          0,
+          61.5
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Passive piezo buzzer, 3.3 V drive",
+          "size_mm": [
+            12,
+            12,
+            9.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "start_button",
+        "name": "12 mm momentary panel button",
+        "role": "Start: no movement after power-up until it is pressed",
+        "quantity": 1,
+        "size_mm": [
+          10.8,
+          10.8,
+          22
+        ],
+        "position_mm": [
+          20,
+          0,
+          72
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "12 mm momentary panel button",
+          "size_mm": [
+            10.8,
+            10.8,
+            22
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "regulator",
+        "name": "5 V buck-boost regulator module",
+        "role": "Makes steady 5 V for the controller",
+        "quantity": 1,
+        "size_mm": [
+          18,
+          12,
+          6
+        ],
+        "position_mm": [
+          -20,
+          -33.2,
+          15
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "5 V buck-boost regulator module",
+          "size_mm": [
+            18,
+            12,
+            6
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "switch",
+        "name": "Small rocker switch, 13.5 x 8.8 mm cutout",
+        "role": "Turns battery power on and off",
+        "quantity": 1,
+        "size_mm": [
+          13.2,
+          16,
+          8.5
+        ],
+        "position_mm": [
+          -50,
+          -35.5,
+          19
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Small rocker switch, 13.5 x 8.8 mm cutout",
+          "size_mm": [
+            13.2,
+            16,
+            8.5
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "fuse",
+        "name": "Inline fuse holder with fuse",
+        "role": "Protects the battery wiring, right beside the holder",
+        "quantity": 1,
+        "size_mm": [
+          38,
+          10,
+          10
+        ],
+        "position_mm": [
+          -21.5,
+          30.5,
+          40.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Inline fuse holder with fuse",
+          "size_mm": [
+            38,
+            10,
+            10
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "battery",
+        "name": "Flat five-AA holder with NiMH cells",
+        "role": "Powers the rover",
+        "quantity": 1,
+        "size_mm": [
+          78,
+          58,
+          16
+        ],
+        "position_mm": [
+          -3,
+          -6.9,
+          43.2
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Flat five-AA holder with NiMH cells",
+          "size_mm": [
+            78,
+            58,
+            16
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      },
+      {
+        "id": "caster",
+        "name": "Ball caster, 14 mm high",
+        "role": "Supports the rear; not electrical",
+        "quantity": 1,
+        "size_mm": [
+          20,
+          30,
+          14
+        ],
+        "position_mm": [
+          -56,
+          0,
+          7
+        ],
+        "size_source": "assumed",
+        "power_w": null,
+        "options": [],
+        "pick": {
+          "name": "Ball caster, 14 mm high",
+          "size_mm": [
+            20,
+            30,
+            14
+          ],
+          "size_source": "assumed",
+          "power_w": null
+        },
+        "chosen": -1
+      }
+    ],
+    "connections": [
+      {
+        "from": "battery.POS",
+        "to": "fuse.IN",
+        "signal": "Battery +",
+        "note": "Keep this lead short"
+      },
+      {
+        "from": "fuse.OUT",
+        "to": "switch.1",
+        "signal": "Fused battery +",
+        "note": null
+      },
+      {
+        "from": "switch.2",
+        "to": "regulator.VIN",
+        "signal": "Switched battery +",
+        "note": null
+      },
+      {
+        "from": "switch.2",
+        "to": "driver.VMOT",
+        "signal": "Switched battery +",
+        "note": null
+      },
+      {
+        "from": "battery.NEG",
+        "to": "regulator.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "battery.NEG",
+        "to": "driver.GND",
+        "signal": "GND",
+        "note": "Motor return"
+      },
+      {
+        "from": "regulator.GND",
+        "to": "mcu.G",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "regulator.VOUT",
+        "to": "mcu.5V",
+        "signal": "5V",
+        "note": "Use a plug. Leave it apart whenever USB is connected"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "driver.VCC",
+        "signal": "3.3V",
+        "note": null
+      },
+      {
+        "from": "mcu.G",
+        "to": "driver.GND",
+        "signal": "GND",
+        "note": "Logic ground"
+      },
+      {
+        "from": "mcu.GPIO10",
+        "to": "driver.PWMA",
+        "signal": "PWM",
+        "note": "Left speed"
+      },
+      {
+        "from": "mcu.GPIO11",
+        "to": "driver.AIN1",
+        "signal": "Direction",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO12",
+        "to": "driver.AIN2",
+        "signal": "Direction",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO13",
+        "to": "driver.PWMB",
+        "signal": "PWM",
+        "note": "Right speed"
+      },
+      {
+        "from": "mcu.GPIO14",
+        "to": "driver.BIN1",
+        "signal": "Direction",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO21",
+        "to": "driver.BIN2",
+        "signal": "Direction",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO47",
+        "to": "driver.STBY",
+        "signal": "Motor enable",
+        "note": "High enables the driver"
+      },
+      {
+        "from": "driver.AO1",
+        "to": "motor_l.M1",
+        "signal": "Motor",
+        "note": null
+      },
+      {
+        "from": "driver.AO2",
+        "to": "motor_l.M2",
+        "signal": "Motor",
+        "note": null
+      },
+      {
+        "from": "driver.BO1",
+        "to": "motor_r.M1",
+        "signal": "Motor",
+        "note": null
+      },
+      {
+        "from": "driver.BO2",
+        "to": "motor_r.M2",
+        "signal": "Motor",
+        "note": null
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "motor_l.ENC_VCC",
+        "signal": "3.3V",
+        "note": "Confirm the encoder accepts 3.3 V"
+      },
+      {
+        "from": "mcu.G",
+        "to": "motor_l.ENC_GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "motor_l.ENC_A",
+        "to": "mcu.GPIO15",
+        "signal": "Encoder A",
+        "note": null
+      },
+      {
+        "from": "motor_l.ENC_B",
+        "to": "mcu.GPIO16",
+        "signal": "Encoder B",
+        "note": null
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "motor_r.ENC_VCC",
+        "signal": "3.3V",
+        "note": "Confirm the encoder accepts 3.3 V"
+      },
+      {
+        "from": "mcu.G",
+        "to": "motor_r.ENC_GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "motor_r.ENC_A",
+        "to": "mcu.GPIO17",
+        "signal": "Encoder A",
+        "note": null
+      },
+      {
+        "from": "motor_r.ENC_B",
+        "to": "mcu.GPIO18",
+        "signal": "Encoder B",
+        "note": null
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "imu.VCC",
+        "signal": "3.3V",
+        "note": null
+      },
+      {
+        "from": "mcu.G",
+        "to": "imu.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO8",
+        "to": "imu.SDA",
+        "signal": "I2C SDA",
+        "note": "Shared bus"
+      },
+      {
+        "from": "mcu.GPIO9",
+        "to": "imu.SCL",
+        "signal": "I2C SCL",
+        "note": "Shared bus"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "edge_l.VCC",
+        "signal": "3.3V",
+        "note": null
+      },
+      {
+        "from": "mcu.G",
+        "to": "edge_l.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "edge_l.OUT",
+        "to": "mcu.GPIO4",
+        "signal": "Analog",
+        "note": "Must stay at or below 3.3 V"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "edge_r.VCC",
+        "signal": "3.3V",
+        "note": null
+      },
+      {
+        "from": "mcu.G",
+        "to": "edge_r.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "edge_r.OUT",
+        "to": "mcu.GPIO5",
+        "signal": "Analog",
+        "note": "Must stay at or below 3.3 V"
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "tof.VCC",
+        "signal": "3.3V",
+        "note": "Follow the labels on the board"
+      },
+      {
+        "from": "mcu.G",
+        "to": "tof.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO8",
+        "to": "tof.SDA",
+        "signal": "I2C SDA",
+        "note": "Address 0x29"
+      },
+      {
+        "from": "mcu.GPIO9",
+        "to": "tof.SCL",
+        "signal": "I2C SCL",
+        "note": null
+      },
+      {
+        "from": "mcu.3V3",
+        "to": "oled.VCC",
+        "signal": "3.3V",
+        "note": "Check the pin order on your board"
+      },
+      {
+        "from": "mcu.G",
+        "to": "oled.GND",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO8",
+        "to": "oled.SDA",
+        "signal": "I2C SDA",
+        "note": "Shared bus"
+      },
+      {
+        "from": "mcu.GPIO9",
+        "to": "oled.SCL",
+        "signal": "I2C SCL",
+        "note": "Shared bus"
+      },
+      {
+        "from": "mcu.GPIO6",
+        "to": "buzzer.POS",
+        "signal": "PWM tone",
+        "note": "Passive piezo only"
+      },
+      {
+        "from": "mcu.G",
+        "to": "buzzer.NEG",
+        "signal": "GND",
+        "note": null
+      },
+      {
+        "from": "mcu.GPIO7",
+        "to": "start_button.1",
+        "signal": "Start",
+        "note": "Use the internal pull-up; pressed is low"
+      },
+      {
+        "from": "mcu.G",
+        "to": "start_button.2",
+        "signal": "GND",
+        "note": null
+      }
+    ],
+    "cautions": [
+      "No firmware exists yet, so this wiring hasn't been checked against a program.",
+      "Nobody has built this. Except for the depth sensor outline, every part size is assumed: measure your parts before printing.",
+      "Never power the controller from USB and the regulator together. Turn the switch off and separate the regulator's 5V plug before connecting USB.",
+      "Use NiMH AA cells only. Remove them to charge in a charger made for NiMH cells. Do not fit lithium cells.",
+      "Fit the fuse next to the holder. Choose its rating and the wire size from measured running and stall current.",
+      "Check that motor stall current stays within the driver's rating; the candidate carrier is listed at 1 A continuous per channel.",
+      "Confirm that every encoder, sensor output and I2C pull-up stays at or below 3.3 V, and that the I2C addresses do not clash.",
+      "Solder low-profile leads to the controller. Downward header pins may not fit above the rails.",
+      "Edge sensors may misread black, glossy, glass, clear or patterned surfaces. The depth sensor may miss clear, black, shiny or very low objects.",
+      "The two edge sensors look ahead only. They cannot see a drop behind or beside the rover.",
+      "Test on the floor first, never on a table."
+    ],
+    "version": 1,
+    "written_at": 1798833893,
+    "fit": {
+      "components": [
+        {
+          "id": "mcu",
+          "name": "ESP32-S3-DevKitC-1 v1.1",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 1.0,
+              "+y": 0.5,
+              "-y": 30.0,
+              "+z": 12.0,
+              "-z": 5.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the front (30 mm clear)"
+          }
+        },
+        {
+          "id": "driver",
+          "name": "TB6612FNG motor driver carrier (Pololu 713 pin names)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 8.0,
+              "-x": 2.0,
+              "+y": 5.0,
+              "-y": 1.0,
+              "+z": 30.0,
+              "-z": 2.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the top (30 mm clear)"
+          }
+        },
+        {
+          "id": "motor_l",
+          "name": "N20 6 V gear motor with encoder, left",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 6,
+            "message": "Little room to get fingers in: the most is 0.5 mm on the right; tight against plastic on 6 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "motor_r",
+          "name": "N20 6 V gear motor with encoder, right",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 6,
+            "message": "Little room to get fingers in: the most is 0.5 mm on the right; tight against plastic on 6 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "tof",
+          "name": "VL53L5CX depth sensor breakout (PIM622)",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": "open",
+              "-x": 0.5,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": 16.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the right (open); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "oled",
+          "name": "Small I2C OLED, 128 x 64 type",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 12.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 1.0,
+              "-z": 16.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the back (30 mm clear)"
+          }
+        },
+        {
+          "id": "imu",
+          "name": "I2C motion sensor breakout, MPU-6050 type",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 12.0,
+              "-x": 0.5,
+              "+y": 12.0,
+              "-y": 12.0,
+              "+z": 5.0,
+              "-z": 1.0
+            },
+            "finger_room": false,
+            "tight_sides": 1,
+            "message": "Little room to get fingers in: the most is 12 mm on the right"
+          }
+        },
+        {
+          "id": "edge_l",
+          "name": "Reflective edge sensor, 3.3 V analog, left",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 8.0,
+              "+y": 5.0,
+              "-y": 30.0,
+              "+z": 30.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the front (30 mm clear)"
+          }
+        },
+        {
+          "id": "edge_r",
+          "name": "Reflective edge sensor, 3.3 V analog, right",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 8.0,
+              "+y": 30.0,
+              "-y": 5.0,
+              "+z": 30.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the back (30 mm clear)"
+          }
+        },
+        {
+          "id": "buzzer",
+          "name": "Passive piezo buzzer, 3.3 V drive",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 30.0,
+              "-x": 8.0,
+              "+y": 30.0,
+              "-y": 30.0,
+              "+z": 2.0,
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 0,
+            "message": "Room to get it in from the right (30 mm clear)"
+          }
+        },
+        {
+          "id": "start_button",
+          "name": "12 mm momentary panel button",
+          "status": "ok",
+          "overlap_pct": 0.8,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 12.0,
+              "+y": 0.5,
+              "-y": 0.5,
+              "+z": "open",
+              "-z": 30.0
+            },
+            "finger_room": true,
+            "tight_sides": 3,
+            "message": "Room to get it in from the top (open); tight against plastic on 3 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "regulator",
+          "name": "5 V buck-boost regulator module",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 16.0,
+              "-x": 30.0,
+              "+y": 2.0,
+              "-y": 0.5,
+              "+z": 16.0,
+              "-z": 2.0
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the left (30 mm clear)"
+          }
+        },
+        {
+          "id": "switch",
+          "name": "Small rocker switch, 13.5 x 8.8 mm cutout",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 0.5,
+              "+y": 12.0,
+              "-y": "open",
+              "+z": 0.5,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 4,
+            "message": "Room to get it in from the front (open); tight against plastic on 4 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "fuse",
+          "name": "Inline fuse holder with fuse",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 2.0,
+              "-x": 3.0,
+              "+y": 1.0,
+              "-y": 1.0,
+              "+z": 16.0,
+              "-z": 0.5
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the top (16 mm clear)"
+          }
+        },
+        {
+          "id": "battery",
+          "name": "Flat five-AA holder with NiMH cells",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 0.5,
+              "-x": 1.0,
+              "+y": 1.0,
+              "-y": 1.0,
+              "+z": 12.0,
+              "-z": 0.5
+            },
+            "finger_room": false,
+            "tight_sides": 2,
+            "message": "Little room to get fingers in: the most is 12 mm on the top; tight against plastic on 2 sides, so leave 0.3–0.5 mm or it may not go in"
+          }
+        },
+        {
+          "id": "caster",
+          "name": "Ball caster, 14 mm high",
+          "status": "ok",
+          "overlap_pct": 0.0,
+          "message": "Outline sits in open space inside the part.",
+          "shape": "outline box",
+          "room": {
+            "free_mm": {
+              "+x": 1.0,
+              "-x": 2.0,
+              "+y": 2.0,
+              "-y": 3.0,
+              "+z": 0.5,
+              "-z": "open"
+            },
+            "finger_room": true,
+            "tight_sides": 1,
+            "message": "Room to get it in from the bottom (open)"
+          }
+        }
+      ],
+      "overlaps": [],
+      "cables": [],
+      "heat": {
+        "watts": 0.0,
+        "rise_c": 0.0,
+        "inside_c": 25.0,
+        "soften_c": 55,
+        "warn": false,
+        "unknown": [
+          "ESP32-S3-DevKitC-1 v1.1",
+          "TB6612FNG motor driver carrier (Pololu 713 pin names)",
+          "N20 6 V gear motor with encoder, left",
+          "N20 6 V gear motor with encoder, right",
+          "VL53L5CX depth sensor breakout (PIM622)",
+          "Small I2C OLED, 128 x 64 type",
+          "I2C motion sensor breakout, MPU-6050 type",
+          "Reflective edge sensor, 3.3 V analog, left",
+          "Reflective edge sensor, 3.3 V analog, right",
+          "Passive piezo buzzer, 3.3 V drive",
+          "12 mm momentary panel button",
+          "5 V buck-boost regulator module",
+          "Small rocker switch, 13.5 x 8.8 mm cutout",
+          "Inline fuse holder with fuse",
+          "Flat five-AA holder with NiMH cells",
+          "Ball caster, 14 mm high"
+        ],
+        "message": "No datasheet power for any part yet, so heat isn't estimated.",
+        "note": "Rough still-air estimate for a sealed case; real temperature depends on airflow, layout and use."
+      },
+      "summary": "fits",
+      "note": "Outline check against the real mesh, plus estimates of room around each part, wire runs and heat. Connectors, cable bulk and real temperatures still need a test fit."
+    },
+    "power_check": {
+      "status": "unknown",
+      "rails": [],
+      "problems": [],
+      "not_counted": [
+        "ESP32-S3-DevKitC-1 v1.1",
+        "TB6612FNG motor driver carrier (Pololu 713 pin names)",
+        "N20 6 V gear motor with encoder, left",
+        "N20 6 V gear motor with encoder, right",
+        "VL53L5CX depth sensor breakout (PIM622)",
+        "Small I2C OLED, 128 x 64 type",
+        "I2C motion sensor breakout, MPU-6050 type",
+        "Reflective edge sensor, 3.3 V analog, left",
+        "Reflective edge sensor, 3.3 V analog, right",
+        "Passive piezo buzzer, 3.3 V drive",
+        "12 mm momentary panel button",
+        "5 V buck-boost regulator module",
+        "Small rocker switch, 13.5 x 8.8 mm cutout",
+        "Inline fuse holder with fuse",
+        "Flat five-AA holder with NiMH cells",
+        "Ball caster, 14 mm high"
+      ],
+      "note": "Adds up the ratings in this plan. Not a test of a real circuit."
+    }
+  },
+  "assembly": {
+    "title": "Build Desktop Rover",
+    "time_estimate": null,
+    "tools_needed": [
+      "3D printer",
+      "Calipers",
+      "Soldering iron and solder",
+      "Wire strippers",
+      "Multimeter",
+      "Small screwdrivers and hex keys",
+      "Side cutters",
+      "USB data cable",
+      "NiMH AA charger"
+    ],
+    "printed_parts": [
+      {
+        "name": "chassis",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "motor_clamp",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "battery_tray",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "wheel",
+        "quantity": 2,
+        "note": null
+      },
+      {
+        "name": "tire_tpu",
+        "quantity": 2,
+        "note": "Print in TPU"
+      },
+      {
+        "name": "sensor_mount",
+        "quantity": 1,
+        "note": "The face, with the brow attached"
+      },
+      {
+        "name": "bumper",
+        "quantity": 1,
+        "note": null
+      },
+      {
+        "name": "top_shell",
+        "quantity": 1,
+        "note": "Prints face down"
+      }
+    ],
+    "bought_parts": [
+      {
+        "name": "ESP32-S3-DevKitC-1 v1.1, or a measured equivalent",
+        "quantity": 1
+      },
+      {
+        "name": "TB6612FNG motor driver carrier",
+        "quantity": 1
+      },
+      {
+        "name": "N20 6 V gear motor with encoder",
+        "quantity": 2
+      },
+      {
+        "name": "VL53L5CX breakout (PIM622)",
+        "quantity": 1
+      },
+      {
+        "name": "Small I2C OLED, 128 x 64 type",
+        "quantity": 1
+      },
+      {
+        "name": "I2C motion sensor breakout, MPU-6050 type",
+        "quantity": 1
+      },
+      {
+        "name": "Reflective edge sensor, 3.3 V analog",
+        "quantity": 2
+      },
+      {
+        "name": "Passive piezo buzzer",
+        "quantity": 1
+      },
+      {
+        "name": "12 mm momentary panel button",
+        "quantity": 1
+      },
+      {
+        "name": "5 V buck-boost regulator module",
+        "quantity": 1
+      },
+      {
+        "name": "Small rocker switch",
+        "quantity": 1
+      },
+      {
+        "name": "Inline fuse holder with fuse, rating chosen from measured current",
+        "quantity": 1
+      },
+      {
+        "name": "Flat five-AA battery holder",
+        "quantity": 1
+      },
+      {
+        "name": "NiMH AA cell",
+        "quantity": 5
+      },
+      {
+        "name": "Ball caster, about 14 mm high",
+        "quantity": 1
+      },
+      {
+        "name": "M3 x 10 screw for the shell",
+        "quantity": 4
+      },
+      {
+        "name": "M3 screw for the motor clamp, length to suit",
+        "quantity": 4
+      },
+      {
+        "name": "M3 countersunk screw for the battery tray, length to suit",
+        "quantity": 4
+      },
+      {
+        "name": "M3 bolt and nut for the bumper, length to suit",
+        "quantity": 2
+      },
+      {
+        "name": "M3 bolt and nut for the caster, size to suit",
+        "quantity": 2
+      },
+      {
+        "name": "M2.5 screw for the depth sensor, length to suit",
+        "quantity": 2
+      },
+      {
+        "name": "M2 screw for the OLED, length to suit",
+        "quantity": 4
+      },
+      {
+        "name": "Pack of hookup wire, plug connectors and heat-shrink",
+        "quantity": 1
+      },
+      {
+        "name": "Pack of small cable ties and insulating foam tape",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check and measure parts",
+        "detail": "Lay everything out and measure the motors, battery holder, caster, OLED and depth sensor holes. Put those sizes into the design settings. Compare the other boards with the electronics plan too.",
+        "caution": "Most part sizes are assumed. Do not print until yours have been checked.",
+        "action": "check",
+        "components": [
+          "mcu",
+          "driver",
+          "motor_l",
+          "motor_r",
+          "tof",
+          "oled",
+          "imu",
+          "edge_l",
+          "edge_r",
+          "buzzer",
+          "start_button",
+          "regulator",
+          "switch",
+          "fuse",
+          "battery",
+          "caster"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Print the body parts",
+        "detail": "Print every part in its supplied position, with two wheels and two TPU tires. Clear the screw holes and check that each tire fits its wheel.",
+        "caution": null,
+        "action": "print",
+        "components": [],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the drive wiring",
+        "detail": "On the bench, join the controller, motor driver, motors and encoders. Leave enough wire to lower the motors into the chassis. Keep solder and wires low beneath the controller.",
+        "caution": "Encoder wire colors vary. Follow the labels for your motor.",
+        "action": "solder",
+        "components": [
+          "mcu",
+          "driver",
+          "motor_l",
+          "motor_r"
+        ],
+        "wires": [
+          "mcu.3V3->driver.VCC",
+          "mcu.G->driver.GND",
+          "mcu.GPIO10->driver.PWMA",
+          "mcu.GPIO11->driver.AIN1",
+          "mcu.GPIO12->driver.AIN2",
+          "mcu.GPIO13->driver.PWMB",
+          "mcu.GPIO14->driver.BIN1",
+          "mcu.GPIO21->driver.BIN2",
+          "mcu.GPIO47->driver.STBY",
+          "driver.AO1->motor_l.M1",
+          "driver.AO2->motor_l.M2",
+          "driver.BO1->motor_r.M1",
+          "driver.BO2->motor_r.M2",
+          "mcu.3V3->motor_l.ENC_VCC",
+          "mcu.G->motor_l.ENC_GND",
+          "motor_l.ENC_A->mcu.GPIO15",
+          "motor_l.ENC_B->mcu.GPIO16",
+          "mcu.3V3->motor_r.ENC_VCC",
+          "mcu.G->motor_r.ENC_GND",
+          "motor_r.ENC_A->mcu.GPIO17",
+          "motor_r.ENC_B->mcu.GPIO18"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Bolt on the caster",
+        "detail": "Fit the caster into the pocket under the back of the chassis. Pass its bolts through the two slots and tighten the nuts from inside.",
+        "caution": "Keep the bolt ends short and clear of wires.",
+        "action": "fasten",
+        "components": [
+          "caster"
+        ],
+        "wires": [],
+        "printed": [
+          1
+        ]
+      },
+      {
+        "title": "Clamp the motors",
+        "detail": "Lower both motors into the cradle with their shafts pointing outward. Lead the encoder wires through the side slots, then fasten the clamp with four M3 screws.",
+        "caution": "Stop if the clamp pinches a wire or bends a motor.",
+        "action": "fasten",
+        "components": [
+          "motor_l",
+          "motor_r"
+        ],
+        "wires": [],
+        "printed": [
+          2
+        ]
+      },
+      {
+        "title": "Place boards and switch",
+        "detail": "Tie the controller to its rails with USB facing the left opening. Use insulating foam tape for the driver and regulator, and fix the motion sensor firmly against the front of the motor cradle. Press the switch into the right wall.",
+        "caution": "Keep bare solder joints away from screws and other boards.",
+        "action": "place",
+        "components": [
+          "mcu",
+          "driver",
+          "regulator",
+          "imu",
+          "switch"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Solder the inside wiring",
+        "detail": "Wire the switch outputs, regulator ground and motion sensor. Leave the regulator's 5V output unconnected for now.",
+        "caution": "The regulator and USB must never power the controller together.",
+        "action": "solder",
+        "components": [
+          "switch",
+          "regulator",
+          "driver",
+          "mcu",
+          "imu"
+        ],
+        "wires": [
+          "switch.2->regulator.VIN",
+          "switch.2->driver.VMOT",
+          "regulator.GND->mcu.G",
+          "mcu.3V3->imu.VCC",
+          "mcu.G->imu.GND",
+          "mcu.GPIO8->imu.SDA",
+          "mcu.GPIO9->imu.SCL"
+        ],
+        "printed": []
+      },
+      {
+        "title": "Fit the edge sensors",
+        "detail": "Tie one sensor over each bumper window, facing down. Feed the wires through the center opening and connect them. Bolt the bumper to the chassis.",
+        "caution": "Nothing may cover the two windows.",
+        "action": "fasten",
+        "components": [
+          "edge_l",
+          "edge_r"
+        ],
+        "wires": [
+          "mcu.3V3->edge_l.VCC",
+          "mcu.G->edge_l.GND",
+          "edge_l.OUT->mcu.GPIO4",
+          "mcu.3V3->edge_r.VCC",
+          "mcu.G->edge_r.GND",
+          "edge_r.OUT->mcu.GPIO5"
+        ],
+        "printed": [
+          9
+        ]
+      },
+      {
+        "title": "Push on the wheels",
+        "detail": "Stretch a tire over each wheel and line up its six keys. Match the flat in each wheel to the motor shaft, then push it on. Each wheel should turn without touching the body.",
+        "caution": "Support the motor shaft and do not force a tight wheel.",
+        "action": "insert",
+        "components": [],
+        "wires": [],
+        "printed": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Wire the face and controls",
+        "detail": "Screw the OLED behind the eye window and the depth sensor into the nose cup. Hold the top shell beside the chassis, pass the wires through it, and snap in the face. Fit the button and tape the buzzer under the roof holes, then connect everything.",
+        "caution": "Keep the depth sensor's view clear and leave enough slack to lift the shell.",
+        "action": "wire",
+        "components": [
+          "tof",
+          "oled",
+          "buzzer",
+          "start_button"
+        ],
+        "wires": [
+          "mcu.3V3->tof.VCC",
+          "mcu.G->tof.GND",
+          "mcu.GPIO8->tof.SDA",
+          "mcu.GPIO9->tof.SCL",
+          "mcu.3V3->oled.VCC",
+          "mcu.G->oled.GND",
+          "mcu.GPIO8->oled.SDA",
+          "mcu.GPIO9->oled.SCL",
+          "mcu.GPIO6->buzzer.POS",
+          "mcu.G->buzzer.NEG",
+          "mcu.GPIO7->start_button.1",
+          "mcu.G->start_button.2"
+        ],
+        "printed": [
+          8
+        ]
+      },
+      {
+        "title": "Test on USB power",
+        "detail": "Check for shorts with a meter, then connect USB and load the firmware once it has been written. Check the eye, sound, button, motion, depth and edge readings. Turn the wheels by hand to check the encoders; the motors have no power yet.",
+        "caution": "Leave the battery and the regulator's 5V output disconnected. Unplug USB when you finish.",
+        "action": "test",
+        "components": [
+          "mcu",
+          "tof",
+          "oled",
+          "imu",
+          "edge_l",
+          "edge_r",
+          "buzzer",
+          "start_button",
+          "motor_l",
+          "motor_r"
+        ],
+        "wires": [],
+        "printed": []
+      },
+      {
+        "title": "Fit the battery tray",
+        "detail": "With USB unplugged, screw the tray to its four posts and place the fuse beside the empty holder. Connect the battery leads and check plus and minus with a meter. Fit five charged NiMH cells, check for 5 V at the regulator, switch off, and join its 5V plug.",
+        "caution": "Keep the switch off while wiring and fitting cells. Do not use lithium cells.",
+        "action": "fasten",
+        "components": [
+          "battery",
+          "fuse",
+          "switch",
+          "regulator",
+          "driver",
+          "mcu"
+        ],
+        "wires": [
+          "battery.POS->fuse.IN",
+          "fuse.OUT->switch.1",
+          "battery.NEG->regulator.GND",
+          "battery.NEG->driver.GND",
+          "regulator.VOUT->mcu.5V"
+        ],
+        "printed": [
+          3
+        ]
+      },
+      {
+        "title": "Close the top shell",
+        "detail": "Tuck the wires away from the wheels, motors and battery holder. Lower the shell onto the chassis and fasten it from below with four M3 x 10 screws.",
+        "caution": "If the shell does not sit flat, lift it and look for a trapped wire.",
+        "action": "close",
+        "components": [],
+        "wires": [],
+        "printed": [
+          10
+        ]
+      },
+      {
+        "title": "First battery power-on",
+        "detail": "Hold the rover on a stand with its wheels off the ground and switch it on. Nothing should move until you press Start. Check direction, speed and stopping, then try it on the floor.",
+        "caution": "Switch off at once if anything gets hot, smells or moves before Start. Test edge stops above a cushion before using a table.",
+        "action": "test",
+        "components": [
+          "switch",
+          "start_button",
+          "motor_l",
+          "motor_r"
+        ],
+        "wires": [],
+        "printed": []
+      }
+    ],
+    "version": 1,
+    "written_at": 1798833893
+  }
+}

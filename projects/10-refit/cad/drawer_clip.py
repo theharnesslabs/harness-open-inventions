@@ -1,9 +1,9 @@
 # ReFit: Fit Key Drawer Clip
 # Designed by Tinker AI (Harness Labs). Run 2027-01-01-engineer-39f2a8.
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 # ReFit: Drawer Clip (sized with the Fit Key)
 # Designed by Tinker AI (Harness Labs).
-# SPDX-License-Identifier: CERN-OHL-P-2.0 (proposed)
+# SPDX-License-Identifier: CERN-OHL-P-2.0
 import cadquery as cq
 
 # Print the Fit Key first. Try its jaws on the real panel, count the dots on the best step,

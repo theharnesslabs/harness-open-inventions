@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-0271e0",
+  "project_id": "09-link",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:07:56Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/09-link/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Teach your first gadget without writing code",
+      "reason": "Link is an open-source set of snap-together blocks for makers who want to try an idea by showing it, not programming it.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: USB-C cable that carries data: Pokes out past the outside of the part. Inline USB current limiter, 500 mA (model not chosen): Not placed in the design yet, so its fit isn't checked."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/09-link/guide/kit.json",
+      "sha256": "254cc77d8f0ad0cea6d488a95dfd708ab3b9847c9fa5e779c57f8aab4e99673a",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/guide/PRESS_RELEASE.md",
+      "sha256": "b69dcf31a8932b08e18ac481779a93274dee7e83176c4ebfe26136d4d4817a4e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.6569,
+  "is_example": false,
+  "duration_seconds": 197.1
+}

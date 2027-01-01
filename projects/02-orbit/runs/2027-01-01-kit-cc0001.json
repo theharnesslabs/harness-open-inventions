@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-cc0001",
+  "project_id": "02-orbit",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:40:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/02-orbit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Draw the dial, the steel and the pad leaning 15 degrees",
+      "reason": "Tinker's wiring plan has no field for a lean, so the studio drew them level. The angle is the design's own tilt_deg default. Only the picture changes.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "not_run",
+      "detail": "A picture setting only. The fit check still uses level boxes."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/02-orbit/guide/looks.json",
+      "sha256": "fc0c23952bb4a2cb7801a660e4fabdc86409bfc44e0fe3cbff90cd553f7b37d1",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

@@ -1,0 +1,41 @@
+{
+  "note": "Recommended filament colors from Tinker AI, best first. Screen colors only match real filament roughly.",
+  "palettes": [
+    {
+      "name": "Tidepool Coast",
+      "why": "Calm and inviting, with a coral shoreline your fingers want to follow; suits a bright desk or a design store shelf.",
+      "colors": {
+        "collar": "#f2694b",
+        "tilted_base": "#12505b",
+        "tpu_ring": "#f1e6d2"
+      }
+    },
+    {
+      "name": "Quiet Dune",
+      "why": "Soft and restful, like sand beside a pale sea; suits a reading corner, bedside table or pared-back studio.",
+      "colors": {
+        "collar": "#7f9a86",
+        "tilted_base": "#eee6d8",
+        "tpu_ring": "#b99f80"
+      }
+    },
+    {
+      "name": "Citrus Harbor",
+      "why": "Sunny and playful, with a bright rim on deep blue; suits a music lover's desk or a lively family room.",
+      "colors": {
+        "collar": "#f7b821",
+        "tilted_base": "#1f4fa3",
+        "tpu_ring": "#f5f1e6"
+      }
+    },
+    {
+      "name": "Midnight Velvet",
+      "why": "Rich and dramatic, like a lounge after dark; suits a listening room or an evening workspace.",
+      "colors": {
+        "collar": "#eba99a",
+        "tilted_base": "#5a1528",
+        "tpu_ring": "#1c1a1d"
+      }
+    }
+  ]
+}

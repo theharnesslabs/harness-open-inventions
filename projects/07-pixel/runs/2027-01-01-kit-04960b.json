@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-04960b",
+  "project_id": "07-pixel",
+  "stage": "kit",
+  "started_at": "2027-01-01T19:52:59Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/07-pixel/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Pick a face, and the game begins",
+      "reason": "Open Handheld is a game console for makers to print and build themselves, where each faceplate is designed to open its own game.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "passed",
+      "detail": "Every part's outline fits the finished shape on the computer."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/07-pixel/guide/kit.json",
+      "sha256": "dae3b725aaa520d75d167dfacd1d1d35c6449f1a604ceadba32fa193bb4ba9a2",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/guide/PRESS_RELEASE.md",
+      "sha256": "150e04e1c6783af50ed00ae3fdec83db1cdaf76276e1696ef838512323c552a5",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.138,
+  "is_example": false,
+  "duration_seconds": 372.7
+}

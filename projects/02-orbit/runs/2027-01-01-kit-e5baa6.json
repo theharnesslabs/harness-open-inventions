@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-kit-e5baa6",
+  "project_id": "02-orbit",
+  "stage": "kit",
+  "started_at": "2027-01-01T20:01:56Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (a7dcd86 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/02-orbit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Press release: Turn the music down without losing your thought",
+      "reason": "Orbit is a weighted desk dial for music, lights and AI apps, made for people who want their first electronics build to be one they use every day.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "The press release, guide, and electronics plan passed the studio's own checks."
+    },
+    {
+      "requirement_id": "TAI-10",
+      "result": "not_run",
+      "detail": "To settle by hand: Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery: About 4% of its outline is inside solid plastic. Right-angle USB-C cable: Pokes out past the outside of the part. Computer USB port (you already have this): Not placed in the design yet, so its fit isn't checked. Steel disc, 59 mm diameter x 5 mm thick, or a washer stack of that size: About 49% of its outline is inside solid plastic. Double-sided foam tape pad, 43 mm diameter x about 1 mm thick: About 14% of its outline is inside solid plastic. M3 heat-set insert: About 8% of its outline is inside solid plastic. M3 heat-set "
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/02-orbit/guide/kit.json",
+      "sha256": "0f42526de11ec6a3bc6f2288d8458085bb65178365ecc5484bd54be0033d4a49",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/guide/PRESS_RELEASE.md",
+      "sha256": "686c45e7244d5cdbb29d87771dc532b8b36bef28e97b2362eb26da2f4ef9a31e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.585,
+  "is_example": false,
+  "duration_seconds": 145.0
+}
