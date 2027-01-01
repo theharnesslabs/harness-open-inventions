@@ -7,7 +7,8 @@ from typing import Any
 import pytest
 
 from tests.conftest import Copy
-from tools.validate import Checker, sha256
+from tools.repo import sha256
+from tools.validate import Checker
 
 req = pytest.mark.req
 

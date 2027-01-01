@@ -13,7 +13,9 @@ test:       ## Run all software tests
 	uv run --no-sync mypy
 	uv run --no-sync pytest
 check: validate test
-tinker cad firmware:
+cad:        ## Build a project's printed parts: PROJECT=10-refit [SET="gap_mm=18"] [LIST=1]
+	$(RUN) tools.cad $(or $(PROJECT),none) $(if $(LIST),--list) --set $(SET)
+tinker firmware:
 	@$(RUN) tools.not_built $@ "$(PROJECT)"
 site:
 	@$(RUN) tools.not_built site

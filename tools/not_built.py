@@ -5,7 +5,7 @@ import sys
 
 from tools.repo import project_dirs
 
-BUILT_IN = {"tinker": "Milestone 2", "cad": "Milestone 3", "firmware": "Milestone 6", "site": "Milestone 4"}
+BUILT_IN = {"tinker": "Milestone 2", "firmware": "Milestone 6", "site": "Milestone 4"}
 
 
 def main(argv: list[str]) -> int:

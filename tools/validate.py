@@ -5,7 +5,6 @@ photo really shows what it claims is a maintainer's job (PRF-5).
 """
 from __future__ import annotations
 
-import hashlib
 import re
 import subprocess
 from datetime import date
@@ -14,7 +13,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.repo import ROOT, project_dirs, read_json
+from tools.repo import ROOT, project_dirs, read_json, sha256
 from tools.unknowns import page
 
 STATUSES = ["concept", "printed", "assembled", "verified"]
@@ -34,10 +33,6 @@ def inside(folder: Path, name: str) -> Path | None:
     """The file `name` refers to, only if it is really there and doesn't point outside the folder."""
     path = (folder / name).resolve()
     return path if path.is_relative_to(folder.resolve()) and path.is_file() else None
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 class Checker:

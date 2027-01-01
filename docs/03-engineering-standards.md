@@ -31,7 +31,7 @@ Generated STEP, STL and 3MF files belong in versioned releases, not in Git.
 
 ## CAD
 
-- CAD-1: Write parts as parametric Python using build123d. Pin the version.
+- CAD-1: Write parts as parametric Python using CadQuery. Pin the version. (The owner chose CadQuery over build123d on January 1, 2027, because Tinker AI already designs in it.)
 - CAD-2: Give every part a function that takes validated parameters and returns a solid.
 - CAD-3: Export STEP, STL and 3MF. Use millimeters everywhere.
 - CAD-4: Keep each part inside 250 x 250 x 250 mm.

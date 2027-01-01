@@ -3,7 +3,7 @@ name = "harness-open-inventions"
 version = "0.1.0"
 description = "Ten open-source inventions anyone can build, customize, recreate and share"
 requires-python = ">=3.12,<3.13"
-dependencies = ["jsonschema[format-nongpl]==4.25.1"]
+dependencies = ["jsonschema[format-nongpl]==4.25.1", "cadquery==2.8.0"]
 
 [dependency-groups]
 dev = ["pytest==8.4.2", "ruff==0.13.3", "mypy==1.18.2", "types-jsonschema==4.25.1.20250822"]
@@ -24,6 +24,11 @@ select = ["E", "F", "I", "B", "UP", "S", "RUF"]
 [tool.mypy]
 strict = true
 files = ["tools", "tests"]
+
+[[tool.mypy.overrides]]
+module = "cadquery.*"
+ignore_missing_imports = true
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
