@@ -13,7 +13,7 @@ A milestone is finished in software when its exit check passes. Physical testing
 ```text
 Read CLAUDE.md and the documents it lists. Work on Milestone 0 only.
 
-Set up the repository described in docs/03-engineering-standards.md. Create the make commands in CLAUDE.md, validate all ten project.json files, add CI, and create UNKNOWNS.md for each project from its unconfirmed values. Add official license texts only after I approve docs/06-open-decisions.md. Do not build Tinker AI, CAD, firmware or website pages yet.
+Set up the repository described in docs/03-engineering-standards.md. Create the make commands in CLAUDE.md, validate all ten project.json files, add CI, and create UNKNOWNS.md for each project from its unconfirmed values. Add official license texts only after I approve docs/06-decisions.md. Do not build Tinker AI, CAD, firmware or website pages yet.
 
 Finish with a list of requirement IDs completed, tests run, unknowns, and work that needs a person.
 ```
