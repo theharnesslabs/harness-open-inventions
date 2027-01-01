@@ -17,12 +17,9 @@ Done January 1, 2027. All of it was made by Claude Code. No invention was design
 
 ## Open
 
-- The pull request checks haven't run on GitHub, because the repository hasn't been published.
 - `make tinker`, `make cad`, `make firmware` and `make site` say they aren't built and fail.
-- License texts wait for D-1 to D-4.
 - A program can check that evidence is present and consistent. A maintainer must check that it's true (PRF-5) and that a Verified copy came from outside Harness Labs (PRF-6).
 
 ## Work only a person can do
 
-- Decide D-1 to D-12 in `docs/06-open-decisions.md`.
 - Buy the boards and measure the sizes marked `HUMAN REQUIRED` in each `UNKNOWNS.md`.
