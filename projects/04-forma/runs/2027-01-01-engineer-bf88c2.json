@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-bf88c2",
+  "project_id": "04-forma",
+  "stage": "engineer",
+  "started_at": "2027-01-01T18:17:56Z",
+  "outcome": "failed",
+  "tinker_version": "studio-agents/2.3.0 (84d6d3a)",
+  "model": "none",
+  "brief_file": "projects/04-forma/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 1: Deck",
+      "reason": "The owner asked Claude Code to pick. The leaves do a job: they share the holding load. Hush was more surprising, but folding traps heat and the lamp can't sense its pose.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "failed",
+      "detail": "forma: Out of scope, nothing was generated: Harness Labs does not design weapons, surveillance tools or devices intended to harm people. Nothing was generated."
+    }
+  ],
+  "files": [],
+  "human_changes": [],
+  "cost_usd": 0.0,
+  "is_example": false,
+  "duration_seconds": 0.2
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-make-965388",
+  "project_id": "02-orbit",
+  "stage": "make",
+  "started_at": "2027-01-01T18:09:21Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (84d6d3a)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/02-orbit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "This is an untested-on-hardware firmware draft for Orbit, following the Shoreline concept. It compiles for the ESP32-S3, and its logic tests pass on a computer with simulated time and a fake Bluetooth link.\n\nWhat it does:\n- **Music:** the ring changes volume. Taps beside the landmarks send play/pause, next and previous as standard Bluetooth media keys. No companion app is needed.\n- **Light and AI:** the ring and taps send small messages to a companion app. If the app is missing, silent or reports a failure, the screen says so. A refused tap also gives a different vibration.\n- **Modes:** swipe left or right to change. Each mode is its own short file (mode_music.h, mode_light.h, mode_ai.h).\n- **Touch zones:** the config file sets each zone's angle, width and action. The defaults are top (0 degrees), right (90) and left (270), and they must match rim_landmarks in the CAD. The middle of the screen is always play/pause, light on/off or open AI.\n- **Lost connections:** the dial starts advertising as soon as the link drops and keeps trying. Anything you did while offline is dropped, so the volume doesn't jump on reconnect.\n\nTo customize it, copy config.example.h to src/orbit_config.h. Without that file, the same defaults in settings.h are used. A bad value sends nothing: the screen says to check the file, and the serial monitor names the field.\n\nThe dial uses no Wi-Fi, stores no AI key and never records. It doesn't vibrate until you touch it.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: ORBIT-A1, ORBIT-A2, ORBIT-F1, ORBIT-F5, ORBIT-F2, ORBIT-F3, ORBIT-F4, ORBIT-A3."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for orbit (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   9.5% (used 31100 bytes from 327680 bytes)\nFlash: [==        ]  19.6% (used 615413 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 33.07 seconds ========================="
+    },
+    {
+      "requirement_id": "ORBIT-F1",
+      "result": "not_run",
+      "detail": "Key order and release are tested in logic only. Pairing and media keys have not been tried with a real dial or computer. Play and pause share the standard play/pause toggle; there are no separate keys."
+    },
+    {
+      "requirement_id": "ORBIT-F2 and ORBIT-A3: the companion app itself",
+      "result": "not_run",
+      "detail": "The message format and the app's message handling are in src/companion.h and tested with a fake link. The desktop program that controls lights or an AI app is not written, so Light and AI modes do nothing useful yet."
+    },
+    {
+      "requirement_id": "ORBIT-F3: how it looks and feels",
+      "result": "not_run",
+      "detail": "Logic tests show that the config sets color and vibration. The real colors, screen start-up sequence, touch direction and vibration strength are unchecked. Sources disagree on whether the motor is ERM or LRA; the code uses ERM, as the vendor demo is said to."
+    },
+    {
+      "requirement_id": "ORBIT-F4",
+      "result": "not_run",
+      "detail": "Only the advertising and drop-old-input logic is tested. Reconnecting after a real computer wakes also depends on that computer, and needs physical test ORBIT-T3."
+    },
+    {
+      "requirement_id": "ORBIT-F6",
+      "result": "not_run",
+      "detail": "Met by design, because the code contains no USB HID and sends keys only over Bluetooth. No logic test shows it."
+    },
+    {
+      "requirement_id": "ORBIT-A1 on the real ring",
+      "result": "not_run",
+      "detail": "The decoder is tested with simulated pulses. It assumes the contacts read high at rest and that each pulse lasts at least 2 ms. Neither is confirmed, so check both on the bare board."
+    },
+    {
+      "requirement_id": "Pin confirmation",
+      "result": "not_run",
+      "detail": "All cited pins come from one third-party page that did not run them on a board. Touch reset is off (-1) because that page contradicts itself. Touch and vibration chip register values are also uncited and need checking against the datasheets."
+    },
+    {
+      "requirement_id": "ORBIT-T1 to ORBIT-T5",
+      "result": "not_run",
+      "detail": "These are physical tests for a person to run. No response time, reconnection rate or daily reliability has been measured."
+    },
+    {
+      "requirement_id": "Bluetooth product ID",
+      "result": "not_run",
+      "detail": "The code uses a shared pid.codes test ID. Anyone who distributes finished dials needs their own ID."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/02-orbit/firmware/config.example.h",
+      "sha256": "b7286535f2048c9af3968591a5bd4e1564084a14d07f6cb2ec19f22b9775af3f",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/board.h",
+      "sha256": "bc8371994e2fa2e29bb0c04020da49d679493c821bf10bdd708b782258ac2d22",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/companion.h",
+      "sha256": "f3171ed44449e3df7100bb79c0e26c45bfbfcecbfd7d49397dbe2cdcfb5ad2f0",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/inputs.h",
+      "sha256": "1b1b0e42488e4c679d20eeecad44e38960a45fd02357d7a0320c9afd5a3e4f7d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/mode.h",
+      "sha256": "bb6979bd450f4f2788e96747a6a76a5b277489b0bd797545d915497625a50109",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/mode_ai.h",
+      "sha256": "0817a4b7f6f655a34311c2cbca0619b0c297445d07fea0c2343567414d99541e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/mode_light.h",
+      "sha256": "2c78225ff02fd3c003131ce61938810bccc346a7e37434966229f75ba391a48d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/mode_music.h",
+      "sha256": "6c7ad1d83dfe48257e448935e236cc089ba459fa54702ab5d95179226c853f90",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/orbit.cpp",
+      "sha256": "a421d0863c8bba0a80ed9dc2621c660718dab530044434286205973f91bff17e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/orbit.h",
+      "sha256": "7f14fa8b50da36729f9df408a512429adc6eb568cb108e40b5d669ab5a37495a",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/outbox.h",
+      "sha256": "929fef0a07fa511bd762aee6eea2767cf1eb9b87ffafbd9e6ed4a483d6d607dc",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/src/settings.h",
+      "sha256": "2ce6deb8c609bbce823135b2f27b007bb5a3fa1b5216c778a4904dd1a06db1f4",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/test/test_logic.cpp",
+      "sha256": "1994a55ed13c216db452d2cf6a3ef9da755178543be3fc211c7ec007dc088e11",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/firmware/platformio.ini",
+      "sha256": "4a2c0403f00366b562705cfcced690776c15ad6c6a03192f7b4674cfd56cbc99",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.6162,
+  "is_example": false,
+  "duration_seconds": 514.5
+}

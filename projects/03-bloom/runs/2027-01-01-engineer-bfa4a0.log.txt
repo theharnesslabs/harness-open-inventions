@@ -1,0 +1,6 @@
+bloom, checked program 1:
+- TAI-13: default: outer_planter starts at z = 0.10, not 0
+- TAI-14: light_diffuser: 1% of sampled sections are thinner than 0.8 mm (thinnest 0.02 mm). Thicken them or they may not print.
+
+bloom, checked program 2:
+Every check passed.

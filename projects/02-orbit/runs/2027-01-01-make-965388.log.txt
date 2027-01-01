@@ -1,0 +1,21 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ORBIT-A1, ORBIT-A2, ORBIT-F1, ORBIT-F5, ORBIT-F2, ORBIT-F3, ORBIT-F4, ORBIT-A3.
+TAI-17 failed: src/orbit.cpp:75:22: error: 'kSettings' was not declared in this scope
+src/orbit.cpp:187:21: error: 'kSettings' was not declared in this scope
+src/orbit.cpp:218:30: error: 'kSettings' was not declared in this scope
+src/orbit.cpp:227:20: error: 'kSettings' was not declared in this scope
+========================== [FAILED] Took 7.55 seconds ==========================
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ORBIT-A1, ORBIT-A2, ORBIT-F1, ORBIT-F5, ORBIT-F2, ORBIT-F3, ORBIT-F4, ORBIT-A3.
+TAI-17 failed: src/orbit.cpp:14:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 6.64 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ORBIT-A1, ORBIT-A2, ORBIT-F1, ORBIT-F5, ORBIT-F2, ORBIT-F3, ORBIT-F4, ORBIT-A3.
+TAI-17 passed: Compiles for orbit (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   9.5% (used 31100 bytes from 327680 bytes)
+Flash: [==        ]  19.6% (used 615413 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 33.07 seconds =========================
