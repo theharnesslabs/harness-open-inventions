@@ -1,0 +1,2 @@
+drawer_clip, checked program 1:
+Every check passed.

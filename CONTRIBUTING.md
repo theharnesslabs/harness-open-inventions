@@ -20,4 +20,4 @@ You can help without writing code. Printing a part and reporting that it did not
 
 Do not submit weapons, copied brand characters or logos, commercial game files, or parts for the unsafe uses listed in `SAFETY.md`.
 
-Report safety problems privately, using the contact the owner adds here before launch.
+Report safety and security problems privately: open the repository's **Security** tab on GitHub and choose **Report a vulnerability**. Don't open a public issue for them.

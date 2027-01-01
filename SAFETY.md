@@ -2,6 +2,10 @@
 
 These are experimental, open-source designs. They are not certified products.
 
+## Report a problem
+
+If a design could hurt someone, tell us privately first: open the repository's **Security** tab on GitHub and choose **Report a vulnerability**.
+
 ## Rules for every project
 
 - Finish and test on USB power before adding a battery.

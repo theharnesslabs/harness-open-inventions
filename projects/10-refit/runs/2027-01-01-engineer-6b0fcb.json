@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-6b0fcb",
+  "project_id": "10-refit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T17:27:34Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (5506d2e with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 2: Fit Key",
+      "reason": "The owner chose Fit Key.",
+      "decided_by": "human"
+    },
+    {
+      "decision": "appliance_knob: Fit Key Appliance Knob",
+      "reason": "A one-piece knob shaped like a key you turn: the grip is round, hexagonal or square to show the easy, snug or firm fit, and the blade is the pointer. At the defaults it is 29 x 44 x 18 mm with a 12 mm deep D socket, 6.30 mm diameter and 4.80 mm across the flat; the hidden back carries 3 recessed dots and the shaft size. Shaft, flat, depth, flat angle, overall size, dot count and clearance are all still unconfirmed placeholders to measure, and nothing has been test-printed. PLA softens with heat, and ReFit refuses gas and mains electrical parts, so keep this to cool, low-risk controls.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "appliance_knob: Makes appliance_knob."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "appliance_knob: All 4 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "appliance_knob: Every part is one valid solid in all 22 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "appliance_knob: Every part is inside 250 mm in all 22 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "appliance_knob: No assembled parts overlap in any of the 22 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "passed",
+      "detail": "appliance_knob: At the default settings, each mesh is closed and every sampled wall section is 0.8 mm or more. Walls at other settings and hole sizes weren't checked."
+    },
+    {
+      "requirement_id": "TAI-7",
+      "result": "passed",
+      "detail": "appliance_knob: the critic accepted it: Vera, this does the job: the key silhouette makes the pointer obvious, and the 6.30 mm D socket with 4.80 mm across the flat matches the placeholder shaft plus 0.3 mm clearance. Printing face-down keeps the socket open at the top and needs no supports, and the three dots and 6.0 on the hidden back carry the Fit Key idea through. I've only seen renders and digital checks, so the fit still depends o"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/10-refit/cad/appliance_knob.py",
+      "sha256": "9898efc15df8cfb047f9bc2d27b9844a7f08d32cb9b3c7c39276af525d361f66",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/10-refit/guide/appliance_knob-assembled.png",
+      "sha256": "3ce98b7a60c4f997a66b0b4ae8e585d89f14c3671c11d638260da73ddf2bf97c",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.5868,
+  "is_example": false,
+  "duration_seconds": 183.5
+}

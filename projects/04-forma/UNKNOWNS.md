@@ -37,7 +37,6 @@ The exact part and its price are unconfirmed.
 
 - No pin table has been cited yet (FW-3).
 - Physical tests not done: FORMA-T1, FORMA-T2, FORMA-T3, FORMA-T4, FORMA-T5. `HUMAN REQUIRED`
-- The licenses are proposed, not approved (D-1 to D-3).
 - The name hasn't been checked for conflicts (D-5).
 
 <!-- end of generated part -->

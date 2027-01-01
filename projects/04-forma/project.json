@@ -193,6 +193,6 @@
     "software": "Apache-2.0",
     "hardware": "CERN-OHL-P-2.0",
     "docs": "CC-BY-4.0",
-    "approved": false
+    "approved": true
   }
 }

@@ -192,7 +192,7 @@
     "software": "Apache-2.0",
     "hardware": "CERN-OHL-P-2.0",
     "docs": "CC-BY-4.0",
-    "approved": false
+    "approved": true
   },
   "name_note": "Pixel is a Google phone line. Publish as Open Handheld until a name is cleared."
 }

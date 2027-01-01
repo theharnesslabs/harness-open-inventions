@@ -29,7 +29,6 @@ The exact part and its price are unconfirmed.
 ## Still open
 
 - Physical tests not done: REFIT-T1, REFIT-T2, REFIT-T3, REFIT-T4, REFIT-T5. `HUMAN REQUIRED`
-- The licenses are proposed, not approved (D-1 to D-3).
 - The name hasn't been checked for conflicts (D-5).
 
 <!-- end of generated part -->

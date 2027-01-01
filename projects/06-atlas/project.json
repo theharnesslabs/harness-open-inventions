@@ -210,7 +210,7 @@
     "software": "Apache-2.0",
     "hardware": "CERN-OHL-P-2.0",
     "docs": "CC-BY-4.0",
-    "approved": false
+    "approved": true
   },
   "name_note": "Atlas is the name of a Boston Dynamics robot. Publish as Desktop Rover until a name is cleared."
 }

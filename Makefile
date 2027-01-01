@@ -1,5 +1,5 @@
 # The commands in CLAUDE.md. One that isn't built yet says which milestone builds it, and fails.
-.PHONY: setup validate unknowns tinker cad firmware test site check
+.PHONY: setup validate unknowns settings tinker cad firmware test site check
 RUN := uv run --no-sync python -m
 
 setup:      ## Install dependencies
@@ -15,6 +15,8 @@ test:       ## Run all software tests
 check: validate test
 cad:        ## Build a project's printed parts: PROJECT=10-refit [SET="gap_mm=18"] [LIST=1]
 	$(RUN) tools.cad $(or $(PROJECT),none) $(if $(LIST),--list) --set $(SET)
+settings:   ## Copy the CAD programs' settings into project.json
+	$(RUN) tools.settings
 tinker firmware:
 	@$(RUN) tools.not_built $@ "$(PROJECT)"
 site:

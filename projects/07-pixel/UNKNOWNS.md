@@ -35,7 +35,6 @@ The exact part and its price are unconfirmed.
 
 - No pin table has been cited yet (FW-3).
 - Physical tests not done: PIXEL-T1, PIXEL-T2, PIXEL-T3, PIXEL-T4, PIXEL-T5, PIXEL-T6. `HUMAN REQUIRED`
-- The licenses are proposed, not approved (D-1 to D-3).
 - Name: Pixel is a Google phone line. Publish as Open Handheld until a name is cleared.
 
 <!-- end of generated part -->

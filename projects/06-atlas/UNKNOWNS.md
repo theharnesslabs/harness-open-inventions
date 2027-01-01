@@ -37,7 +37,6 @@ The exact part and its price are unconfirmed.
 
 - No pin table has been cited yet (FW-3).
 - Physical tests not done: ATLAS-T1, ATLAS-T2, ATLAS-T3, ATLAS-T4, ATLAS-T5. `HUMAN REQUIRED`
-- The licenses are proposed, not approved (D-1 to D-3).
 - Name: Atlas is the name of a Boston Dynamics robot. Publish as Desktop Rover until a name is cleared.
 
 <!-- end of generated part -->

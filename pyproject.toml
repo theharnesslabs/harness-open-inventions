@@ -14,6 +14,8 @@ package = false
 [tool.ruff]
 line-length = 160
 target-version = "py312"
+# Tinker AI wrote these, and run records carry their checksums, so they are checked by building them and not restyled
+extend-exclude = ["projects/*/cad"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "RUF"]
