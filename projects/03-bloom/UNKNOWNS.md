@@ -30,7 +30,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: BLOOM-T1, BLOOM-T2, BLOOM-T3, BLOOM-T4, BLOOM-T5. `HUMAN REQUIRED`
 - The name hasn't been checked for conflicts (D-5).
 

@@ -102,7 +102,7 @@ class Checker:
         if unknowns.is_file():
             now = unknowns.read_text("utf-8")
             try:
-                fresh = page(p, now) == now
+                fresh = page(p, now, (folder / "FACTS.json").exists()) == now
             except ValueError:
                 fresh = False
             if not fresh:

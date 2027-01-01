@@ -12,9 +12,12 @@ The programs are code from this repository, and they run with your permissions. 
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import runpy
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +32,12 @@ class BadSetting(ValueError):
 
 def load(path: Path) -> dict[str, Any]:
     return runpy.run_path(str(path), run_name="part")
+
+
+def quiet(make: Callable[[Values], dict[str, Any]], values: Values) -> dict[str, Any]:
+    """Tinker's programs print measurements while it designs. They'd only confuse someone who wants a part."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        return make(values)
 
 
 def choose(params: dict[str, Any], given: dict[str, str]) -> Values:
@@ -65,7 +74,7 @@ def build(path: Path, given: dict[str, str], out: Path) -> dict[str, Any]:
 
     program = load(path)
     values = choose(program["PARAMS"], given)
-    parts = {name: cq.Workplane(obj=shape) if isinstance(shape, cq.Shape) else shape for name, shape in program["parts"](dict(values)).items()}
+    parts = {name: cq.Workplane(obj=shape) if isinstance(shape, cq.Shape) else shape for name, shape in quiet(program["parts"], dict(values)).items()}
     made: dict[str, Any] = {}
     out.mkdir(parents=True, exist_ok=True)
     for name, part in parts.items():

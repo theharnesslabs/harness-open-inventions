@@ -6,7 +6,44 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- None listed.
+- `appliance_knob: fit_dots`: 3. UNCONFIRMED: try the Fit Key on the shaft and count the raised dots at the hole that feels right. `HUMAN REQUIRED`
+- `appliance_knob: clearance_mm`: 0.3 mm. UNCONFIRMED: total clearance at 3 dots; use the same value your Fit Key was printed with. `HUMAN REQUIRED`
+- `appliance_knob: step_mm`: 0.1 mm. UNCONFIRMED: clearance added per dot; use the same value your Fit Key was printed with. `HUMAN REQUIRED`
+- `appliance_knob: shaft_diameter_mm`: 6 mm. UNCONFIRMED: measure across the round part of the shaft. `HUMAN REQUIRED`
+- `appliance_knob: flat_mm`: 4.5 mm. UNCONFIRMED: measure from the flat to the opposite side; enter the diameter if it is round. `HUMAN REQUIRED`
+- `appliance_knob: depth_mm`: 12 mm. UNCONFIRMED: measure the hole depth in the old knob with the caliper's depth rod; drawn exactly. `HUMAN REQUIRED`
+- `appliance_knob: flat_angle_deg`: 0 deg. UNCONFIRMED: on the old knob seen from the front, measure clockwise from the pointer to the shaft flat. `HUMAN REQUIRED`
+- `appliance_knob: knob_length_mm`: 44 mm. UNCONFIRMED: back of the grip to pointer tip; the tip sweeps up to 0.66 x this from the shaft, so check neighbours. `HUMAN REQUIRED`
+- `appliance_knob: knob_height_mm`: 18 mm. UNCONFIRMED: measure the old knob front to back; grows if needed to keep 3 mm in front of the socket. `HUMAN REQUIRED`
+- `battery_cover: best_dots`: 3. UNCONFIRMED: count the dots beside the coupon tab that felt right; 3 is the middle step. `HUMAN REQUIRED`
+- `battery_cover: clearance_mm`: 0.3 mm. UNCONFIRMED: total clearance at the middle step; enter the same number your coupon was printed with. `HUMAN REQUIRED`
+- `battery_cover: step_mm`: 0.1 mm. UNCONFIRMED: clearance added per dot; enter the same number your coupon was printed with. `HUMAN REQUIRED`
+- `battery_cover: length_mm`: 60 mm. UNCONFIRMED: measure the opening from the tab end to the latch end. `HUMAN REQUIRED`
+- `battery_cover: width_mm`: 40 mm. UNCONFIRMED: measure across the opening, side to side. `HUMAN REQUIRED`
+- `battery_cover: cover_thick_mm`: 3.2 mm. UNCONFIRMED: measure the old cover from its outside face to the underside of a tab. `HUMAN REQUIRED`
+- `battery_cover: corner_mm`: 3 mm. UNCONFIRMED: measure a corner of the opening with a radius gauge. `HUMAN REQUIRED`
+- `battery_cover: tab_mm`: 8 mm. UNCONFIRMED: measure the width of the slot the cover tab enters. `HUMAN REQUIRED`
+- `battery_cover: tab_thick_mm`: 1.6 mm. UNCONFIRMED: measure the old tab thickness. `HUMAN REQUIRED`
+- `battery_cover: tab_reach_mm`: 4 mm. UNCONFIRMED: measure how far the old tab sticks out past the cover edge. `HUMAN REQUIRED`
+- `battery_cover: tab_count`: 2. UNCONFIRMED: count the slots; one centred tab is used if two cannot fit. `HUMAN REQUIRED`
+- `battery_cover: tab_spacing_mm`: 20 mm. UNCONFIRMED: measure from the left edge of one slot to the left edge of the other. `HUMAN REQUIRED`
+- `battery_cover: latch_mm`: 8 mm. UNCONFIRMED: measure the width of the recess the latch clicks into (assumed centred). `HUMAN REQUIRED`
+- `battery_cover: latch_bite_mm`: 0.8 mm. UNCONFIRMED: measure the recess depth and stay below it; narrow covers limit it to protect the spring. `HUMAN REQUIRED`
+- `drawer_clip: gap_mm`: 3 mm. UNCONFIRMED: measure the thickness of the panel or rail the clip grips. `HUMAN REQUIRED`
+- `drawer_clip: fit_dots`: 3. UNCONFIRMED: count the dots on the Fit Key step that felt right; 3 is the middle step. `HUMAN REQUIRED`
+- `drawer_clip: clearance_mm`: 0.3 mm. UNCONFIRMED: total clearance at the middle step; use the value your own Fit Key was printed with. `HUMAN REQUIRED`
+- `drawer_clip: step_mm`: 0.1 mm. UNCONFIRMED: clearance added per dot; use the value your own Fit Key was printed with. `HUMAN REQUIRED`
+- `drawer_clip: width_mm`: 12 mm. UNCONFIRMED: measure the old clip along the panel edge; this is the print height. `HUMAN REQUIRED`
+- `drawer_clip: hook_mm`: 4 mm. UNCONFIRMED: measure how far the hook sticks out from the clip's outer face. `HUMAN REQUIRED`
+- `drawer_clip: catch_mm`: 12 mm. UNCONFIRMED: measure from the edge of the panel to the flat face of the hook. `HUMAN REQUIRED`
+- `drawer_clip: reach_mm`: 23 mm. UNCONFIRMED: measure how far the old clip covers the panel; it grows if the hook needs more room. `HUMAN REQUIRED`
+- `fit_coupon: clearance_mm`: 0.3 mm. UNCONFIRMED: total clearance at the middle step; replace with the result from your own coupon. `HUMAN REQUIRED`
+- `fit_coupon: step_mm`: 0.1 mm. UNCONFIRMED: clearance added per dot; raise it if neighbouring steps feel the same. `HUMAN REQUIRED`
+- `fit_coupon: shaft_diameter_mm`: 6 mm. UNCONFIRMED: measure across the round part of the shaft (knob only). `HUMAN REQUIRED`
+- `fit_coupon: flat_mm`: 4.5 mm. UNCONFIRMED: measure from the flat to the opposite side; enter the diameter if it is round (knob only). `HUMAN REQUIRED`
+- `fit_coupon: gap_mm`: 3 mm. UNCONFIRMED: measure the thickness of the panel or rail the clip grips (clip only). `HUMAN REQUIRED`
+- `fit_coupon: tab_mm`: 8 mm. UNCONFIRMED: measure the width of the slot the cover tab enters (cover only). `HUMAN REQUIRED`
+- `fit_coupon: tab_thick_mm`: 1.6 mm. UNCONFIRMED: measure the old tab thickness; the same on all five tabs (cover only). `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 

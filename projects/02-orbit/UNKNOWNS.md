@@ -6,7 +6,14 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- None listed.
+- `case_diameter_mm`: 66 mm. UNCONFIRMED: 66 is a published figure. Measure the widest part of the dial, including the turning ring. `HUMAN REQUIRED`
+- `case_height_mm`: 22 mm. UNCONFIRMED: 22 is a published figure. Measure from the underside to the glass. `HUMAN REQUIRED`
+- `turning_ring_height_mm`: 15 mm. UNCONFIRMED: my estimate. Measure from the glass down to the lowest edge that turns; the rim stays below it. `HUMAN REQUIRED`
+- `weight_thickness_mm`: 5 mm. UNCONFIRMED: no disc is chosen yet. Measure your disc or washer stack. `HUMAN REQUIRED`
+- `usb_port_position`: side. UNCONFIRMED: check whether the port is on the case's side or underside. Underside adds a cable tunnel and 9 mm of height. `HUMAN REQUIRED`
+- `usb_opening_width_mm`: 14 mm. UNCONFIRMED: my estimate. Measure the widest part of your right-angle plug and add 1 mm. `HUMAN REQUIRED`
+- `insert_hole_diameter_mm`: 4 mm. UNCONFIRMED: check the hole size on your M3 heat-set insert's datasheet. `HUMAN REQUIRED`
+- `insert_hole_depth_mm`: 6 mm. UNCONFIRMED: check your insert's length. An M3x8 countersunk screw reaches 5.4 mm into this hole. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
@@ -30,7 +37,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: ORBIT-T1, ORBIT-T2, ORBIT-T3, ORBIT-T4, ORBIT-T5. `HUMAN REQUIRED`
 - The name hasn't been checked for conflicts (D-5).
 

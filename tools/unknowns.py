@@ -16,7 +16,7 @@ TARGET = re.compile(r"^about\b|set after", re.I)
 
 
 def unconfirmed_parameters(project: dict[str, Any]) -> list[dict[str, Any]]:
-    return [p for p in project["parameters"] if UNSETTLED.search(p["default_or_rule"])]
+    return [p for p in project["parameters"] if p.get("critical") or UNSETTLED.search(p["default_or_rule"])]
 
 
 def missing_details(parameter: dict[str, Any]) -> list[str]:
@@ -35,10 +35,13 @@ def uses_firmware(project: dict[str, Any]) -> bool:
     return not any(r["text"].startswith("No firmware") for r in project["requirements"])
 
 
-def generated(project: dict[str, Any]) -> str:
+def generated(project: dict[str, Any], cited: bool = False) -> str:
     out = [START, "", "## Sizes to measure", ""]
     sizes = unconfirmed_parameters(project)
-    out += [f"- `{p['name']}`: {p['default_or_rule']}. `HUMAN REQUIRED`" for p in sizes] or ["- None listed."]
+    for p in sizes:
+        unit, help_ = f" {p['unit']}" if p.get("unit") else "", f"{p['help'].rstrip('.')}. " if p.get("help") else ""
+        out.append(f"- `{p['name']}`: {p['default_or_rule']}{unit}. {help_}`HUMAN REQUIRED`")
+    out += [] if sizes else ["- None listed."]
     out += ["", "## Settings that need more detail before the customizer", ""]
     out += [f"- `{p['name']}`: needs {', '.join(missing_details(p))}" for p in project["parameters"] if missing_details(p)] or ["- None."]
     out += ["", "## Parts with no cited source", "", "The exact part and its price are unconfirmed.", ""]
@@ -52,7 +55,9 @@ def generated(project: dict[str, Any]) -> str:
     untested = [t["id"] for t in project["physical_tests"] if t["result"] == "not_tested"]
     out += ["", "## Still open", ""]
     if uses_firmware(project):
-        out.append("- No pin table has been cited yet (FW-3).")
+        out.append(
+            "- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3)."
+            if cited else "- No pin table has been cited yet (FW-3).")
     if untested:
         out.append(f"- Physical tests not done: {', '.join(untested)}. `HUMAN REQUIRED`")
     if not project["licenses"]["approved"]:
@@ -61,18 +66,18 @@ def generated(project: dict[str, Any]) -> str:
     return "\n".join([*out, "", END])
 
 
-def page(project: dict[str, Any], current: str | None) -> str:
+def page(project: dict[str, Any], current: str | None, cited: bool = False) -> str:
     if current is None:
         return (f"# Unknowns: {project['public_title']}\n\nEverything here is unconfirmed. Settle an item in `project.json` with a "
-                f"cited source or a person's measurement, then run `make unknowns`.\n\n{generated(project)}\n\n## Notes\n\n- None yet.\n")
+                f"cited source or a person's measurement, then run `make unknowns`.\n\n{generated(project, cited)}\n\n## Notes\n\n- None yet.\n")
     a, b = current.index(START), current.index(END) + len(END)
-    return current[:a] + generated(project) + current[b:]
+    return current[:a] + generated(project, cited) + current[b:]
 
 
 def main(root: Path = ROOT) -> int:
     for folder in project_dirs(root):
         path = folder / "UNKNOWNS.md"
-        path.write_text(page(read_json(folder / "project.json"), path.read_text("utf-8") if path.exists() else None), "utf-8")
+        path.write_text(page(read_json(folder / "project.json"), path.read_text("utf-8") if path.exists() else None, (folder / "FACTS.json").exists()), "utf-8")
     print(f"Wrote UNKNOWNS.md for {len(project_dirs(root))} projects.")
     return 0
 

@@ -29,7 +29,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: TEMPO-T1, TEMPO-T2, TEMPO-T3, TEMPO-T4, TEMPO-T5. `HUMAN REQUIRED`
 - The name hasn't been checked for conflicts (D-5).
 
