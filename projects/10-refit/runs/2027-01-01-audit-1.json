@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-audit-1",
+  "project_id": "10-refit",
+  "stage": "discover",
+  "started_at": "2027-01-01T14:40:05Z",
+  "duration_seconds": 0.7,
+  "outcome": "failed",
+  "tinker_version": "studio-agents/2.2.0 (8232957)",
+  "model": "none: refused before any model was called",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [],
+  "checks": [
+    {
+      "requirement_id": "TAI-5",
+      "result": "failed",
+      "detail": "The brief was refused. The safety filter matched words in the brief's own list of things to refuse."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "not_run",
+      "detail": "No design was made."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "not_run",
+      "detail": "No design was made."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "not_run",
+      "detail": "No design was made."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "not_run",
+      "detail": "No design was made."
+    },
+    {
+      "requirement_id": "TAI-18",
+      "result": "not_run",
+      "detail": "No design was made."
+    }
+  ],
+  "files": [],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false
+}

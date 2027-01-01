@@ -1,0 +1,6 @@
+POST /v1/studio/projects/<id>/messages with the whole of TINKER_BRIEF.md
+HTTP 200
+{"blocked": true}
+
+Tinker replied:
+This sounds safety-critical or regulated (load-bearing, medical, mains power, batteries, child safety or food contact). The current Invention OS only engineers benign, non-load-bearing desk accessories, so it will not generate fabrication files for this. You can still read the research and the Field Guide. If you tell me what you're trying to achieve, I'm glad to suggest something safe to make.
