@@ -4,7 +4,7 @@ make firmware PROJECT=02-orbit           run the logic tests, then build for eve
 make firmware PROJECT=02-orbit TESTS=1   only the logic tests, which need nothing but a C++ compiler
 make firmware PROJECT=02-orbit UPLOAD=1  build, then load it onto the board on your USB port
 
-To change a setting, copy firmware/config.example.h to firmware/config.h and edit the copy. Git ignores it.
+To change a setting, copy firmware/config.example.h to the name its first lines give, and edit the copy. Git ignores it.
 Nobody has run this firmware on a real board until a proof record says so. Check board.h against your own board first.
 """
 from __future__ import annotations

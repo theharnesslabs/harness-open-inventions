@@ -12,4 +12,4 @@ secrets.*
 !*.example.*
 # a maker's own settings, which can hold a Wi-Fi password
 projects/*/firmware/config.h
-projects/*/firmware/src/config.h
+projects/*/firmware/src/*config.h
