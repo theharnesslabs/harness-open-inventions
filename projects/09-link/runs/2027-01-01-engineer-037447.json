@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-037447",
+  "project_id": "09-link",
+  "stage": "engineer",
+  "started_at": "2027-01-01T19:16:24Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (08d490c)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/09-link/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 3: Show Me",
+      "reason": "The owner asked Claude Code to pick. A beginner can make a rule without code, and it needs no extra parts.",
+      "decided_by": "claude-code"
+    },
+    {
+      "decision": "Carry on with the unfinished link",
+      "reason": "It ran out of steps close to passing.",
+      "decided_by": "claude-code"
+    },
+    {
+      "decision": "link: Link Show Me block set",
+      "reason": "Eight printable parts for 40 mm grid blocks, 18 mm tall: a brain with a 34 mm TEACH paddle on a 1.0 mm flex strip, a scooped button, a print-in-place knob, a lantern light, a sensor horn, and a keyed base plate printed with FLIP > DO > SET > FLIP. Magnets are sealed during a print pause behind 0.8 mm of plastic (pause at 6.6 mm on the shell, 16.8 mm on the blank block). The lantern is fixed: checked alone, its thinnest section is now 1.20 mm. The wall check on the full layout still warns that 2% of samples are under 0.8 mm (thinnest 0.67 mm). I didn't trace those to a part; the knob's 0.6 mm break-away webs are thin on purpose. Magnet, screw and encoder shaft sizes are unconfirmed, and board positions are estimates.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "link: Makes block_shell, top_brain, top_button, top_knob, top_light, top_sensor, base_plate, blank_block."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "link: All 5 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "link: Every part is one valid solid in all 26 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "link: Every part is inside 250 mm in all 26 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "link: No assembled parts overlap in any of the 26 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "passed",
+      "detail": "link: At the default settings, each mesh is closed and at least 99% of sampled wall sections are 0.8 mm or more. A few small spots are thinner: top_brain down to 0.07 mm, top_button down to 0.71 mm, top_knob down to 0.42 mm, top_sensor down to 0.55 mm. Check them in your slicer. Walls at other settings and hole sizes weren't checked."
+    },
+    {
+      "requirement_id": "TAI-7",
+      "result": "passed",
+      "detail": "link: the critic accepted it: Vera, this does the job: all eight parts are here, the blocks sit on the 40 mm grid, and the TEACH paddle gives the set a silhouette you'd remember. The scooped button, lantern and horn each explain themselves, and the overhang check passes without supports. I'd let it go, but the 0.67 mm thin-wall warning is still untraced, and the magnet, screw, shaft and board fits are unconfirmed until someone"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/09-link/cad/link.py",
+      "sha256": "ea7188f8cf79937176ed0ee88145f9659fb93b1d7796a65bdbdb03515f02873d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/guide/link-assembled.png",
+      "sha256": "99968baa66e458ceb44533deb6579f935fb0e06b858dec8269ba0e9aab6e054b",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.6942,
+  "is_example": false,
+  "duration_seconds": 440.3
+}

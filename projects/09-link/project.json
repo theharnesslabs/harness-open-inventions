@@ -100,23 +100,147 @@
   "parameters": [
     {
       "name": "grid_mm",
-      "default_or_rule": "40, fixed by the standard"
+      "default_or_rule": "40",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 40,
+      "maximum": 40,
+      "critical": false,
+      "help": "Fixed by the Link standard. Changing it breaks compatibility."
     },
     {
       "name": "block_height_mm",
-      "default_or_rule": "18, multiples of 6 allowed"
+      "default_or_rule": "18",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 18,
+      "maximum": 30,
+      "critical": false,
+      "help": "Shell plus flat lid, in multiples of 6. Extra height becomes cable room."
     },
     {
       "name": "magnet_diameter_mm",
-      "default_or_rule": "measure"
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 6.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the diameter of your disc magnets with calipers."
+    },
+    {
+      "name": "magnet_thickness_mm",
+      "default_or_rule": "2",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thickness of one magnet, not a stack."
     },
     {
       "name": "magnet_cover_mm",
-      "default_or_rule": "0.8, minimum 0.8"
+      "default_or_rule": "0.8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.8,
+      "maximum": 1.6,
+      "critical": false,
+      "help": "Plastic between a magnet and the outside. Never below 0.8 mm."
     },
     {
       "name": "top_style",
-      "default_or_rule": "blank | custom"
+      "default_or_rule": "blank",
+      "type": "choice",
+      "choices": [
+        "blank",
+        "custom"
+      ],
+      "critical": false,
+      "help": "Blank is a plain face. Custom adds a 20 mm opening and a ring of screw pilots for your own part."
+    },
+    {
+      "name": "paddle_style",
+      "default_or_rule": "sail",
+      "type": "choice",
+      "choices": [
+        "sail",
+        "fin",
+        "key",
+        "leaf"
+      ],
+      "critical": false,
+      "help": "Outline of the brain's paddle."
+    },
+    {
+      "name": "paddle_height_mm",
+      "default_or_rule": "34",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 28,
+      "maximum": 42,
+      "critical": false,
+      "help": "Height above the paddle deck. Taller needs less force."
+    },
+    {
+      "name": "flex_strip_mm",
+      "default_or_rule": "1",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.8,
+      "maximum": 1.4,
+      "critical": false,
+      "help": "Bending strip for the paddle and button. Thinner is softer, thicker is springier."
+    },
+    {
+      "name": "encoder_shaft_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 5.8,
+      "maximum": 6.4,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the round part of your encoder's D-shaped shaft."
+    },
+    {
+      "name": "screw_mm",
+      "default_or_rule": "2.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.0,
+      "maximum": 3.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thread of your plastic screws. Sets pilots, clearance and countersinks."
+    },
+    {
+      "name": "print_gap_mm",
+      "default_or_rule": "0.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.4,
+      "maximum": 0.7,
+      "critical": false,
+      "help": "Gap around the knob that prints in place. Widen it if yours fuses."
+    },
+    {
+      "name": "lantern_wall_mm",
+      "default_or_rule": "1.2",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 1.6,
+      "critical": false,
+      "help": "Thickness of the glowing windows. Thinner is brighter."
+    },
+    {
+      "name": "base_cols",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "",
+      "minimum": 3,
+      "maximum": 5,
+      "critical": false,
+      "help": "Blocks per row on the two-row base plate."
     }
   ],
   "requirements": [

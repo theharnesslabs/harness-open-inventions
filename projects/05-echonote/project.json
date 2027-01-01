@@ -74,23 +74,157 @@
   "parameters": [
     {
       "name": "board_length_mm",
-      "default_or_rule": "measure"
+      "default_or_rule": "53",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 45,
+      "maximum": 80,
+      "critical": true,
+      "help": "UNCONFIRMED: placeholder. Measure the bare board's long side with calipers."
     },
     {
       "name": "board_width_mm",
-      "default_or_rule": "measure"
+      "default_or_rule": "40",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 34,
+      "maximum": 60,
+      "critical": true,
+      "help": "UNCONFIRMED: placeholder. Measure the bare board's short side, buttons included."
+    },
+    {
+      "name": "board_stack_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4,
+      "maximum": 14,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the display glass to the tallest part on the back."
     },
     {
       "name": "battery_thickness_mm",
-      "default_or_rule": "measure, plus 1.0 clearance"
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2,
+      "maximum": 10,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the battery. The bay adds 1.0 clearance plus 1.0 for swelling."
+    },
+    {
+      "name": "battery_length_mm",
+      "default_or_rule": "35",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 50,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the battery without its leads. The bay adds 2.0."
+    },
+    {
+      "name": "battery_width_mm",
+      "default_or_rule": "25",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 15,
+      "maximum": 40,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the battery. The bay adds 1.0 on each side."
+    },
+    {
+      "name": "switch_height_mm",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4.3,
+      "maximum": 7,
+      "critical": true,
+      "help": "UNCONFIRMED: measure a 6 x 6 tactile switch from its base to the plunger top."
+    },
+    {
+      "name": "display_offset_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0,
+      "maximum": 5,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from board centre up to the centre of the active display area."
+    },
+    {
+      "name": "mic_offset_mm",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -8,
+      "maximum": 8,
+      "critical": true,
+      "help": "UNCONFIRMED: find the microphone and measure its sideways offset from board centre."
+    },
+    {
+      "name": "usb_offset_mm",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -8,
+      "maximum": 8,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the USB-C centre sideways from board centre, on the bottom edge."
+    },
+    {
+      "name": "side_port_offset_mm",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -6,
+      "maximum": 6,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the side buttons and card slot up or down from board centre."
+    },
+    {
+      "name": "side_ports",
+      "default_or_rule": "buttons_right",
+      "type": "choice",
+      "choices": [
+        "buttons_right",
+        "buttons_left"
+      ],
+      "critical": true,
+      "help": "UNCONFIRMED: check which long edge has PWR and BOOT. The card slot goes opposite."
+    },
+    {
+      "name": "corner_fold",
+      "default_or_rule": "20",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 18,
+      "maximum": 28,
+      "critical": false,
+      "help": "Leg of the folded corner: low is a crisp shallow crease, high is a big curled page."
     },
     {
       "name": "mic_hole_pattern",
-      "default_or_rule": "single | slot | grid"
+      "default_or_rule": "grid",
+      "type": "choice",
+      "choices": [
+        "single",
+        "slot",
+        "grid"
+      ],
+      "critical": false,
+      "help": "Opening in front of the microphone. Print all three and compare recordings."
     },
     {
       "name": "clip",
-      "default_or_rule": "yes | no"
+      "default_or_rule": "no",
+      "type": "choice",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "critical": false,
+      "help": "Adds a flat paper-clip finger to the back shell for a real notebook page."
     }
   ],
   "requirements": [

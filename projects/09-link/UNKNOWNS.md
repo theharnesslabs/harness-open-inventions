@@ -6,15 +6,14 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `magnet_diameter_mm`: measure. `HUMAN REQUIRED`
+- `magnet_diameter_mm`: 5 mm. UNCONFIRMED: measure the diameter of your disc magnets with calipers. `HUMAN REQUIRED`
+- `magnet_thickness_mm`: 2 mm. UNCONFIRMED: measure the thickness of one magnet, not a stack. `HUMAN REQUIRED`
+- `encoder_shaft_mm`: 6 mm. UNCONFIRMED: measure the round part of your encoder's D-shaped shaft. `HUMAN REQUIRED`
+- `screw_mm`: 2.5 mm. UNCONFIRMED: measure the thread of your plastic screws. Sets pilots, clearance and countersinks. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `grid_mm`: needs type, help, unit, minimum, maximum
-- `block_height_mm`: needs type, help, unit, minimum, maximum
-- `magnet_diameter_mm`: needs type, help, unit, minimum, maximum
-- `magnet_cover_mm`: needs type, help, unit, minimum, maximum
-- `top_style`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 

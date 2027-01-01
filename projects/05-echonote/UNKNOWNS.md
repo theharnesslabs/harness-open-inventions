@@ -6,17 +6,22 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `board_length_mm`: measure. `HUMAN REQUIRED`
-- `board_width_mm`: measure. `HUMAN REQUIRED`
-- `battery_thickness_mm`: measure, plus 1.0 clearance. `HUMAN REQUIRED`
+- `board_length_mm`: 53 mm. UNCONFIRMED: placeholder. Measure the bare board's long side with calipers. `HUMAN REQUIRED`
+- `board_width_mm`: 40 mm. UNCONFIRMED: placeholder. Measure the bare board's short side, buttons included. `HUMAN REQUIRED`
+- `board_stack_mm`: 6 mm. UNCONFIRMED: measure from the display glass to the tallest part on the back. `HUMAN REQUIRED`
+- `battery_thickness_mm`: 4 mm. UNCONFIRMED: measure the battery. The bay adds 1.0 clearance plus 1.0 for swelling. `HUMAN REQUIRED`
+- `battery_length_mm`: 35 mm. UNCONFIRMED: measure the battery without its leads. The bay adds 2.0. `HUMAN REQUIRED`
+- `battery_width_mm`: 25 mm. UNCONFIRMED: measure the battery. The bay adds 1.0 on each side. `HUMAN REQUIRED`
+- `switch_height_mm`: 5 mm. UNCONFIRMED: measure a 6 x 6 tactile switch from its base to the plunger top. `HUMAN REQUIRED`
+- `display_offset_mm`: 3 mm. UNCONFIRMED: measure from board centre up to the centre of the active display area. `HUMAN REQUIRED`
+- `mic_offset_mm`: 0 mm. UNCONFIRMED: find the microphone and measure its sideways offset from board centre. `HUMAN REQUIRED`
+- `usb_offset_mm`: 0 mm. UNCONFIRMED: measure the USB-C centre sideways from board centre, on the bottom edge. `HUMAN REQUIRED`
+- `side_port_offset_mm`: 0 mm. UNCONFIRMED: measure the side buttons and card slot up or down from board centre. `HUMAN REQUIRED`
+- `side_ports`: buttons_right. UNCONFIRMED: check which long edge has PWR and BOOT. The card slot goes opposite. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `board_length_mm`: needs type, help, unit, minimum, maximum
-- `board_width_mm`: needs type, help, unit, minimum, maximum
-- `battery_thickness_mm`: needs type, help, unit, minimum, maximum
-- `mic_hole_pattern`: needs type, help, choices
-- `clip`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 
