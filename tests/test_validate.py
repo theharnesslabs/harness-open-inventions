@@ -112,6 +112,12 @@ def test_every_design_file_is_credited_with_its_current_contents(repo: Copy) -> 
     assert repo.problems() == []
     part.write_text("one = 2\n", "utf-8")
     assert said(repo.problems(), "isn't credited")
+    part.write_text("one = 1\n", "utf-8")
+    for name in (".pio/build/a.bin", "src/orbit_config.h"):  # build output and a maker's own settings stay on their computer
+        f = repo.refit / "firmware" / name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x", "utf-8")
+    assert repo.problems() == []
 
 
 @req("TAI-19")

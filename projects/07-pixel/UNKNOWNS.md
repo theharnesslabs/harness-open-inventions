@@ -33,7 +33,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: PIXEL-T1, PIXEL-T2, PIXEL-T3, PIXEL-T4, PIXEL-T5, PIXEL-T6. `HUMAN REQUIRED`
 - Name: Pixel is a Google phone line. Publish as Open Handheld until a name is cleared.
 

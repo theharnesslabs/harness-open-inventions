@@ -6,15 +6,16 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `motor_length_mm`: measure. `HUMAN REQUIRED`
+- `motor_length_mm`: 34 mm. UNCONFIRMED: measure gearbox face to the back of the encoder, without the shaft. Two motors sit back to back, so track must be at least 2 x length + 25. `HUMAN REQUIRED`
+- `battery_holder_length_mm`: 78 mm. UNCONFIRMED: measure the flat five-AA holder across the five cells. `HUMAN REQUIRED`
+- `battery_holder_width_mm`: 58 mm. UNCONFIRMED: measure the holder along one cell, contacts included. `HUMAN REQUIRED`
+- `caster_height_mm`: 14 mm. UNCONFIRMED: measure the caster from the table to its mounting face. `HUMAN REQUIRED`
+- `oled_board_mm`: 27.8 mm. UNCONFIRMED: measure the OLED board's longer side. It sets the screw holes and roof height. `HUMAN REQUIRED`
+- `tof_hole_offset_mm`: 6 mm. UNCONFIRMED: measure from the board centre up to the line through its two holes. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `wheel_diameter_mm`: needs type, help, unit, minimum, maximum
-- `track_width_mm`: needs type, help, unit, minimum, maximum
-- `motor_length_mm`: needs type, help, unit, minimum, maximum
-- `sensor_height_mm`: needs type, help, unit, minimum, maximum
-- `top_shell_style`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 
@@ -35,7 +36,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: ATLAS-T1, ATLAS-T2, ATLAS-T3, ATLAS-T4, ATLAS-T5. `HUMAN REQUIRED`
 - Name: Atlas is the name of a Boston Dynamics robot. Publish as Desktop Rover until a name is cleared.
 

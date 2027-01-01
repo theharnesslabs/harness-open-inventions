@@ -31,7 +31,7 @@ The exact part and its price are unconfirmed.
 
 ## Still open
 
-- No pin table has been cited yet (FW-3).
+- Pins and sizes from `FACTS.json` are published values. Check them on your own board (FW-3).
 - Physical tests not done: LINK-T1, LINK-T2, LINK-T3, LINK-T4, LINK-T5, LINK-T6. `HUMAN REQUIRED`
 - The name hasn't been checked for conflicts (D-5).
 

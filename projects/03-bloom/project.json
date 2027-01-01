@@ -90,19 +90,148 @@
   "parameters": [
     {
       "name": "nursery_pot_diameter_mm",
-      "default_or_rule": "115, range 90-140"
+      "default_or_rule": "115",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 90,
+      "maximum": 140,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the outside of your pot's rim at its widest point."
+    },
+    {
+      "name": "nursery_pot_height_mm",
+      "default_or_rule": "105",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 85,
+      "maximum": 125,
+      "critical": true,
+      "help": "UNCONFIRMED: measure your pot from base to rim. Sets the height of the stand inside the liner."
+    },
+    {
+      "name": "nursery_pot_base_mm",
+      "default_or_rule": "85",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 60,
+      "maximum": 100,
+      "critical": true,
+      "help": "UNCONFIRMED: measure across the pot's base. Limited to 80% of the rim diameter."
     },
     {
       "name": "liner_wall_mm",
-      "default_or_rule": "2.4, minimum 2.0"
+      "default_or_rule": "2.4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.0,
+      "maximum": 4.0,
+      "critical": false,
+      "help": "Wall of the watertight liner. Thicker is safer against seepage."
     },
     {
       "name": "pod_height_above_overflow_mm",
-      "default_or_rule": "20, minimum 15"
+      "default_or_rule": "20",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 15,
+      "maximum": 40,
+      "critical": false,
+      "help": "From the top edge of the overflow slots to the lowest point of the pod. Never below 15."
     },
     {
       "name": "surface_pattern",
-      "default_or_rule": "plain | ripple | facet"
+      "default_or_rule": "plain",
+      "type": "choice",
+      "choices": [
+        "plain",
+        "ripple",
+        "facet"
+      ],
+      "critical": false,
+      "help": "Smooth cap, ripple rings or flat facets."
+    },
+    {
+      "name": "puddle_shape",
+      "default_or_rule": "puddle",
+      "type": "choice",
+      "choices": [
+        "puddle",
+        "round",
+        "drops",
+        "stream"
+      ],
+      "critical": false,
+      "help": "Shape of the light on the table. Only the light diffuser needs reprinting."
+    },
+    {
+      "name": "planter_height_mm",
+      "default_or_rule": "170",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 165,
+      "maximum": 200,
+      "critical": false,
+      "help": "Table to the top of the liner lip."
+    },
+    {
+      "name": "device_width_mm",
+      "default_or_rule": "48",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 36,
+      "maximum": 60,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the Waveshare board across its width."
+    },
+    {
+      "name": "device_height_mm",
+      "default_or_rule": "50",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 36,
+      "maximum": 56,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the Waveshare board from bottom to top, screen upright."
+    },
+    {
+      "name": "device_depth_mm",
+      "default_or_rule": "12",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 6,
+      "maximum": 16,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from screen glass to the tallest part on the back."
+    },
+    {
+      "name": "screen_offset_up_mm",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -5,
+      "maximum": 5,
+      "critical": true,
+      "help": "UNCONFIRMED: measure how far the screen's centre sits above the board's centre."
+    },
+    {
+      "name": "usb_cable_diameter_mm",
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 5.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure your USB-C cable's jacket. Sizes the cable plug."
+    },
+    {
+      "name": "insert_hole_mm",
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.6,
+      "maximum": 4.6,
+      "critical": true,
+      "help": "UNCONFIRMED: use the hole size from your M3 heat-set insert's datasheet."
     }
   ],
   "requirements": [

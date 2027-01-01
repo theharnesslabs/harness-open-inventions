@@ -6,14 +6,19 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- None listed.
+- `nursery_pot_diameter_mm`: 115 mm. UNCONFIRMED: measure the outside of your pot's rim at its widest point. `HUMAN REQUIRED`
+- `nursery_pot_height_mm`: 105 mm. UNCONFIRMED: measure your pot from base to rim. Sets the height of the stand inside the liner. `HUMAN REQUIRED`
+- `nursery_pot_base_mm`: 85 mm. UNCONFIRMED: measure across the pot's base. Limited to 80% of the rim diameter. `HUMAN REQUIRED`
+- `device_width_mm`: 48 mm. UNCONFIRMED: measure the Waveshare board across its width. `HUMAN REQUIRED`
+- `device_height_mm`: 50 mm. UNCONFIRMED: measure the Waveshare board from bottom to top, screen upright. `HUMAN REQUIRED`
+- `device_depth_mm`: 12 mm. UNCONFIRMED: measure from screen glass to the tallest part on the back. `HUMAN REQUIRED`
+- `screen_offset_up_mm`: 0 mm. UNCONFIRMED: measure how far the screen's centre sits above the board's centre. `HUMAN REQUIRED`
+- `usb_cable_diameter_mm`: 4 mm. UNCONFIRMED: measure your USB-C cable's jacket. Sizes the cable plug. `HUMAN REQUIRED`
+- `insert_hole_mm`: 4 mm. UNCONFIRMED: use the hole size from your M3 heat-set insert's datasheet. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `nursery_pot_diameter_mm`: needs type, help, unit, minimum, maximum
-- `liner_wall_mm`: needs type, help, unit, minimum, maximum
-- `pod_height_above_overflow_mm`: needs type, help, unit, minimum, maximum
-- `surface_pattern`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 

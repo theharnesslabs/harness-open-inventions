@@ -108,23 +108,125 @@
   "parameters": [
     {
       "name": "wheel_diameter_mm",
-      "default_or_rule": "40, range 32-50"
+      "default_or_rule": "40",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 32,
+      "maximum": 50,
+      "critical": false,
+      "help": "Rolling diameter over the TPU tire. The chassis stays at 8 mm; the motor cradle moves."
     },
     {
       "name": "track_width_mm",
-      "default_or_rule": "100"
+      "default_or_rule": "100",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 96,
+      "maximum": 120,
+      "critical": false,
+      "help": "Tire centre to tire centre. The body widens with it."
     },
     {
       "name": "motor_length_mm",
-      "default_or_rule": "measure"
+      "default_or_rule": "34",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 24,
+      "maximum": 40,
+      "critical": true,
+      "help": "UNCONFIRMED: measure gearbox face to the back of the encoder, without the shaft. Two motors sit back to back, so track must be at least 2 x length + 25."
     },
     {
       "name": "sensor_height_mm",
-      "default_or_rule": "55"
+      "default_or_rule": "55",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 50,
+      "maximum": 65,
+      "critical": false,
+      "help": "Centre of the depth sensor above the table. Eye, brow and roof follow it."
     },
     {
       "name": "top_shell_style",
-      "default_or_rule": "plain | rounded | rugged"
+      "default_or_rule": "plain",
+      "type": "choice",
+      "choices": [
+        "plain",
+        "rounded",
+        "rugged"
+      ],
+      "critical": false,
+      "help": "Crisp edges, soft rounded back, or chamfered armour with rails. The face fits all three."
+    },
+    {
+      "name": "brow_angle",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "deg",
+      "minimum": -12,
+      "maximum": 18,
+      "critical": false,
+      "help": "Below 0 is gentle, near 5 doubtful, above 12 stern. The sensor view stays clear over the whole range."
+    },
+    {
+      "name": "battery_holder_length_mm",
+      "default_or_rule": "78",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 74,
+      "maximum": 80,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the flat five-AA holder across the five cells."
+    },
+    {
+      "name": "battery_holder_width_mm",
+      "default_or_rule": "58",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 54,
+      "maximum": 60,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the holder along one cell, contacts included."
+    },
+    {
+      "name": "caster_height_mm",
+      "default_or_rule": "14",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 11,
+      "maximum": 20,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the caster from the table to its mounting face."
+    },
+    {
+      "name": "oled_board_mm",
+      "default_or_rule": "27.8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 25,
+      "maximum": 30,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the OLED board's longer side. It sets the screw holes and roof height."
+    },
+    {
+      "name": "tof_hole_offset_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -7,
+      "maximum": 7,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the board centre up to the line through its two holes."
+    },
+    {
+      "name": "fit_clearance_mm",
+      "default_or_rule": "0.35",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.2,
+      "maximum": 0.5,
+      "critical": false,
+      "help": "Gap per side between the face and the shell."
     }
   ],
   "requirements": [

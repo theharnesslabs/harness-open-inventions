@@ -6,17 +6,21 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `board_length_mm`: 45.2 (unconfirmed, measure V2 board). `HUMAN REQUIRED`
-- `board_width_mm`: 37.6 (unconfirmed, measure V2 board). `HUMAN REQUIRED`
+- `board_length_mm`: 45.2 mm. UNCONFIRMED: measure the longest outside edge of your V2 board, without buttons. `HUMAN REQUIRED`
+- `board_width_mm`: 37.6 mm. UNCONFIRMED: measure the short outside edge of your V2 board, without buttons. `HUMAN REQUIRED`
+- `board_stack_mm`: 13 mm. UNCONFIRMED: measure from the glass to the tallest point on the back. `HUMAN REQUIRED`
+- `screen_length_mm`: 34.94 mm. UNCONFIRMED: measure the lit area along the long side. `HUMAN REQUIRED`
+- `screen_width_mm`: 28.7 mm. UNCONFIRMED: measure the lit area along the short side. `HUMAN REQUIRED`
+- `screen_shift_mm`: 0 mm. UNCONFIRMED: measure how far the lit area sits from the board's centre, away from USB. `HUMAN REQUIRED`
+- `button_offset_mm`: 6 mm. UNCONFIRMED: measure from the board's centre to the BOOT button, plus is away from USB. `HUMAN REQUIRED`
+- `button_proud_mm`: 0.6 mm. UNCONFIRMED: measure how far the side button sticks out past the board edge. `HUMAN REQUIRED`
+- `usb_offset_mm`: 0 mm. UNCONFIRMED: measure from the board's centreline to the middle of the USB-C port. `HUMAN REQUIRED`
+- `usb_depth_mm`: 8 mm. UNCONFIRMED: measure from the glass back to the middle of the USB-C port. `HUMAN REQUIRED`
+- `insert_hole_mm`: 3.6 mm. UNCONFIRMED: measure or look up the hole your M2.5 heat-set inserts need. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `board_length_mm`: needs type, help, unit, minimum, maximum
-- `board_width_mm`: needs type, help, unit, minimum, maximum
-- `glass_gap_mm`: needs type, help, unit, minimum, maximum
-- `wall_mm`: needs type, help, unit, minimum, maximum
-- `shell_style`: needs type, help, choices
-- `name_text`: needs type, help
+- None.
 
 ## Parts with no cited source
 

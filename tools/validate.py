@@ -35,6 +35,11 @@ def inside(folder: Path, name: str) -> Path | None:
     return path if path.is_relative_to(folder.resolve()) and path.is_file() else None
 
 
+def local(f: Path) -> bool:
+    """Build output and a maker's own settings. Git ignores them too, so they're never shared."""
+    return f.name == ".gitkeep" or bool({"__pycache__", ".pio"} & set(f.parts)) or f.name.endswith("config.h")
+
+
 class Checker:
     def __init__(self, root: Path = ROOT) -> None:
         self.root, self.problems = root, list[str]()
@@ -184,7 +189,7 @@ class Checker:
         for name in DESIGN_FOLDERS:
             for f in sorted((folder / name).rglob("*")):
                 where = f.relative_to(self.root).as_posix()
-                if f.is_file() and f.name != ".gitkeep" and "__pycache__" not in f.parts and sha256(f) not in credited.get(where, set()):
+                if f.is_file() and not local(f) and sha256(f) not in credited.get(where, set()):
                     self.say(f, "isn't credited in a run record with its current contents: record who made it")
 
     # ------------------------------------------------------------------------------------------------ the repository
