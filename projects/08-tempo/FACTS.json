@@ -1,0 +1,121 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "knob_overall_dimensions (page does not label which is diameter or height)",
+      "value": "66 x 22",
+      "unit": "mm",
+      "quote": "Dimensions – 66 x 22 mm",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_display_size (nominal) and touch chip",
+      "value": "1.8; CST816",
+      "unit": "inch",
+      "quote": "1.8-inch IPS LCD panel with touchscreen via CST816 chip",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_display_resolution",
+      "value": "360×360",
+      "unit": "pixels",
+      "quote": "Resolution – 360×360 pixels",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_display_interface_and_controller",
+      "value": "QSPI, ST77916",
+      "unit": "none",
+      "quote": "QSPI interface, driven by ST77916 controller",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_vibration_driver",
+      "value": "DRV2605 over I²C",
+      "unit": "none",
+      "quote": "Vibration motor (DRV2605 driver over I²C)",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_encoder",
+      "value": "Dual encoder",
+      "unit": "none",
+      "quote": "Dual encoder for ESP32-S3 and ESP32",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_expansion_connector_type",
+      "value": "PH1.27 10P SMD",
+      "unit": "none",
+      "quote": "PH1.27 10P SMD connector and headers",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_usb_connector_type",
+      "value": "USB-C",
+      "unit": "none",
+      "quote": "USB – USB-C port for power and programming",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_input_voltage",
+      "value": "5",
+      "unit": "V",
+      "quote": "5V from USB-C port",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_battery_connector_and_optional_cell",
+      "value": "PH1.25; 3.7V 102035 800mAh",
+      "unit": "none",
+      "quote": "PH1.25 lithium battery connector (optional 3.7V 102035 800mAh battery)",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_audio_jack",
+      "value": "3.5",
+      "unit": "mm",
+      "quote": "3.5mm audio jack (external speaker required)",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_case_material",
+      "value": "CNC-machined metal",
+      "unit": "none",
+      "quote": "Enclosure – CNC-machined metal case",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Vendor confirmation of any value: https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 returned url_not_accessible and the Waveshare store page could not be opened. Further lookups stopped at the tool-use limit, so the search was incomplete; missing here does not mean unpublished.",
+    "Knob: which of 66 and 22 mm is diameter and which is height. Unverified lead, seen only in a search excerpt: manuals.plus says diameter 66.00 mm, height 22.00 mm.",
+    "Knob: bare board (PCB) dimensions, separate from the case",
+    "Knob: screw hole positions, diameter, thread and depth",
+    "Knob: positions and cutout sizes for USB-C, audio jack, power button, BOOT button, 10-pin header and battery connector. The CNX page has a dimension drawing image that I did not open or read.",
+    "Knob: display active area and visible diameter in mm (only the nominal 1.8-inch size was found)",
+    "Knob: rotating ring diameter and height, and clicks per turn",
+    "Knob: vendor pin assignments for display, touch, encoder, DRV2605, audio, SD card, battery sense and 10-pin header; not seen in any vendor source",
+    "Knob display pins, unverified lead from search excerpts of two non-vendor sites (lcdwizard.com and lcdultrapro.com, pages not opened), which agree: clock GPIO13, CS GPIO14, D0-D3 GPIO15-18, reset GPIO21, backlight GPIO47. Check against the Waveshare schematic.",
+    "Knob touch pins, unverified lead from the same excerpts: SDA GPIO11, SCL GPIO12, address 0x15. The sources DISAGREE on touch reset: lcdultrapro.com says GPIO10, lcdwizard.com says not connected.",
+    "Knob encoder pins, unverified lead from the lcdultrapro.com excerpt only: A GPIO8, B GPIO7. It also says line A pulses on each click right and line B on each click left, and that there is no push button. This affects the shared rotation library.",
+    "Knob DRV2605: I2C pins, address, and motor type or rating",
+    "Knob battery connector type, possible DISAGREEMENT: the opened CNX page says PH1.25, while a search excerpt of the Waveshare wiki (page not opened) says MX1.25. Check before ordering a battery lead.",
+    "LED ring: ring_outer_diameter_mm, inner diameter, thickness, LED count, LED chip, current draw, wire pads and mounting holes. The parts list gives no maker or model, so there is no exact part to look up; measure the part or supply the model.",
+    "Small ESP32 board for the light: dimensions, holes, USB position and pins. The parts list gives no maker or model.",
+    "Inserts, weight and filament: insert thread, outer diameter, length and hole size; weight dimensions and mass; filament type. No exact parts are listed.",
+    "diffuser_mm, mark_height_mm and base_style: no published value was looked up. These are design choices, and the brief already gives defaults or options."
+  ]
+}

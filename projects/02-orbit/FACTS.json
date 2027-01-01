@@ -1,0 +1,282 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "case_diameter_mm",
+      "value": "66",
+      "unit": "mm",
+      "quote": "Dimensions – 66 x 22 mm",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "case_height_mm (page does not say which features the 22 covers)",
+      "value": "22",
+      "unit": "mm",
+      "quote": "Dimensions – 66 x 22 mm",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "display_size_nominal",
+      "value": "1.8",
+      "unit": "inch",
+      "quote": "1.8-inch IPS LCD panel with touchscreen via CST816 chip",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "display_resolution",
+      "value": "360x360",
+      "unit": "pixels",
+      "quote": "Resolution – 360×360 pixels",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "display_controller",
+      "value": "ST77916, QSPI",
+      "unit": "",
+      "quote": "QSPI interface, driven by ST77916 controller",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "case_material",
+      "value": "CNC-machined metal",
+      "unit": "",
+      "quote": "Enclosure – CNC-machined metal case",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "usb_connector_type",
+      "value": "USB-C, power and programming",
+      "unit": "",
+      "quote": "USB – USB-C port for power and programming",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "supply_voltage",
+      "value": "5",
+      "unit": "V",
+      "quote": "5V from USB-C port",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "ESP32-S3R8 wireless (relevant to ORBIT-F1)",
+      "value": "Bluetooth 5.0 LE",
+      "unit": "",
+      "quote": "Wireless – WiFi 4 and Bluetooth 5.0 LE + Mesh connectivity",
+      "url": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "quote_seen": true
+    },
+    {
+      "name": "lcd_sck",
+      "value": "13",
+      "unit": "GPIO",
+      "quote": "| SCK       | GPIO 13             |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "lcd_d0_to_d3",
+      "value": "15, 16, 17, 18",
+      "unit": "GPIO",
+      "quote": "| D0 - D3   | GPIO 15, 16, 17, 18 |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "lcd_cs",
+      "value": "14",
+      "unit": "GPIO",
+      "quote": "| CS        | GPIO 14             |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "lcd_reset",
+      "value": "21",
+      "unit": "GPIO",
+      "quote": "| RESET     | GPIO 21             |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "lcd_backlight",
+      "value": "47",
+      "unit": "GPIO",
+      "quote": "| Backlight | GPIO 47             |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_and_haptic_i2c_sda",
+      "value": "11",
+      "unit": "GPIO",
+      "quote": "I2C (GPIO 11 / 12, touch bus)** - SDA GPIO 11, SCL GPIO 12",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_and_haptic_i2c_scl",
+      "value": "12",
+      "unit": "GPIO",
+      "quote": "I2C (GPIO 11 / 12, touch bus)** - SDA GPIO 11, SCL GPIO 12",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_i2c_address",
+      "value": "0x15",
+      "unit": "",
+      "quote": "CST816S: I2C address 0x15, 300 kHz",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_reset (source A, prose)",
+      "value": "10",
+      "unit": "GPIO",
+      "quote": "its reset (GPIO 10) and interrupt (GPIO 9) left alone",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_reset (source B, table on the same page; conflicts with A)",
+      "value": "not connected",
+      "unit": "",
+      "quote": "| RESET  | not connected |",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_interrupt",
+      "value": "9",
+      "unit": "GPIO",
+      "quote": "its reset (GPIO 10) and interrupt (GPIO 9) left alone",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_chip_variant (source A, conflicts with B)",
+      "value": "CST816S",
+      "unit": "",
+      "quote": "Hynitron CST816S (capacitive, I2C)",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_chip_variant (source B, same page)",
+      "value": "CST816D",
+      "unit": "",
+      "quote": "CST816D touch",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_clockwise",
+      "value": "8",
+      "unit": "GPIO",
+      "quote": "a click is a pulse on GPIO 8 (clockwise) or GPIO 7 (anticlockwise)",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_anticlockwise",
+      "value": "7",
+      "unit": "GPIO",
+      "quote": "a click is a pulse on GPIO 8 (clockwise) or GPIO 7 (anticlockwise)",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_signal_type (affects ORBIT-A1)",
+      "value": "two-way switch, not quadrature",
+      "unit": "",
+      "quote": "is a two-way switch, not a quadrature encoder",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "knob_push_switch",
+      "value": "none",
+      "unit": "",
+      "quote": "it has no push switch",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "haptic_driver_address",
+      "value": "0x5A (DRV2605)",
+      "unit": "",
+      "quote": "DRV2605, at 0x5A, on I2C (GPIO 11 / 12, touch bus)",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "haptic_drive_mode_in_vendor_demo",
+      "value": "ERM, library 1",
+      "unit": "",
+      "quote": "ERM with library 1 as Waveshare's demo drives it; Waveshare does not say ERM or LRA",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "boot_button",
+      "value": "0",
+      "unit": "GPIO",
+      "quote": "**BOOTButton** - input on GPIO 0",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "battery_sense",
+      "value": "1",
+      "unit": "GPIO",
+      "quote": "**Battery** - analog input on GPIO 1",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "sd_card_pins",
+      "value": "CLK 4, CMD 3, D0 5, D1 6, D2 42, D3 2",
+      "unit": "GPIO",
+      "quote": "CLK GPIO 4, CMD GPIO 3, D0 GPIO 5, D1 GPIO 6, D2 GPIO 42, D3 GPIO 2",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    },
+    {
+      "name": "headphone_dac_i2s_pins (individual signal order not stated)",
+      "value": "39, 40, 41",
+      "unit": "GPIO",
+      "quote": "I2S 39/40/41",
+      "url": "https://lcdwizard.com/boards/waveshare-s3-knob-touch-lcd-18",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Vendor-direct confirmation of any value: the Waveshare wiki could not be opened, the product page opened without its specification section, and the schematic and demo zips were not opened. All pins above come from LCD Wizard, a third party that says it took them from Waveshare's demo and checked them on the schematic, but did not run them on a board.",
+    "Case height agreement: a search excerpt (page not opened) from bastelgarage.ch gives 66 x 66 x 23 mm for the with-battery version, versus 22 mm. Another excerpt, from RobotShop, labels 22.00 mm as 'Knob ring height', not overall height. Measure the unit.",
+    "Bare board (PCB) dimensions",
+    "Screw hole count, positions, thread and depth",
+    "USB-C port position, height and opening size; search excerpts only say it is in the base/rear area",
+    "Headphone jack, microphone, power switch and TF slot positions",
+    "Display active-area diameter and glass diameter in mm",
+    "Rotating ring height, diameter, and the gap to the fixed base (needed for ring_clearance_mm)",
+    "ring_clearance_mm: no published value; 0.4 remains a project default",
+    "tilt_deg: no published value; project choice",
+    "weight_pocket_diameter_mm: no published value; project choice",
+    "base_style: project choice",
+    "Unit weight without battery: search excerpts disagree (0.242 kg RobotShop, 0.17 kg manuals.plus) and neither page was opened",
+    "Haptic motor type: a search excerpt from skills.lc says LRA, while LCD Wizard says the vendor demo drives it as ERM and Waveshare does not specify",
+    "Microphone pins",
+    "Second chip (ESP32-U4WDH) pin assignments, including its own knob and the DAC mute line",
+    "Native USB HID support: not confirmed. Search excerpts (pages not opened) say USB-C plug orientation selects ESP32-S3 USB or ESP32 UART, which matters for the right-angle cable",
+    "Steel disc or washers, right-angle USB-C cable, PETG, TPU foot and inserts: no exact part or model was given, so no dimensions were looked up"
+  ]
+}

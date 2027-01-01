@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-invent-045287",
+  "project_id": "10-refit",
+  "stage": "invent",
+  "started_at": "2027-01-01T14:59:45Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.2.0 (8232957 with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-6",
+      "result": "passed",
+      "detail": "3 concepts, 1 surprise. Waiting for a person to choose."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/10-refit/CONCEPTS.md",
+      "sha256": "ca8ecd127dcc010ab5d95af4178b502d1237813c704c650fd28b5bed667aaf10",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/10-refit/CONCEPTS.json",
+      "sha256": "8d9bc81a54c60fa3d2aee003e0648ba666239823b5acda5062fecfb0123f32ca",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.0832,
+  "is_example": false,
+  "duration_seconds": 42.2
+}

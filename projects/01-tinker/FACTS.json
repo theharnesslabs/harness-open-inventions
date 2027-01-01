@@ -1,0 +1,161 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "display_diagonal",
+      "value": "1.8",
+      "unit": "inch",
+      "quote": "Onboard 1.8inch capacitive touch AMOLED screen, 368×448 resolution",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "display_resolution",
+      "value": "368 x 448",
+      "unit": "pixels",
+      "quote": "Onboard 1.8inch capacitive touch AMOLED screen, 368×448 resolution",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "v1_display_and_touch_chips",
+      "value": "SH8601 display, FT3168 touch",
+      "unit": "none",
+      "quote": "V1 version features the SH8601 driver chip and FT3168 capacitive touch chip",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "v2_display_and_touch_chips",
+      "value": "CO5300 display, CST820 touch",
+      "unit": "none",
+      "quote": "V2 version features the CO5300 driver chip and CST820 touch chip",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "touch_chip_source_conflict (Screen Description section names only FT3168, with no version; the version notes give CST820 for V2)",
+      "value": "FT3168",
+      "unit": "none",
+      "quote": "It uses the FT3168 self-capacitance touch controller",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "display_and_touch_buses (stated for both V1 and V2)",
+      "value": "QSPI display, I2C touch",
+      "unit": "none",
+      "quote": "communicating via QSPI and I2C respectively",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "v2_shipping_start",
+      "value": "May 30, 2026",
+      "unit": "date",
+      "quote": "Shipments will switch to the V2 version starting May 30, 2026.",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "board_version_identification",
+      "value": "label on the back of the product",
+      "unit": "none",
+      "quote": "You can identify the version by the label on the back of the product.",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "battery_connector",
+      "value": "MX1.25, 2P, for a 3.7V lithium battery",
+      "unit": "none",
+      "quote": "MX1.25 2P connector for connecting a 3.7V lithium battery, supports charging and discharging",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "reserved_gpio_pad_pitch",
+      "value": "1.27",
+      "unit": "mm",
+      "quote": "Reserved GPIO pads (pitch 1.27 mm)",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "exposed_expansion_io",
+      "value": "7 GPIO, 1 I2C, 1 UART, 1 USB solder pad",
+      "unit": "none",
+      "quote": "Exposes 7 GPIO pins, 1 I2C, 1 UART, and 1 USB solder pad",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "button_placement (side only; no coordinates)",
+      "value": "PWR and BOOT are side buttons",
+      "unit": "none",
+      "quote": "Onboard PWR and BOOT side buttons, configurable for custom function development",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "boot_button_behavior",
+      "value": "Enters download mode if held at power-on; custom functions allowed at runtime",
+      "unit": "none",
+      "quote": "Hold during power-on to enter firmware download mode; can be assigned custom functions at runtime",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "usb_port_type",
+      "value": "Type-C",
+      "unit": "none",
+      "quote": "ESP32-S3 USB port for program flashing and log printing",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "imu_chip",
+      "value": "QMI8658, 6-axis",
+      "unit": "none",
+      "quote": "Onboard QMI8658 6-axis IMU (3-axis accelerometer, 3-axis gyroscope)",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "audio_codec",
+      "value": "ES8311 over I2S",
+      "unit": "none",
+      "quote": "Audio codec, driving microphone input and speaker output via I²S interface",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    },
+    {
+      "name": "memory",
+      "value": "8MB PSRAM, 16MB flash",
+      "unit": "none",
+      "quote": "with stacked 8MB PSRAM and external 16MB Flash",
+      "url": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "SCOPE: only the main Waveshare docs page was opened. The fetch limit then blocked the vendor Resources page, schematic, 3D file, wiki and GitHub code. 'Not found' below means not confirmed, not that it is unpublished. Items marked LEAD come from search-result text of pages I did not open; verify them before use.",
+    "board_length_mm and board_width_mm: the vendor gives dimensions only as an image, which I could not read: https://docs.waveshare.com/assets/images/ESP32-S3-Touch-AMOLED-1.8-size-e91f0804f11a3242736e5cb781229629.webp . LEAD: CNX Software (13 Jan 2025, before V2) lists 'Outer dimensions – 45.20 x 37.60 mm'. It matches your defaults, but the text does not say whether this is the case, glass or bare board: https://www.cnx-software.com/2025/01/13/fully-enclosed-esp32-s3-board-features-1-8-inch-amoled-microphone-speaker-for-ai-audio-applications/ . Keep as unconfirmed for V2.",
+    "Display active area in mm. LEAD: the same CNX Software page lists 'Display dimensions – 34.94 x 28.70 mm', without saying whether that is active area.",
+    "Case thickness, bare PCB size, PCB thickness, glass size, glass corner radius, and any V1/V2 mechanical difference.",
+    "Screw hole positions, count, diameter and thread. LEAD, possible conflict with the M2.5 parts: the Waveshare wiki FAQ says the product is compatible with copper pillars of M2 size: https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.8 . Check before buying M2.5 inserts for the board mounts.",
+    "Positions in mm of the USB-C port, TF slot, PWR and BOOT buttons, microphone, speaker, battery header, GPIO pads and antenna. LEAD: a vendor 3D file (ESP32-S3-Touch-AMOLED-1.8-3D.zip) is listed in https://m.media-amazon.com/images/I/B1vuTCf5BgL.pdf ; not opened.",
+    "Vendor pin assignments: the docs page shows these only as an image, which I could not read: https://docs.waveshare.com/assets/images/ESP32-S3-Touch-AMOLED-1.8-details-15-29e01308259f0cbe05e3a0f866adcb5e.webp",
+    "Display and touch GPIOs. LEAD: a forum post of the sample pin_config.h and a third-party V2 page agree: LCD D0-D3 = 4, 5, 6, 7; SCLK = 11; CS = 12; touch SDA = 15, SCL = 14, INT = 21. The third-party page says V1 and V2 use the same pins. https://forum.arduino.cc/t/waveshare-esp32-s3-1-8inch-amoled-touch-display-development-board-sd-reading/1403172 and https://lcdwizard.com/boards/waveshare-s3-touch-amoled-18-v2",
+    "Display and touch reset lines. LEADS DISAGREE: lcdwizard puts LCD reset on TCA9554 pin 0 and touch reset on TCA9554 pin 2 (https://lcdwizard.com/boards/waveshare-s3-touch-amoled-18-v2); chayuto says the TCA9554 is 'not in the display or touch path' (https://github.com/chayuto/ws-ESP32-S3-Touch-AMOLED-1.8). Check the schematic for your revision.",
+    "Audio GPIOs. LEAD from the forum post: MCLK = 16, BCLK = 9, WS = 45, PA = 46. Data pins are labelled two ways in the same file: I2S_DI_IO 10 / I2S_DO_IO 8, and DOPIN 10 / DIPIN 8. Confirm direction on the schematic. https://forum.arduino.cc/t/waveshare-esp32-s3-1-8inch-amoled-touch-display-development-board-sd-reading/1403172",
+    "SD card GPIOs. LEAD from the same forum post: CLK = 2, CMD = 1, DATA = 3, with chip select on expander EXIO7.",
+    "I2C addresses. LEAD from https://github.com/chayuto/ws-ESP32-S3-Touch-AMOLED-1.8 : CST820 0x15 (V2), FT3168 0x38 (V1), AXP2101 0x34, PCF85063 0x51, QMI8658 0x6b, ES8311 0x18, TCA9554 0x20.",
+    "V2 display column offset. LEAD: two third-party pages give 16 pixels for V2 and none for V1: https://lcdwizard.com/boards/waveshare-s3-touch-amoled-18-v2 and https://github.com/rsms/esp32-dot/blob/main/docs/hardware.md",
+    "PWR and BOOT button GPIO routing, IMU interrupt pin, and which GPIO numbers are on the 7 exposed pads.",
+    "Battery capacity, maximum size from the vendor, connector polarity and protection circuit. LEAD: reseller The Pi Hut recommends 3.85 x 24 x 28 mm to fit inside the original case: https://thepihut.com/products/esp32-s3-development-board-with-1-8-amoled-touch-display-368-x-448 . No exact battery part number was given.",
+    "M2.5 insert hole diameter, insert length and screw length: no exact part number was given and no source was searched.",
+    "glass_gap_mm, wall_mm, shell_style and name_text: these are design choices; no published source was searched."
+  ]
+}

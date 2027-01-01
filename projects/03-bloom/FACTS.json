@@ -1,0 +1,354 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "waveshare_sku_no_touch_no_battery",
+      "value": "32299 (ESP32-S3-ePaper-1.54-EN)",
+      "unit": "SKU",
+      "quote": "| 32299 | ESP32-S3-ePaper-1.54-EN       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "waveshare_no_battery_variant_name",
+      "value": "ESP32-S3-ePaper-1.54-EN",
+      "unit": "",
+      "quote": "ESP32-S3-ePaper-1.54-EN (Without touch control, without lithium battery)",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "board_revision_identification",
+      "value": "V2 if labelled V2 on the back or on top-left PCB silkscreen; otherwise V1",
+      "unit": "",
+      "quote": "The products labeled V2 on the back, or with V2 silkscreen in the top-left corner of the PCB",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "firmware_compatibility_between_V1_and_V2",
+      "value": "Example programs not interchangeable",
+      "unit": "",
+      "quote": "Example programs are not interchangeable between different versions.",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "V1_module_and_memory",
+      "value": "ESP32-S3FH4R2, 4MB Flash, 2MB PSRAM",
+      "unit": "",
+      "quote": "V1 Version: Equipped with ESP32-S3FH4R2, integrated 4MB Flash and 2MB PSRAM.",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "V2_module_and_memory",
+      "value": "ESP32-S3-PICO-1-N8R8, 8MB Flash, 8MB PSRAM",
+      "unit": "",
+      "quote": "V2 Version: Equipped with ESP32-S3-PICO-1-N8R8, integrated 8MB Flash and 8MB PSRAM",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "display_size_nominal",
+      "value": "1.54",
+      "unit": "inches",
+      "quote": "| Display Panel  | e-Paper         | Display Size         | 1.54 inches |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "display_resolution",
+      "value": "200 × 200",
+      "unit": "pixels",
+      "quote": "| Resolution     | 200 × 200       | Grayscale Levels     | 2           |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "display_full_refresh_time",
+      "value": "2",
+      "unit": "s",
+      "quote": "| Interface      | SPI             | Full Refresh Time    | 2 s         |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "display_partial_refresh_time",
+      "value": "0.3",
+      "unit": "s",
+      "quote": "| Display Colors | Black and white | Partial Refresh Time | 0.3 s       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "expansion_header_type_and_pitch",
+      "value": "2 × 6 female, 2.54 pitch",
+      "unit": "mm",
+      "quote": "Reserved 2 × 6 2.54mm pitch female header interface for external expansion",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "USB_connector_type",
+      "value": "USB Type-C",
+      "unit": "",
+      "quote": "ESP32-S3 USB interface for program flashing and serial logging",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "battery_connector_type",
+      "value": "MX1.25 2PIN",
+      "unit": "",
+      "quote": "MX1.25 2PIN Lithium Battery Header",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_power_enable",
+      "value": "6",
+      "unit": "GPIO",
+      "quote": "| `GPIO6`  | `EPD3V3 EN`  |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_busy",
+      "value": "8",
+      "unit": "GPIO",
+      "quote": "| `GPIO8`  | `EPD_BUSY`   |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_reset",
+      "value": "9",
+      "unit": "GPIO",
+      "quote": "| `GPIO9`  | `EPD_RST`    |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_data_command",
+      "value": "10",
+      "unit": "GPIO",
+      "quote": "| `GPIO10` | `EPD_D/C`    |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_chip_select",
+      "value": "11",
+      "unit": "GPIO",
+      "quote": "| `GPIO11` | `EPD_CS`     |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_clock",
+      "value": "12",
+      "unit": "GPIO",
+      "quote": "| `GPIO12` | `EPD_SCLK`   |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_epaper_data_in",
+      "value": "13",
+      "unit": "GPIO",
+      "quote": "| `GPIO13` | `EPD_SDI`    |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_I2C_SDA_exposed",
+      "value": "47 (shared with RTC; exposed as IO47)",
+      "unit": "GPIO",
+      "quote": "| `GPIO47` | `EPD_TP_SDA` |              |              |            | `RTC_SDA` |             | `IO47`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_I2C_SCL_exposed",
+      "value": "48 (shared with RTC; exposed as IO48)",
+      "unit": "GPIO",
+      "quote": "| `GPIO48` | `EPD_TP_SCL` |              |              |            | `RTC_SCL` |             | `IO48`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_exposed_with_no_onboard_function_1",
+      "value": "1",
+      "unit": "GPIO",
+      "quote": "| `GPIO1`  |              |              |              |            |           |             | `IO1`        |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_exposed_with_no_onboard_function_2",
+      "value": "2",
+      "unit": "GPIO",
+      "quote": "| `GPIO2`  |              |              |              |            |           |             | `IO2`        |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_exposed_with_no_onboard_function_3",
+      "value": "3",
+      "unit": "GPIO",
+      "quote": "| `GPIO3`  |              |              |              |            |           |             | `IO3`        |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_BOOT_button",
+      "value": "0",
+      "unit": "GPIO",
+      "quote": "| `GPIO0`  |              |              |              |            |           | `BOOT0`     |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_RTC_interrupt",
+      "value": "5",
+      "unit": "GPIO",
+      "quote": "| `GPIO5`  |              |              |              |            | `RTC INT` |             |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_battery_ADC",
+      "value": "4",
+      "unit": "GPIO",
+      "quote": "| `GPIO4`  |              |              |              |            |           | BAT ADC     |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_battery_control",
+      "value": "17",
+      "unit": "GPIO",
+      "quote": "| `GPIO17` |              |              |              |            |           | BAT Control |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_PA_EN (conflict, first listing)",
+      "value": "18",
+      "unit": "GPIO",
+      "quote": "| `GPIO18` |              |              |              |            |           | PA EN       |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_PA_EN (conflict, second listing on same page)",
+      "value": "42",
+      "unit": "GPIO",
+      "quote": "| `GPIO42` |              |              | PA EN        |            |           |             |              |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_UART_TXD_exposed",
+      "value": "43",
+      "unit": "GPIO",
+      "quote": "| `GPIO43` |              |              |              | `TXD`      |           |             | `IO43`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_UART_RXD_exposed",
+      "value": "44",
+      "unit": "GPIO",
+      "quote": "| `GPIO44` |              |              |              | `RXD`      |           |             | `IO44`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_USB_N_exposed",
+      "value": "19",
+      "unit": "GPIO",
+      "quote": "| `GPIO19` |              |              |              | U N        |           |             | `IO19`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "pin_USB_P_exposed",
+      "value": "20",
+      "unit": "GPIO",
+      "quote": "| `GPIO20` |              |              |              | U P        |           |             | `IO20`       |",
+      "url": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_overall_dimensions",
+      "value": "76.2 x 14.0 x 7.0",
+      "unit": "mm",
+      "quote": "Product Dimensions: 76.2mm x 14.0mm x 7.0mm / 3.0\" x 0.6\" x 0.3\"",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_weight",
+      "value": "4.0",
+      "unit": "g",
+      "quote": "Product Weight: 4.0g / 0.1oz",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_connector",
+      "value": "JST PH, 4-pin cable, 2 pitch",
+      "unit": "mm",
+      "quote": "Adafruit STEMMA Soil Sensor - I2C Capacitive Moisture Sensor - JST PH 2mm",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_supply_and_interface",
+      "value": "3-5",
+      "unit": "V",
+      "quote": "3-5V power, Ground, I2C SDA and I2C SCL",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_reading_range",
+      "value": "about 200 (very dry) to 2000 (very wet)",
+      "unit": "raw counts",
+      "quote": "a reading ranging from about 200 (very dry) to 2000 (very wet)",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    },
+    {
+      "name": "soil_sensor_read_timing_note",
+      "value": "Longer delays between reads may be needed (no duration given)",
+      "unit": "",
+      "quote": "You may need to extend delays between reads.",
+      "url": "https://www.adafruit.com/product/4026",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Waveshare board and case outline (width, height, thickness): the vendor page gives these only in an image, https://docs.waveshare.com/assets/images/ESP32-S3-ePaper-1.54-ProductSize-3b8bca6e43fd463b41be8cb27bb50a90.webp, which could not be opened",
+    "Waveshare screw hole positions, diameter, thread and depth: not in the page text; the dimension image could not be opened",
+    "Waveshare USB-C, expansion header, button, TF slot and microphone positions in mm: not in the page text",
+    "E-paper active area, glass outline and window position in mm: the page text gives only 1.54 inches and 200 × 200",
+    "Physical pin order of the 2 × 6 expansion header, including which positions carry 3V3, 5V and GND: not in the page text",
+    "Waveshare schematic and mechanical files: the Resources page (https://docs.waveshare.com/ESP32-S3-ePaper-1.54/Resources-And-Documents) was not opened because the fetch failed and the tool limit was then reached",
+    "PWR button GPIO: not in the vendor's pin table. Search excerpts of two third-party GitHub projects (hakistatv/listening_device, jakepi-bot/esp32-note-device) give GPIO18, which the vendor table labels PA EN. Those pages were not opened; check the schematic",
+    "Polarity of EPD3V3 EN (GPIO6): not in the vendor page. A search excerpt of hakistatv/listening_device says active-low for V1; page not opened",
+    "Whether the GPIO assignments differ between board V1 and V2: the vendor page shows one table and does not say",
+    "Onboard I2C device addresses for this exact board: not on the vendor page. A search excerpt of the page for the different 1.54G model gives 0x51 for the RTC and 0x70 for the SHTC3; page not opened",
+    "Soil sensor I2C address: not on the product page. A search excerpt of a copy of Adafruit's guide gives default 0x36, selectable 0x36 to 0x39; page not opened",
+    "Soil sensor connector pin order and pull-ups: not on the product page. A search excerpt of Adafruit's guide PDF starts the order GND, VIN, SDA and mentions a 10K pullup to VIN on SDA; PDF not opened",
+    "Soil sensor mounting holes, PCB thickness, probe length, maximum insertion depth and connector position: not on the product page; Adafruit's guide and PCB repository were not opened",
+    "JST-PH cable length, wire colours and plug size: no specific cable is named in the parts list",
+    "Warm LED forward voltage, current, size and resistor value: no part number given",
+    "Nursery pot and drip tray dimensions, including overflow height: no part number given",
+    "TPU gasket and insert dimensions: no part number given",
+    "Published source values for nursery_pot_diameter_mm, liner_wall_mm, pod_height_above_overflow_mm and surface_pattern: these are project choices, and neither vendor page opened gives values for them"
+  ]
+}
