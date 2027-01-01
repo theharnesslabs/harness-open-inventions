@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-dc3854",
+  "project_id": "02-orbit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T16:52:02Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.2.0 (03b1946)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/02-orbit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 1: Shoreline",
+      "reason": "The owner chose Shoreline.",
+      "decided_by": "human"
+    },
+    {
+      "decision": "orbit: Orbit Shoreline Weighted Dial",
+      "reason": "Three printed parts, 82 mm wide: a collar with a tactile rim (twin peaks at the front for play, a hill on the right for next, a dip on the left for previous), a 15° base with a 60 mm steel pocket, and a snap-in TPU foot ring. With the published 66 x 22 mm case it works out about 48 mm tall, 3 mm over the 45 mm target. A 59 x 5 mm steel disc adds about 107 g, so reaching 250 g depends on the case's own weight, which is unconfirmed.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "orbit: Makes collar, tilted_base, tpu_ring."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "orbit: All 6 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "orbit: Every part is one valid solid in all 31 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "orbit: Every part is inside 250 mm in all 31 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "orbit: No assembled parts overlap in any of the 31 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "passed",
+      "detail": "orbit: At the default settings, each mesh is closed and at least 99% of sampled wall sections are 0.8 mm or more. A few small spots are thinner: collar down to 0.64 mm, tilted_base down to 0.67 mm, tpu_ring down to 0.60 mm. Check them in your slicer. Walls at other settings and hole sizes weren't checked. (Corrected by Claude Code on 2027-01-01: the first report wrongly said every sampled wall was at least 0.8 mm.)"
+    },
+    {
+      "requirement_id": "TAI-7",
+      "result": "passed",
+      "detail": "orbit: the critic accepted it: Vera, this is good work: the twin peaks, hill and dip read clearly in the render, and the screwed-down collar traps the steel the way the safety rule asks. All three parts sit flat and the overhang check passes, so I'm happy for it to go forward. Before a full print, sort out the thin spots and how the dial is held, and be upfront that it comes out about 48 mm tall, not 45."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/02-orbit/cad/orbit.py",
+      "sha256": "e482030fc500fcb4d3cc492820408c77b3f34c0cccc32df0947a977abf589092",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/02-orbit/guide/orbit-assembled.png",
+      "sha256": "481bdcb10c4cca2d2f6080393c1cac579809b78525f9a0d1c9217f9cb842dab4",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 3.5151,
+  "is_example": false,
+  "duration_seconds": 1109.1
+}
