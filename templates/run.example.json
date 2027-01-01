@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "EXAMPLE",
+  "project_id": "10-refit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T00:00:00Z",
+  "outcome": "failed",
+  "tinker_version": "EXAMPLE",
+  "model": "EXAMPLE",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [],
+  "checks": [
+    {
+      "requirement_id": "TAI-13",
+      "result": "not_run",
+      "detail": "Template data, not a real run."
+    }
+  ],
+  "files": [],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": true
+}

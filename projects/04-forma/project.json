@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "04-forma",
+  "slug": "forma",
+  "working_title": "Forma",
+  "public_title": "Forma",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 3,
+  "level": "Intermediate",
+  "battery": "no",
+  "summary": "A modular desk lamp that holds any pose and uses cool, low-voltage light.",
+  "goal": "Prove hinges, wear, load and heat.",
+  "specification": [
+    {
+      "name": "Reach",
+      "target": "About 350 mm in two sections"
+    },
+    {
+      "name": "Light",
+      "target": "5 V LED, 5 W maximum"
+    },
+    {
+      "name": "Controls",
+      "target": "Turn to dim, press for on and off"
+    },
+    {
+      "name": "Joints",
+      "target": "Three adjustable friction hinges"
+    },
+    {
+      "name": "Power",
+      "target": "USB-C, 5 V"
+    },
+    {
+      "name": "Head weight",
+      "target": "Under 120 g"
+    }
+  ],
+  "parts": [
+    {
+      "name": "5 V high-CRI LED strip",
+      "quantity": 1,
+      "estimate_low_usd": 10,
+      "estimate_high_usd": 10
+    },
+    {
+      "name": "Aluminum channel and diffuser",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "Small ESP32 board",
+      "quantity": 1,
+      "estimate_low_usd": 7,
+      "estimate_high_usd": 7
+    },
+    {
+      "name": "Logic-level MOSFET board",
+      "quantity": 1,
+      "estimate_low_usd": 3,
+      "estimate_high_usd": 3
+    },
+    {
+      "name": "Rotary encoder with switch",
+      "quantity": 1,
+      "estimate_low_usd": 3,
+      "estimate_high_usd": 3
+    },
+    {
+      "name": "M5 bolts, lock nuts, nylon washers",
+      "quantity": 3,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 5
+    },
+    {
+      "name": "Steel base weight, about 1 kg",
+      "quantity": 1,
+      "estimate_low_usd": 6,
+      "estimate_high_usd": 12
+    },
+    {
+      "name": "USB-C input board, silicone wire, filament",
+      "quantity": 1,
+      "estimate_low_usd": 3,
+      "estimate_high_usd": 22
+    }
+  ],
+  "printed_parts": [
+    "base",
+    "arm_lower",
+    "arm_upper",
+    "hinge_half_a",
+    "hinge_half_b",
+    "lamp_head",
+    "control_knob"
+  ],
+  "parameters": [
+    {
+      "name": "arm_length_mm",
+      "default_or_rule": "175 each, range 120-220"
+    },
+    {
+      "name": "arm_count",
+      "default_or_rule": "2, range 1-2"
+    },
+    {
+      "name": "bolt_diameter_mm",
+      "default_or_rule": "5"
+    },
+    {
+      "name": "head_length_mm",
+      "default_or_rule": "160"
+    },
+    {
+      "name": "base_diameter_mm",
+      "default_or_rule": "160, calculated minimum applies"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FORMA-F1",
+      "text": "Dim smoothly with PWM above 1 kHz."
+    },
+    {
+      "id": "FORMA-F2",
+      "text": "Remember the last brightness."
+    },
+    {
+      "id": "FORMA-F3",
+      "text": "Fade in over 0.5 s."
+    },
+    {
+      "id": "FORMA-F4",
+      "text": "Cap output so total draw stays within 5 W."
+    },
+    {
+      "id": "FORMA-F5",
+      "text": "Start with the light off after a watchdog reset."
+    },
+    {
+      "id": "FORMA-A1",
+      "text": "Brightness curve and power cap are unit tested."
+    },
+    {
+      "id": "FORMA-A2",
+      "text": "CAD script calculates tipping margin at full reach and fails below 1.5."
+    },
+    {
+      "id": "FORMA-A3",
+      "text": "Hinge parts are exported lying flat."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "FORMA-T1",
+      "name": "Hinge wear",
+      "pass_mark": "Holds after 5,000 cycles, one retightening allowed",
+      "result": "not_tested"
+    },
+    {
+      "id": "FORMA-T2",
+      "name": "Sag",
+      "pass_mark": "Less than 5 mm in 24 hours",
+      "result": "not_tested"
+    },
+    {
+      "id": "FORMA-T3",
+      "name": "Heat",
+      "pass_mark": "Plastic under 45 C after 4 hours at full brightness in a 25 C room",
+      "result": "not_tested"
+    },
+    {
+      "id": "FORMA-T4",
+      "name": "Stability",
+      "pass_mark": "No tipping at full reach on a 5-degree slope",
+      "result": "not_tested"
+    },
+    {
+      "id": "FORMA-T5",
+      "name": "Wiring",
+      "pass_mark": "No flicker after the hinge test",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "No mains voltage in the product.",
+    "LEDs must be mounted to aluminum, never directly to plastic.",
+    "Lamp head in ABS or ASA."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

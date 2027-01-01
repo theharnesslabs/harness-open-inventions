@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "id": "05-echonote",
+  "slug": "echonote",
+  "working_title": "EchoNote",
+  "public_title": "EchoNote",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 3,
+  "level": "Intermediate",
+  "battery": "yes",
+  "summary": "A pocket voice journal: hold, speak, release.",
+  "goal": "Prove audio quality, privacy and battery life.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 60 x 45 x 16 mm, set after measuring"
+    },
+    {
+      "name": "Display",
+      "target": "1.54-inch e-paper, 200 x 200"
+    },
+    {
+      "name": "Audio",
+      "target": "16 kHz, 16-bit, mono WAV"
+    },
+    {
+      "name": "Storage",
+      "target": "microSD, FAT32"
+    },
+    {
+      "name": "Controls",
+      "target": "Push-to-record and power buttons"
+    },
+    {
+      "name": "Power",
+      "target": "Protected 3.7 V battery, USB-C charging"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Waveshare ESP32-S3-ePaper-1.54, battery version",
+      "quantity": 1,
+      "estimate_low_usd": 23,
+      "estimate_high_usd": 28,
+      "source": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "32 GB microSD card",
+      "quantity": 1,
+      "estimate_low_usd": 6,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "Tactile button and recording LED",
+      "quantity": 1,
+      "estimate_low_usd": 2,
+      "estimate_high_usd": 2
+    },
+    {
+      "name": "PETG, TPU, M2 screws",
+      "quantity": 1,
+      "estimate_low_usd": 4,
+      "estimate_high_usd": 12
+    }
+  ],
+  "printed_parts": [
+    "front_shell",
+    "back_shell",
+    "record_button",
+    "light_pipe"
+  ],
+  "parameters": [
+    {
+      "name": "board_length_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "board_width_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "battery_thickness_mm",
+      "default_or_rule": "measure, plus 1.0 clearance"
+    },
+    {
+      "name": "mic_hole_pattern",
+      "default_or_rule": "single | slot | grid"
+    },
+    {
+      "name": "clip",
+      "default_or_rule": "yes | no"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ECHONOTE-F1",
+      "text": "Begin capture within 250 ms of the press."
+    },
+    {
+      "id": "ECHONOTE-F2",
+      "text": "Turn the recording light on before the microphone starts and off after it stops. No setting may disable it."
+    },
+    {
+      "id": "ECHONOTE-F3",
+      "text": "Save dated WAV files and keep them valid after sudden power loss."
+    },
+    {
+      "id": "ECHONOTE-F4",
+      "text": "Show last note time, length and battery level."
+    },
+    {
+      "id": "ECHONOTE-F5",
+      "text": "Send nothing over the network unless the owner presses Sync."
+    },
+    {
+      "id": "ECHONOTE-F6",
+      "text": "Encrypt notes at rest before the project is labeled Assembled or higher."
+    },
+    {
+      "id": "ECHONOTE-F7",
+      "text": "Delete removes the local file and requests server deletion."
+    },
+    {
+      "id": "ECHONOTE-A1",
+      "text": "File recovery is tested by cutting writes at random points."
+    },
+    {
+      "id": "ECHONOTE-A2",
+      "text": "A network test fails if any packet is sent without Sync."
+    },
+    {
+      "id": "ECHONOTE-A3",
+      "text": "LED and microphone order is enforced by a unit test."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "ECHONOTE-T1",
+      "name": "Capture",
+      "pass_mark": "First word present in 50 of 50 notes",
+      "result": "not_tested"
+    },
+    {
+      "id": "ECHONOTE-T2",
+      "name": "Transcription",
+      "pass_mark": "95% of words correct in a quiet room",
+      "result": "not_tested"
+    },
+    {
+      "id": "ECHONOTE-T3",
+      "name": "Battery",
+      "pass_mark": "7 days at 10 minutes a day",
+      "result": "not_tested"
+    },
+    {
+      "id": "ECHONOTE-T4",
+      "name": "Power loss",
+      "pass_mark": "No earlier notes lost",
+      "result": "not_tested"
+    },
+    {
+      "id": "ECHONOTE-T5",
+      "name": "Privacy",
+      "pass_mark": "No traffic in a router log without Sync",
+      "result": "not_tested"
+    },
+    {
+      "id": "ECHONOTE-T6",
+      "name": "Delete",
+      "pass_mark": "Gone from device and server",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Tell owners that recording others may need consent.",
+    "Use a protected battery and check polarity first."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

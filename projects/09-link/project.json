@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "09-link",
+  "slug": "link",
+  "working_title": "Link",
+  "public_title": "Link",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 4,
+  "level": "Intermediate",
+  "battery": "no",
+  "summary": "Snap-together blocks for inventing new gadgets.",
+  "goal": "Publish a standard that outside makers can build on.",
+  "specification": [
+    {
+      "name": "Block size",
+      "target": "40 x 40 x 18 mm grid"
+    },
+    {
+      "name": "First set",
+      "target": "Brain, button, knob, light, sensor"
+    },
+    {
+      "name": "Joining",
+      "target": "Sealed magnets align; cables carry power and data"
+    },
+    {
+      "name": "Electrical",
+      "target": "3.3 V I2C, 4-pin JST-SH"
+    },
+    {
+      "name": "Power",
+      "target": "USB-C into the brain only"
+    },
+    {
+      "name": "Current limit",
+      "target": "500 mA for the chain"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ESP32-S3 board with Qwiic or STEMMA QT",
+      "quantity": 1,
+      "estimate_low_usd": 13,
+      "estimate_high_usd": 18
+    },
+    {
+      "name": "I2C button board",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "I2C rotary encoder board",
+      "quantity": 1,
+      "estimate_low_usd": 6,
+      "estimate_high_usd": 10
+    },
+    {
+      "name": "I2C light board",
+      "quantity": 1,
+      "estimate_low_usd": 6,
+      "estimate_high_usd": 12
+    },
+    {
+      "name": "I2C temperature or distance sensor",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 15
+    },
+    {
+      "name": "JST-SH cables",
+      "quantity": 6,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "Small neodymium magnets",
+      "quantity": 20,
+      "estimate_low_usd": 9,
+      "estimate_high_usd": 9
+    },
+    {
+      "name": "USB current limiter, filament, screws",
+      "quantity": 1,
+      "estimate_low_usd": 35,
+      "estimate_high_usd": 60
+    }
+  ],
+  "printed_parts": [
+    "block_shell",
+    "top_brain",
+    "top_button",
+    "top_knob",
+    "top_light",
+    "top_sensor",
+    "base_plate",
+    "blank_block"
+  ],
+  "parameters": [
+    {
+      "name": "grid_mm",
+      "default_or_rule": "40, fixed by the standard"
+    },
+    {
+      "name": "block_height_mm",
+      "default_or_rule": "18, multiples of 6 allowed"
+    },
+    {
+      "name": "magnet_diameter_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "magnet_cover_mm",
+      "default_or_rule": "0.8, minimum 0.8"
+    },
+    {
+      "name": "top_style",
+      "default_or_rule": "blank | custom"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "LINK-F1",
+      "text": "Scan for blocks every second and identify type by a published registry."
+    },
+    {
+      "id": "LINK-F2",
+      "text": "Add and remove blocks without a restart."
+    },
+    {
+      "id": "LINK-F3",
+      "text": "Run simple when/then rules stored as JSON."
+    },
+    {
+      "id": "LINK-F4",
+      "text": "Detect address clashes and explain the fix."
+    },
+    {
+      "id": "LINK-F5",
+      "text": "Ignore unknown blocks safely and show their address."
+    },
+    {
+      "id": "LINK-A1",
+      "text": "Registry entries are validated by schema."
+    },
+    {
+      "id": "LINK-A2",
+      "text": "Hot-plug, clash and unknown-block cases run against a simulated bus."
+    },
+    {
+      "id": "LINK-A3",
+      "text": "CAD check fails if magnet cover is under 0.8 mm."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "LINK-T1",
+      "name": "Joining",
+      "pass_mark": "1,000 joins, no cracked shell",
+      "result": "not_tested"
+    },
+    {
+      "id": "LINK-T2",
+      "name": "Magnets",
+      "pass_mark": "None loose after ten 1 m drops and a firm pull",
+      "result": "not_tested"
+    },
+    {
+      "id": "LINK-T3",
+      "name": "Recognition",
+      "pass_mark": "Within 2 s",
+      "result": "not_tested"
+    },
+    {
+      "id": "LINK-T4",
+      "name": "Overload",
+      "pass_mark": "A short cuts power with no damage",
+      "result": "not_tested"
+    },
+    {
+      "id": "LINK-T5",
+      "name": "First invention",
+      "pass_mark": "Beginner succeeds in 20 minutes",
+      "result": "not_tested"
+    },
+    {
+      "id": "LINK-T6",
+      "name": "Remix",
+      "pass_mark": "Outside maker builds a compatible block",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Swallowed magnets can be fatal. Show this warning at the top of the project page.",
+    "Magnets must be fully enclosed in plastic.",
+    "Not for young children. Review 16 CFR Part 1262 and toy rules before any sale."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

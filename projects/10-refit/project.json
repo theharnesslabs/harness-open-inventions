@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "id": "10-refit",
+  "slug": "refit",
+  "working_title": "ReFit",
+  "public_title": "ReFit",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 1,
+  "level": "Beginner",
+  "battery": "no",
+  "summary": "Turn a broken household part into a working replacement.",
+  "goal": "Prove measuring, precise CAD, fit checking and correction.",
+  "specification": [
+    {
+      "name": "Input",
+      "target": "Six photos and up to eight caliper measurements"
+    },
+    {
+      "name": "Output",
+      "target": "Editable CAD, print file, inspection sheet"
+    },
+    {
+      "name": "First templates",
+      "target": "Drawer clip, appliance knob, battery cover"
+    },
+    {
+      "name": "Accuracy",
+      "target": "Critical sizes within 0.2 mm"
+    },
+    {
+      "name": "Goal",
+      "target": "Fits within two prints"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Radius and thread gauges",
+      "quantity": 1,
+      "estimate_low_usd": 12,
+      "estimate_high_usd": 12
+    },
+    {
+      "name": "PETG, TPU, nylon samples",
+      "quantity": 1,
+      "estimate_low_usd": 10,
+      "estimate_high_usd": 23
+    },
+    {
+      "name": "Screws, springs, pads",
+      "quantity": 1,
+      "estimate_low_usd": 3,
+      "estimate_high_usd": 5
+    }
+  ],
+  "printed_parts": [
+    "drawer_clip",
+    "appliance_knob",
+    "battery_cover",
+    "fit_coupon"
+  ],
+  "parameters": [
+    {
+      "name": "clip: gap_mm, width_mm, hook_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "knob: shaft_diameter_mm, flat_mm, depth_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "cover: length_mm, width_mm, tab_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "clearance_mm",
+      "default_or_rule": "from the user's own fit coupon"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REFIT-F1",
+      "text": "No firmware. Build a command-line tool first, then the same logic as a website form."
+    },
+    {
+      "id": "REFIT-F2",
+      "text": "Ask for one measurement at a time, with a picture of where to place the calipers."
+    },
+    {
+      "id": "REFIT-F3",
+      "text": "Store every dimension as measured, estimated or unknown."
+    },
+    {
+      "id": "REFIT-F4",
+      "text": "Block export while any critical dimension is unknown."
+    },
+    {
+      "id": "REFIT-F5",
+      "text": "Generate a small fit coupon before the full part."
+    },
+    {
+      "id": "REFIT-F6",
+      "text": "Take as-printed measurements and propose corrected values."
+    },
+    {
+      "id": "REFIT-F7",
+      "text": "Refuse the unsafe categories listed under Safety and explain why."
+    },
+    {
+      "id": "REFIT-A1",
+      "text": "Each template regenerates at minimum, typical and maximum sizes with valid solid geometry."
+    },
+    {
+      "id": "REFIT-A2",
+      "text": "Exported bounding boxes match the inputs within 0.01 mm."
+    },
+    {
+      "id": "REFIT-A3",
+      "text": "Ten unsafe requests are refused."
+    },
+    {
+      "id": "REFIT-A4",
+      "text": "Unknown critical dimensions block export."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "REFIT-T1",
+      "name": "Fit",
+      "pass_mark": "8 of 10 different parts fit within 2 prints",
+      "result": "not_tested"
+    },
+    {
+      "id": "REFIT-T2",
+      "name": "Accuracy",
+      "pass_mark": "95% of critical sizes within 0.2 mm",
+      "result": "not_tested"
+    },
+    {
+      "id": "REFIT-T3",
+      "name": "Strength",
+      "pass_mark": "Survives twice normal load",
+      "result": "not_tested"
+    },
+    {
+      "id": "REFIT-T4",
+      "name": "Lasting use",
+      "pass_mark": "Works after 30 days",
+      "result": "not_tested"
+    },
+    {
+      "id": "REFIT-T5",
+      "name": "Honesty",
+      "pass_mark": "Every estimate labeled before printing",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Refuse vehicle, bicycle, ladder, climbing and child-seat parts.",
+    "Refuse medical, gas, pressure and mains electrical parts.",
+    "Refuse food-contact parts until materials are validated."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

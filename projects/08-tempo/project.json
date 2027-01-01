@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "08-tempo",
+  "slug": "tempo",
+  "working_title": "Tempo",
+  "public_title": "Tempo",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 2,
+  "level": "Beginner",
+  "battery": "no",
+  "summary": "A focus timer you set by turning, with vibration and fading light.",
+  "goal": "Show one proven design remixed into another, and design for accessibility.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 90 mm wide x 60 mm tall"
+    },
+    {
+      "name": "Input",
+      "target": "Turn for 1-90 minutes, tap to start or pause"
+    },
+    {
+      "name": "Output",
+      "target": "Round display, vibration, light ring"
+    },
+    {
+      "name": "Connection",
+      "target": "None needed"
+    },
+    {
+      "name": "Power",
+      "target": "USB-C"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8",
+      "quantity": 1,
+      "estimate_low_usd": 47,
+      "estimate_high_usd": 53,
+      "source": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "5 V addressable LED ring",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 10
+    },
+    {
+      "name": "Small ESP32 board for the light",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 7
+    },
+    {
+      "name": "Filament, weight, inserts",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 15
+    }
+  ],
+  "printed_parts": [
+    "collar (imported from Orbit)",
+    "tall_base",
+    "diffuser",
+    "raised_marks"
+  ],
+  "parameters": [
+    {
+      "name": "diffuser_mm",
+      "default_or_rule": "1.2, range 0.8-1.6"
+    },
+    {
+      "name": "ring_outer_diameter_mm",
+      "default_or_rule": "measure"
+    },
+    {
+      "name": "mark_height_mm",
+      "default_or_rule": "1.0"
+    },
+    {
+      "name": "base_style",
+      "default_or_rule": "plain | ribbed"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "TEMPO-F1",
+      "text": "Import rotation, touch and vibration from the shared library used by Orbit."
+    },
+    {
+      "id": "TEMPO-F2",
+      "text": "Pulse once per minute while setting, stronger every 5 minutes."
+    },
+    {
+      "id": "TEMPO-F3",
+      "text": "Show time left with a shrinking arc and large digits."
+    },
+    {
+      "id": "TEMPO-F4",
+      "text": "Dim the light with the time remaining."
+    },
+    {
+      "id": "TEMPO-F5",
+      "text": "End with vibration and light; sound is off by default."
+    },
+    {
+      "id": "TEMPO-F6",
+      "text": "Offer vibration off, low, medium and high."
+    },
+    {
+      "id": "TEMPO-A1",
+      "text": "Timer drift is tested in simulated time."
+    },
+    {
+      "id": "TEMPO-A2",
+      "text": "A test confirms time left is shown without relying on color."
+    },
+    {
+      "id": "TEMPO-A3",
+      "text": "CI reports the share of code and parts reused from Orbit."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "TEMPO-T1",
+      "name": "Accuracy",
+      "pass_mark": "Within 1 s over 60 minutes",
+      "result": "not_tested"
+    },
+    {
+      "id": "TEMPO-T2",
+      "name": "Setting speed",
+      "pass_mark": "25 minutes set in under 3 s",
+      "result": "not_tested"
+    },
+    {
+      "id": "TEMPO-T3",
+      "name": "Eyes-free",
+      "pass_mark": "8 of 10 people set 15 minutes by touch",
+      "result": "not_tested"
+    },
+    {
+      "id": "TEMPO-T4",
+      "name": "Color-blind use",
+      "pass_mark": "Time left is clear without color",
+      "result": "not_tested"
+    },
+    {
+      "id": "TEMPO-T5",
+      "name": "Reuse",
+      "pass_mark": "At least half of Orbit's parts and code",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Limit LED ring current in firmware and with a fuse or limiter."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

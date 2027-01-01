@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "slug",
+    "working_title",
+    "public_title",
+    "version",
+    "status",
+    "wave",
+    "level",
+    "battery",
+    "summary",
+    "goal",
+    "specification",
+    "parts",
+    "printed_parts",
+    "parameters",
+    "requirements",
+    "physical_tests",
+    "safety",
+    "licenses"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{2}-[a-z]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*$"
+    },
+    "working_title": {
+      "type": "string"
+    },
+    "public_title": {
+      "type": "string"
+    },
+    "name_note": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "concept",
+        "printed",
+        "assembled",
+        "verified"
+      ]
+    },
+    "wave": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "level": {
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ]
+    },
+    "battery": {
+      "enum": [
+        "no",
+        "optional",
+        "yes"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 10
+    },
+    "specification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "target"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "quantity",
+          "estimate_low_usd",
+          "estimate_high_usd"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "estimate_low_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "estimate_high_usd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "printed_parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "default_or_rule"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "default_or_rule": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "number",
+              "text",
+              "choice",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "help": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]+-(F|A)[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "physical_tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "pass_mark",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pass_mark": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "not_tested",
+              "passed",
+              "failed"
+            ]
+          },
+          "proof": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "result": {
+              "enum": [
+                "passed",
+                "failed"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "proof"
+          ]
+        }
+      }
+    },
+    "safety": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "licenses": {
+      "type": "object",
+      "required": [
+        "software",
+        "hardware",
+        "docs",
+        "approved"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "software": {
+          "type": "string"
+        },
+        "hardware": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "string"
+        },
+        "approved": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

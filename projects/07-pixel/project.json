@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "07-pixel",
+  "slug": "open-handheld",
+  "working_title": "Pixel",
+  "public_title": "Open Handheld",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 4,
+  "level": "Advanced",
+  "battery": "yes",
+  "summary": "A handheld game console with replaceable controls and faceplates.",
+  "goal": "Prove performance, ergonomics and safe battery use.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 150 x 70 x 22 mm"
+    },
+    {
+      "name": "Display",
+      "target": "2.8-inch SPI LCD, 320 x 240"
+    },
+    {
+      "name": "Controls",
+      "target": "D-pad, 4 face, 2 shoulder, Start, Select"
+    },
+    {
+      "name": "Sound",
+      "target": "Speaker with volume control"
+    },
+    {
+      "name": "Storage",
+      "target": "microSD"
+    },
+    {
+      "name": "Power",
+      "target": "Protected 2,000 mAh battery, USB-C"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM",
+      "quantity": 1,
+      "estimate_low_usd": 12,
+      "estimate_high_usd": 15
+    },
+    {
+      "name": "2.8-inch SPI LCD, 320 x 240",
+      "quantity": 1,
+      "estimate_low_usd": 12,
+      "estimate_high_usd": 15
+    },
+    {
+      "name": "MAX98357A amplifier and speaker",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "Tactile switches and silicone pads",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 5
+    },
+    {
+      "name": "Charger and 5 V board with power sharing",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 15
+    },
+    {
+      "name": "Protected 2,000 mAh battery",
+      "quantity": 1,
+      "estimate_low_usd": 10,
+      "estimate_high_usd": 13
+    },
+    {
+      "name": "Prototype board, wire, screws, filament",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 14
+    }
+  ],
+  "printed_parts": [
+    "front_shell",
+    "back_shell",
+    "faceplate",
+    "dpad",
+    "face_buttons",
+    "shoulder_buttons",
+    "battery_bay"
+  ],
+  "parameters": [
+    {
+      "name": "grip_depth_mm",
+      "default_or_rule": "22, range 20-30"
+    },
+    {
+      "name": "button_height_mm",
+      "default_or_rule": "1.5, range 1.0-2.5"
+    },
+    {
+      "name": "faceplate_style",
+      "default_or_rule": "plain | split | retro"
+    },
+    {
+      "name": "handedness",
+      "default_or_rule": "right | left"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "PIXEL-F1",
+      "text": "Scan controls at 200 Hz with debouncing."
+    },
+    {
+      "id": "PIXEL-F2",
+      "text": "Hold 30 frames a second with partial screen updates."
+    },
+    {
+      "id": "PIXEL-F3",
+      "text": "Provide a small game API: draw, input, sound, save."
+    },
+    {
+      "id": "PIXEL-F4",
+      "text": "Ship three original games: runner, puzzle, maze."
+    },
+    {
+      "id": "PIXEL-F5",
+      "text": "Save safely on low battery."
+    },
+    {
+      "id": "PIXEL-F6",
+      "text": "Include no commercial games, emulated ROMs or links to them."
+    },
+    {
+      "id": "PIXEL-A1",
+      "text": "Games run in a desktop simulator and in CI."
+    },
+    {
+      "id": "PIXEL-A2",
+      "text": "Frame-time budget is checked in the simulator and reported on device."
+    },
+    {
+      "id": "PIXEL-A3",
+      "text": "A license check covers every game asset."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "PIXEL-T1",
+      "name": "Frame rate",
+      "pass_mark": "30 fps for 99% of 10 minutes",
+      "result": "not_tested"
+    },
+    {
+      "id": "PIXEL-T2",
+      "name": "Button delay",
+      "pass_mark": "Under 80 ms",
+      "result": "not_tested"
+    },
+    {
+      "id": "PIXEL-T3",
+      "name": "Battery",
+      "pass_mark": "4 hours at medium brightness",
+      "result": "not_tested"
+    },
+    {
+      "id": "PIXEL-T4",
+      "name": "Charging heat",
+      "pass_mark": "Battery under 45 C",
+      "result": "not_tested"
+    },
+    {
+      "id": "PIXEL-T5",
+      "name": "Faceplate swap",
+      "pass_mark": "Under 2 minutes",
+      "result": "not_tested"
+    },
+    {
+      "id": "PIXEL-T6",
+      "name": "Button life",
+      "pass_mark": "20,000 presses",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Check battery polarity with a meter before connecting.",
+    "Never charge unattended during testing."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  },
+  "name_note": "Pixel is a Google phone line. Publish as Open Handheld until a name is cleared."
+}

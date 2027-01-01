@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "id": "03-bloom",
+  "slug": "bloom",
+  "working_title": "Bloom",
+  "public_title": "Bloom",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 2,
+  "level": "Intermediate",
+  "battery": "no",
+  "summary": "A sculptural planter that shows when its plant needs water.",
+  "goal": "Prove sensing, calibration and keeping water away from electronics.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 160 mm wide x 170 mm tall"
+    },
+    {
+      "name": "Fits",
+      "target": "110-120 mm nursery pot"
+    },
+    {
+      "name": "Display",
+      "target": "1.54-inch e-paper, 200 x 200"
+    },
+    {
+      "name": "Sensors",
+      "target": "Soil moisture, air temperature, humidity"
+    },
+    {
+      "name": "Power",
+      "target": "USB-C"
+    },
+    {
+      "name": "Check interval",
+      "target": "30 minutes"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Waveshare ESP32-S3-ePaper-1.54, no battery",
+      "quantity": 1,
+      "estimate_low_usd": 20,
+      "estimate_high_usd": 23,
+      "source": "https://docs.waveshare.com/ESP32-S3-ePaper-1.54",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "Adafruit STEMMA soil sensor (4026)",
+      "quantity": 1,
+      "estimate_low_usd": 7.5,
+      "estimate_high_usd": 7.5,
+      "source": "https://www.adafruit.com/product/4026",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "4-pin JST-PH cable",
+      "quantity": 1,
+      "estimate_low_usd": 2,
+      "estimate_high_usd": 2
+    },
+    {
+      "name": "Warm LED and resistor",
+      "quantity": 1,
+      "estimate_low_usd": 1,
+      "estimate_high_usd": 1
+    },
+    {
+      "name": "Nursery pot and drip tray",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 5
+    },
+    {
+      "name": "PETG, TPU gasket, inserts",
+      "quantity": 1,
+      "estimate_low_usd": 14,
+      "estimate_high_usd": 26
+    }
+  ],
+  "printed_parts": [
+    "outer_planter",
+    "inner_liner",
+    "electronics_pod",
+    "pod_gasket",
+    "cable_plug",
+    "light_diffuser"
+  ],
+  "parameters": [
+    {
+      "name": "nursery_pot_diameter_mm",
+      "default_or_rule": "115, range 90-140"
+    },
+    {
+      "name": "liner_wall_mm",
+      "default_or_rule": "2.4, minimum 2.0"
+    },
+    {
+      "name": "pod_height_above_overflow_mm",
+      "default_or_rule": "20, minimum 15"
+    },
+    {
+      "name": "surface_pattern",
+      "default_or_rule": "plain | ripple | facet"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "BLOOM-F1",
+      "text": "Take ten soil readings and use the median."
+    },
+    {
+      "id": "BLOOM-F2",
+      "text": "Guide the owner through dry and wet calibration, and store both values."
+    },
+    {
+      "id": "BLOOM-F3",
+      "text": "Show Happy, Soon and Water me. Require three matching readings to change state."
+    },
+    {
+      "id": "BLOOM-F4",
+      "text": "Refresh e-paper only when the state or displayed values change."
+    },
+    {
+      "id": "BLOOM-F5",
+      "text": "Keep the LED off at night using owner-set hours."
+    },
+    {
+      "id": "BLOOM-F6",
+      "text": "Report a disconnected or stuck sensor instead of showing a false state."
+    },
+    {
+      "id": "BLOOM-A1",
+      "text": "State logic is tested with recorded and simulated readings, including noise and disconnection."
+    },
+    {
+      "id": "BLOOM-A2",
+      "text": "Calibration rejects reversed or nearly equal values."
+    },
+    {
+      "id": "BLOOM-A3",
+      "text": "CAD check fails if the pod sits below the minimum height."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "BLOOM-T1",
+      "name": "Liner",
+      "pass_mark": "No moisture on paper after 48 hours full",
+      "result": "not_tested"
+    },
+    {
+      "id": "BLOOM-T2",
+      "name": "Pod",
+      "pass_mark": "Tissue stays dry after 10 normal waterings",
+      "result": "not_tested"
+    },
+    {
+      "id": "BLOOM-T3",
+      "name": "Accuracy",
+      "pass_mark": "Agrees with a finger check on 27 of 30 days",
+      "result": "not_tested"
+    },
+    {
+      "id": "BLOOM-T4",
+      "name": "False alerts",
+      "pass_mark": "No more than 1 in 30 days",
+      "result": "not_tested"
+    },
+    {
+      "id": "BLOOM-T5",
+      "name": "Night use",
+      "pass_mark": "Dim enough for a bedroom, and can be turned off",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Electronics stay above the highest possible water level.",
+    "Use the nursery pot for edible plants, so soil does not touch printed plastic."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

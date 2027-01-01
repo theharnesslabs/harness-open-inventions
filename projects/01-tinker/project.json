@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "id": "01-tinker",
+  "slug": "tinker-pocket-pet",
+  "working_title": "Tinker Pocket Pet",
+  "public_title": "Tinker Pocket Pet",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 1,
+  "level": "Intermediate",
+  "battery": "optional",
+  "summary": "A pocket-sized AI companion with an animated face and swappable shells.",
+  "goal": "Show that Harness can design a small enclosure around a real board, and give it a personality.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 60 x 50 x 20 mm, set after measuring the board"
+    },
+    {
+      "name": "Display",
+      "target": "1.8-inch touch AMOLED, 368 x 448"
+    },
+    {
+      "name": "Input",
+      "target": "Touch, motion, microphone, one side button"
+    },
+    {
+      "name": "Output",
+      "target": "Animated face, speaker"
+    },
+    {
+      "name": "Power",
+      "target": "USB-C first; protected 3.7 V battery as an add-on"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Waveshare ESP32-S3-Touch-AMOLED-1.8",
+      "quantity": 1,
+      "estimate_low_usd": 30,
+      "estimate_high_usd": 30,
+      "source": "https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "Protected 3.7 V battery, MX1.25 connector (add-on)",
+      "quantity": 1,
+      "estimate_low_usd": 8,
+      "estimate_high_usd": 8
+    },
+    {
+      "name": "M2.5 inserts and screws",
+      "quantity": 4,
+      "estimate_low_usd": 2,
+      "estimate_high_usd": 2
+    },
+    {
+      "name": "PETG, TPU, lanyard or clip",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 15
+    }
+  ],
+  "printed_parts": [
+    "inner_frame",
+    "front_faceplate",
+    "shell_round",
+    "shell_square",
+    "shell_creature",
+    "button_cap",
+    "bumper"
+  ],
+  "parameters": [
+    {
+      "name": "board_length_mm",
+      "default_or_rule": "45.2 (unconfirmed, measure V2 board)"
+    },
+    {
+      "name": "board_width_mm",
+      "default_or_rule": "37.6 (unconfirmed, measure V2 board)"
+    },
+    {
+      "name": "glass_gap_mm",
+      "default_or_rule": "0.3"
+    },
+    {
+      "name": "wall_mm",
+      "default_or_rule": "2.0"
+    },
+    {
+      "name": "shell_style",
+      "default_or_rule": "round | square | creature"
+    },
+    {
+      "name": "name_text",
+      "default_or_rule": "empty"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "TINKER-F1",
+      "text": "Draw four faces: idle, listening, thinking, happy. Each is a separate asset a user can replace."
+    },
+    {
+      "id": "TINKER-F2",
+      "text": "React to touch, shake and pick-up."
+    },
+    {
+      "id": "TINKER-F3",
+      "text": "Record only while the button is held, and show a recording indicator for the whole time."
+    },
+    {
+      "id": "TINKER-F4",
+      "text": "Send audio to a configurable server URL and play the reply."
+    },
+    {
+      "id": "TINKER-F5",
+      "text": "Work without a server: faces, touch and motion must still run."
+    },
+    {
+      "id": "TINKER-F6",
+      "text": "Show an offline face within 5 seconds of losing Wi-Fi."
+    },
+    {
+      "id": "TINKER-F7",
+      "text": "Support both V1 (SH8601, FT3168) and V2 (CO5300, CST820) boards through a build option."
+    },
+    {
+      "id": "TINKER-A1",
+      "text": "Face state machine unit tests cover every transition."
+    },
+    {
+      "id": "TINKER-A2",
+      "text": "A mock server test proves the reply flow and the offline fallback."
+    },
+    {
+      "id": "TINKER-A3",
+      "text": "Build succeeds for V1 and V2 targets."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "TINKER-T1",
+      "name": "Faceplate fit",
+      "pass_mark": "Within 0.2 mm of plan, in 3 prints or fewer",
+      "result": "not_tested"
+    },
+    {
+      "id": "TINKER-T2",
+      "name": "Shell swaps",
+      "pass_mark": "200 swaps with no cracked tab",
+      "result": "not_tested"
+    },
+    {
+      "id": "TINKER-T3",
+      "name": "Voice reply",
+      "pass_mark": "Starts within 3 s on home Wi-Fi, 9 of 10 times",
+      "result": "not_tested"
+    },
+    {
+      "id": "TINKER-T4",
+      "name": "Surface heat",
+      "pass_mark": "Under 40 C after 1 hour in a 25 C room",
+      "result": "not_tested"
+    },
+    {
+      "id": "TINKER-T5",
+      "name": "Drop",
+      "pass_mark": "Works after three 1 m drops onto wood, without battery",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "No audio is kept by default.",
+    "No screw tips or ribs may face the battery pouch."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project_id": "10-refit",
+  "project_version": "0.1.0",
+  "tester": {
+    "name": "EXAMPLE ONLY",
+    "is_human": true
+  },
+  "date": "2027-01-01",
+  "is_example": true,
+  "printer": "EXAMPLE",
+  "material": "EXAMPLE",
+  "measuring_tool": "EXAMPLE",
+  "settings": {},
+  "measurements": [
+    {
+      "name": "example width",
+      "planned_mm": 10.0,
+      "measured_mm": 10.0
+    }
+  ],
+  "prints_attempted": 1,
+  "human_changes": [],
+  "tests": [],
+  "evidence": [
+    "example-photo.jpg"
+  ],
+  "notes": "Template data, not a real test. Replace every value and set is_example to false."
+}

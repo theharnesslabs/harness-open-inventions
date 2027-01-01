@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "02-orbit",
+  "slug": "orbit",
+  "working_title": "Orbit",
+  "public_title": "Orbit",
+  "version": "0.1.0",
+  "status": "concept",
+  "wave": 2,
+  "level": "Beginner",
+  "battery": "no",
+  "summary": "A weighted desktop dial for music, lighting and AI apps.",
+  "goal": "Be the easiest first electronics build, and useful every day.",
+  "specification": [
+    {
+      "name": "Size",
+      "target": "About 80 mm wide x 45 mm tall"
+    },
+    {
+      "name": "Display",
+      "target": "1.8-inch round touch LCD, 360 x 360"
+    },
+    {
+      "name": "Input",
+      "target": "Rotate, tap, swipe"
+    },
+    {
+      "name": "Feedback",
+      "target": "Vibration and animation"
+    },
+    {
+      "name": "Connection",
+      "target": "Bluetooth LE HID"
+    },
+    {
+      "name": "Weight",
+      "target": "250 g or more"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Waveshare ESP32-S3-Knob-Touch-LCD-1.8, no battery",
+      "quantity": 1,
+      "estimate_low_usd": 47,
+      "estimate_high_usd": 53,
+      "source": "https://www.cnx-software.com/2025/06/25/battery-powered-knob-display-board-pairs-esp32-s3-and-esp32-wireless-socs-features-audio-dac-for-audio-visualization/?amp=1",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "Steel disc or washers",
+      "quantity": 1,
+      "estimate_low_usd": 6,
+      "estimate_high_usd": 6
+    },
+    {
+      "name": "Right-angle USB-C cable",
+      "quantity": 1,
+      "estimate_low_usd": 7,
+      "estimate_high_usd": 7
+    },
+    {
+      "name": "PETG, TPU foot, inserts",
+      "quantity": 1,
+      "estimate_low_usd": 5,
+      "estimate_high_usd": 14
+    }
+  ],
+  "printed_parts": [
+    "collar",
+    "tilted_base",
+    "tpu_ring"
+  ],
+  "parameters": [
+    {
+      "name": "case_diameter_mm",
+      "default_or_rule": "66 (confirm by measuring)"
+    },
+    {
+      "name": "case_height_mm",
+      "default_or_rule": "22 (confirm by measuring)"
+    },
+    {
+      "name": "ring_clearance_mm",
+      "default_or_rule": "0.4"
+    },
+    {
+      "name": "tilt_deg",
+      "default_or_rule": "15, range 0-25"
+    },
+    {
+      "name": "weight_pocket_diameter_mm",
+      "default_or_rule": "60"
+    },
+    {
+      "name": "base_style",
+      "default_or_rule": "smooth | fluted"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ORBIT-F1",
+      "text": "Pair as a Bluetooth LE media controller: volume, play, pause, next, previous."
+    },
+    {
+      "id": "ORBIT-F2",
+      "text": "Offer Music, Light and AI modes, changed by swiping. Each mode is a separate module."
+    },
+    {
+      "id": "ORBIT-F3",
+      "text": "Give each mode its own color and vibration pattern, read from a config file."
+    },
+    {
+      "id": "ORBIT-F4",
+      "text": "Reconnect automatically after the computer wakes."
+    },
+    {
+      "id": "ORBIT-F5",
+      "text": "Music mode must work with no companion app."
+    },
+    {
+      "id": "ORBIT-F6",
+      "text": "Do not depend on native USB HID. It is unconfirmed on this board."
+    },
+    {
+      "id": "ORBIT-A1",
+      "text": "Encoder decoding is unit tested, including fast turns and direction changes."
+    },
+    {
+      "id": "ORBIT-A2",
+      "text": "Mode config is validated against a schema."
+    },
+    {
+      "id": "ORBIT-A3",
+      "text": "The companion app's actions are tested with a fake Bluetooth device."
+    }
+  ],
+  "physical_tests": [
+    {
+      "id": "ORBIT-T1",
+      "name": "Stability",
+      "pass_mark": "No movement in 50 fast turns on a smooth desk",
+      "result": "not_tested"
+    },
+    {
+      "id": "ORBIT-T2",
+      "name": "Response",
+      "pass_mark": "Volume changes within 100 ms",
+      "result": "not_tested"
+    },
+    {
+      "id": "ORBIT-T3",
+      "name": "Reconnection",
+      "pass_mark": "Within 5 s of wake, 19 of 20 times",
+      "result": "not_tested"
+    },
+    {
+      "id": "ORBIT-T4",
+      "name": "First-time build",
+      "pass_mark": "Beginner finishes in under 60 minutes without help",
+      "result": "not_tested"
+    },
+    {
+      "id": "ORBIT-T5",
+      "name": "Daily use",
+      "pass_mark": "Five workdays with no restart",
+      "result": "not_tested"
+    }
+  ],
+  "safety": [
+    "Secure the steel weight so it cannot fall out when the device is lifted."
+  ],
+  "licenses": {
+    "software": "Apache-2.0",
+    "hardware": "CERN-OHL-P-2.0",
+    "docs": "CC-BY-4.0",
+    "approved": false
+  }
+}
