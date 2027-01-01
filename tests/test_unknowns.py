@@ -39,10 +39,10 @@ def test_settings_say_what_they_still_need() -> None:
 
 
 @pytest.mark.req("QA-3")
-@pytest.mark.parametrize("command", ["tinker", "firmware", "site"])
-def test_commands_that_arent_built_say_so_and_fail(command: str) -> None:
-    r = subprocess.run([sys.executable, "-m", "tools.not_built", command], cwd=ROOT, capture_output=True, text=True, check=False)  # noqa: S603
-    assert r.returncode == 2 and "isn't built yet" in r.stderr
+@pytest.mark.parametrize("command", ["tinker", "site"])
+def test_commands_that_live_elsewhere_say_so_and_fail(command: str) -> None:
+    r = subprocess.run([sys.executable, "-m", "tools.elsewhere", command], cwd=ROOT, capture_output=True, text=True, check=False)  # noqa: S603
+    assert r.returncode == 2 and "Nothing was made." in r.stderr
 
 
 def test_a_size_the_cad_calls_unconfirmed_stays_listed() -> None:
