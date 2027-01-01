@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-af4bbe",
+  "project_id": "06-atlas",
+  "stage": "engineer",
+  "started_at": "2027-01-01T18:17:56Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (84d6d3a)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/06-atlas/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 1: Side-Eye",
+      "reason": "The owner asked Claude Code to pick. It shows its next move before it turns, with no extra parts, and the edge stop never waits for it.",
+      "decided_by": "claude-code"
+    },
+    {
+      "decision": "desktop_rover: Desktop Rover with Side-Eye Brow",
+      "reason": "An eight-part rover, 142 x 120 x 93 mm assembled, with a hunched wedge shell and one hooded eye under a flared brow. The depth sensor sits at 55 mm and the edge sensors look down 44 mm ahead of the axle. Print the wheel and tire twice, with the tire in TPU; the shell prints face down and the full layout needs more than one 220 mm plate. Motor length, caster height, OLED size, battery holder size and depth sensor hole position are unconfirmed settings, and the motor section, shaft, switch, USB and button openings are estimates in the code: measure your parts first.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "desktop_rover: Makes chassis, motor_clamp, battery_tray, wheel, tire_tpu, sensor_mount, bumper, top_shell."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "desktop_rover: All 5 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "desktop_rover: Every part is one valid solid in all 27 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "desktop_rover: Every part is inside 250 mm in all 27 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "desktop_rover: No assembled parts overlap in any of the 27 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "passed",
+      "detail": "desktop_rover: At the default settings, each mesh is closed and at least 99% of sampled wall sections are 0.8 mm or more. A few small spots are thinner: sensor_mount down to 0.18 mm, top_shell down to 0.08 mm. Check them in your slicer. Walls at other settings and hole sizes weren't checked."
+    },
+    {
+      "requirement_id": "TAI-7",
+      "result": "passed",
+      "detail": "desktop_rover: the critic accepted it: Vera, this one has a face: the lopsided brow over the hunched wedge reads as doubtful from across the page, and it shades the eye as the concept promised. All eight parts are there, 142 x 120 x 93 mm is close enough to target, and the bumper leads the brow so it should take the knocks first. I'm passing it on renders and digital checks only; the motor, caster, OLED and holder fits are still unprov"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/06-atlas/cad/desktop_rover.py",
+      "sha256": "23f6b3568c4195d265986c901c78e7ecb7c74131e422716dc09cd861098a3c4c",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/guide/desktop_rover-assembled.png",
+      "sha256": "0e1bafa82ee1bc9999738e773b603c2826462c072766488e511983bd4648887e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 2.0576,
+  "is_example": false,
+  "duration_seconds": 913.6
+}
