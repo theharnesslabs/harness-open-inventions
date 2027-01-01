@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-discover-9795c8",
+  "project_id": "04-forma",
+  "stage": "discover",
+  "started_at": "2027-01-01T17:37:00Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (0bb680e)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/04-forma/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-8",
+      "result": "passed",
+      "detail": "32 cited values, 32 with the quote found again on the page, 17 not found."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/04-forma/FACTS.json",
+      "sha256": "f4c1f5d914b37e36b250cd390a06efc46936633b9ec7a957fbbb6d83f419cba1",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.4495,
+  "is_example": false,
+  "duration_seconds": 748.5
+}

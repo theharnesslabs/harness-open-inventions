@@ -1,0 +1,3 @@
+tempo: Out of scope, nothing was generated: This sounds safety-critical or regulated (load-bearing, medical, mains power, batteries, child safety or food contact). The current Invention OS only engineers benign, non-load-bearing desk accessories, so it will not generate fabrication files for this. You can still read the research and the Field Guide.
+
+Stopped: Not accepted: tempo. The reasons are in the run record.

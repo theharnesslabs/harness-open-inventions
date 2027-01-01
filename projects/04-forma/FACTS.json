@@ -1,0 +1,281 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "Candidate board (Seeed XIAO ESP32C3): board size",
+      "value": "21 x 17.8",
+      "unit": "mm",
+      "quote": "| Dimensions | 21 x 17.8mm |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate board (XIAO ESP32C3): input voltage (VIN)",
+      "value": "5",
+      "unit": "V",
+      "quote": "Input voltage (VIN): 5V",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate board (XIAO ESP32C3): 5V pin function",
+      "value": "VBUS, power input/output",
+      "unit": "pin",
+      "quote": "| 5V | VBUS | | | Power Input/Output |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate board (XIAO ESP32C3): external 5V input condition",
+      "value": "diode required between external source and 5V pin",
+      "unit": "",
+      "quote": "you must have some sort of diode (schottky, signal, power) between your external power source and this pin",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate board (XIAO ESP32C3): 3V3 output current, power pins section",
+      "value": "700",
+      "unit": "mA",
+      "quote": "This is the regulated output from the onboard regulator. You can draw 700mA",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate board (XIAO ESP32C3): 3V3 output current, specification table (BAT input at 3.8V)",
+      "value": "500",
+      "unit": "mA",
+      "quote": "Max 3.3V Output Current: 500mA<br>Test Condition: BAT Pin Input @ 3.8V",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D0",
+      "value": "GPIO2",
+      "unit": "GPIO",
+      "quote": "| D0 | Analog | GPIO2 | ADC1_CH2, | GPIO, ADC |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D1",
+      "value": "GPIO3",
+      "unit": "GPIO",
+      "quote": "| D1 | Analog | GPIO3 | ADC1_CH3 | GPIO, ADC |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D2",
+      "value": "GPIO4",
+      "unit": "GPIO",
+      "quote": "| D2 | Analog | GPIO4 | ADC1_CH4, FSPIHD, MTMS | GPIO, ADC |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D3",
+      "value": "GPIO5",
+      "unit": "GPIO",
+      "quote": "| D3 | Analog | GPIO5 | ADC2_CH0, FSPIWP, MTDI | GPIO, ADC |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D4",
+      "value": "GPIO6",
+      "unit": "GPIO",
+      "quote": "| D4 | SDA | GPIO6 | FSPICLK, MTCK | GPIO, I2C Data |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D5",
+      "value": "GPIO7",
+      "unit": "GPIO",
+      "quote": "| D5 | SCL | GPIO7 | FSPID, MTDO | GPIO, I2C Clock |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D6",
+      "value": "GPIO21",
+      "unit": "GPIO",
+      "quote": "| D6 | TX | GPIO21 | U0TXD | GPIO, UART Transmit |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D7",
+      "value": "GPIO20",
+      "unit": "GPIO",
+      "quote": "| D7 | RX | GPIO20 | U0RXD | GPIO, UART Receive |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D8",
+      "value": "GPIO8",
+      "unit": "GPIO",
+      "quote": "| D8 | SCK | GPIO8 | | GPIO, SPI Clock |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D9",
+      "value": "GPIO9",
+      "unit": "GPIO",
+      "quote": "| D9 | MISO | GPIO9 | | GPIO, SPI Data |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 pin D10",
+      "value": "GPIO10",
+      "unit": "GPIO",
+      "quote": "| D10 | MOSI | GPIO10 | FSPICS0 | GPIO, SPI Data |",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "XIAO ESP32C3 strapping pins",
+      "value": "GPIO2, GPIO8, GPIO9",
+      "unit": "GPIO",
+      "quote": "**GPIO2**, **GPIO8** and **GPIO9** in the chip are Strapping Pins",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "quote_seen": true
+    },
+    {
+      "name": "ESP32-C3 LEDC maximum duty resolution at 5 kHz (F1)",
+      "value": "13",
+      "unit": "bits",
+      "quote": "the PWM frequency of 5 kHz can have the maximum duty resolution of 13 bits",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/ledc.html",
+      "quote_seen": true
+    },
+    {
+      "name": "ESP32-C3 LEDC full-scale duty restriction",
+      "value": "At maximum duty resolution, duty cannot be set to 2 ** duty_resolution",
+      "unit": "",
+      "quote": "the duty cycle value cannot be set to `(2 ** duty_resolution)`",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/ledc.html",
+      "quote_seen": true
+    },
+    {
+      "name": "ESP32-C3 LEDC hardware fade enable call (F3)",
+      "value": "ledc_fade_func_install()",
+      "unit": "",
+      "quote": "enable fading with [`ledc_fade_func_install()`]",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/peripherals/ledc.html",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E15244G1): shaft length",
+      "value": "20",
+      "unit": "mm",
+      "quote": "20",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E15244G1): detents",
+      "value": "30",
+      "unit": "detents",
+      "quote": "30",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E15244G1): pulses",
+      "value": "15",
+      "unit": "pulses",
+      "quote": "30 detents, 15 pulse",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11 series): shaft diameter, except EC11M",
+      "value": "6",
+      "unit": "mm",
+      "quote": "Style （Shaft diameter：φ6）",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E): body width W",
+      "value": "11.7",
+      "unit": "mm",
+      "quote": "11. 7",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E): body depth D",
+      "value": "12",
+      "unit": "mm",
+      "quote": "D 12 13",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E): body height H",
+      "value": "4.5",
+      "unit": "mm",
+      "quote": "H 4.5 5",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E/EC11N/EC111): switch rating",
+      "value": "0.1 A at 5 V DC",
+      "unit": "A",
+      "quote": "Rating 0.1A 5V DC (500μA 5V DC min. ratings）",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E/EC11N/EC111): switch travel options",
+      "value": "0.5±0.3 or 1.5±0.5",
+      "unit": "mm",
+      "quote": "Travel（mm） 0.5±0.3 1.5±0.5",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E/EC11N/EC11M): chatter",
+      "value": "3 max",
+      "unit": "ms",
+      "quote": "Chattering：3ms max.",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    },
+    {
+      "name": "Candidate encoder (Alps EC11E/EC11N/EC11M): bounce",
+      "value": "2 max",
+      "unit": "ms",
+      "quote": "Bounce      ：2ms max.",
+      "url": "https://www.mouser.com/datasheet/2/15/EC11-1370808.pdf",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Exact models for every listed part: the parts list gives no manufacturer or part number, so board and encoder values are for candidates only",
+    "ESP32 board: mounting/screw holes, USB-C connector position and overhang, overall height, pin-row positions (not found in the text of the Seeed page opened)",
+    "Encoder: panel thread size, nut dimensions and panel hole diameter (not reliably identifiable from the drawing text)",
+    "Encoder: A/B/C/D/E terminal positions (drawing labels could not be reliably matched to dimensions from text)",
+    "5 V high-CRI LED strip: width, thickness, cut length, watts per metre, CRI, colour temperature",
+    "Aluminum channel and diffuser: outer and inner width, height, mounting clip or screw positions, mass per length",
+    "Logic-level MOSFET board: dimensions, screw holes, connector positions, pin assignments, gate threshold, maximum PWM frequency",
+    "USB-C input board: dimensions, screw holes, connector position, CC resistor values, current rating",
+    "M5 bolt: head diameter, head height, thread length",
+    "M5 lock nut: width across flats and height",
+    "M5 nylon washer: inner diameter, outer diameter, thickness",
+    "Steel base weight: dimensions and exact mass (the list says only about 1 kg)",
+    "Silicone wire: gauge, outer diameter, minimum bend radius",
+    "Filament: material, density, strength",
+    "Display size: no display is in the parts list",
+    "ESP32 watchdog reset-reason API and GPIO state during reset (F5): not researched because the search tool stopped working",
+    "ESP32 non-volatile storage details for last brightness (F2): not researched because the search tool stopped working"
+  ]
+}

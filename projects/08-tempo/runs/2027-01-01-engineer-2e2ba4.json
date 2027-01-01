@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-2e2ba4",
+  "project_id": "08-tempo",
+  "stage": "engineer",
+  "started_at": "2027-01-01T17:49:30Z",
+  "outcome": "failed",
+  "tinker_version": "studio-agents/2.3.0 (56187c9)",
+  "model": "none",
+  "brief_file": "projects/08-tempo/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 3: Low Tide",
+      "reason": "The owner chose Low Tide.",
+      "decided_by": "human"
+    },
+    {
+      "decision": "Start from 02-orbit",
+      "reason": "The project reuses that design's parts (TAI-12).",
+      "decided_by": "human"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "failed",
+      "detail": "tempo: Out of scope, nothing was generated: This sounds safety-critical or regulated (load-bearing, medical, mains power, batteries, child safety or food contact). The current Invention OS only engineers benign, non-load-bearing desk accessories, so it will not generate fabrication files for this. You can still read the research and the Field Guide."
+    }
+  ],
+  "files": [],
+  "human_changes": [],
+  "cost_usd": 0.0,
+  "is_example": false,
+  "duration_seconds": 0.1
+}

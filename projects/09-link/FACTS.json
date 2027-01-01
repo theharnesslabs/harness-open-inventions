@@ -1,0 +1,114 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "Controller candidate (Adafruit QT Py ESP32-S3, PID 5426): overall dimensions L x W x H",
+      "value": "21.7 x 17.8 x 5.7",
+      "unit": "mm",
+      "quote": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm / 0.9\" x 0.7\" x 0.2\"",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Controller candidate (PID 5426): weight",
+      "value": "1.2",
+      "unit": "g",
+      "quote": "Product Weight: 1.2g / 0.0oz",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Controller candidate (PID 5426): I2C ports",
+      "value": "2 (one on pads, one on STEMMA QT)",
+      "unit": "ports",
+      "quote": "Two I2C ports, one on the breakout pads, and another with STEMMA QT plug-n-play connector",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Controller candidate (PID 5426): GPIO count",
+      "value": "13",
+      "unit": "pins",
+      "quote": "13 GPIO pins:",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Controller candidate (PID 5426): user/boot button pin",
+      "value": "GPIO 0",
+      "unit": "GPIO",
+      "quote": "a button on GPIO 0",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Controller candidate (PID 5426): 3.3 V regulator peak output",
+      "value": "600",
+      "unit": "mA",
+      "quote": "600mA peak output",
+      "url": "https://www.adafruit.com/product/5426",
+      "quote_seen": true
+    },
+    {
+      "name": "Encoder candidate (Adafruit I2C QT Rotary Encoder, PID 4991): overall dimensions L x W x H",
+      "value": "25.6 x 25.3 x 4.6",
+      "unit": "mm",
+      "quote": "Product Dimensions: 25.6mm x 25.3mm x 4.6mm / 1.0\" x 1.0\" x 0.2\"",
+      "url": "https://www.adafruit.com/product/4991",
+      "quote_seen": true
+    },
+    {
+      "name": "Encoder candidate (PID 4991): weight",
+      "value": "2.4",
+      "unit": "g",
+      "quote": "Product Weight: 2.4g / 0.1oz",
+      "url": "https://www.adafruit.com/product/4991",
+      "quote_seen": true
+    },
+    {
+      "name": "Encoder candidate (PID 4991): default I2C address",
+      "value": "0x36",
+      "unit": "7-bit I2C address",
+      "quote": "Default I2C address is 0x36",
+      "url": "https://www.adafruit.com/product/4991",
+      "quote_seen": true
+    },
+    {
+      "name": "Encoder candidate (PID 4991): selectable I2C address range",
+      "value": "0x36 to 0x3D",
+      "unit": "7-bit I2C address",
+      "quote": "The first one will be at address 0x36, the last one at 0x3D when all three jumpers are soldered closed.",
+      "url": "https://www.adafruit.com/product/4991",
+      "quote_seen": true
+    },
+    {
+      "name": "Encoder candidate (PID 4991): boards per I2C port using jumpers",
+      "value": "8",
+      "unit": "boards",
+      "quote": "you can connect up to 8 of these rotary encoders on a single I2C port",
+      "url": "https://www.adafruit.com/product/4991",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Exact part models: the parts list names only generic types. PID 5426 and PID 4991 are researcher-chosen candidates, not confirmed selections.",
+    "Controller (PID 5426) STEMMA QT SDA/SCL pins: pinout page not opened. Unverified search excerpt of https://learn.adafruit.com/adafruit-terminal-block-bff/pinouts gives IO41 (SDA1) and IO40 (SCL1), with pads IO7 (SDA0) and IO6 (SCL0).",
+    "Controller (PID 5426): full vendor pin table, mounting holes, and USB-C, STEMMA QT and button positions",
+    "Encoder (PID 4991): mounting-hole diameter and spacing, STEMMA QT connector positions, shaft position and height. The height of the fitted encoder and knob was not found either.",
+    "Encoder (PID 4991) push-button and NeoPixel pins: guide not opened. Unverified search excerpt of https://cdn-learn.adafruit.com/downloads/pdf/adafruit-i2c-qt-rotary-encoder.pdf gives seesaw pin 24 (button) and example code using pin 6 (NeoPixel).",
+    "Encoder (PID 4991) dimension disagreement: an unopened third-party page, https://docs.cirkitdesigner.com/component/2505c852-712a-424f-a64b-34a1550335fb/adafruit-i2c-qt-rotary-encoder, showed 20mm x 17mm x 4mm in a search excerpt, against the vendor's 25.6 x 25.3 x 4.6 mm.",
+    "I2C button board: no vendor page opened. Unverified search excerpts for Adafruit NeoKey 1x4 (PID 4980): 76.5 x 21.5 x 4.6 mm (https://www.adafruit.com/product/4980); default address 0x30 (reseller, https://www.kiwi-electronics.com/en/adafruit-neokey-1x4-qt-i2c-breakout-for-mx-compatible-mechanical-switches-19988). Holes and connector positions not found.",
+    "I2C light board: no vendor page opened. Unverified search excerpts for Adafruit NeoDriver (PID 5766, a driver for external NeoPixels): default address 0x60, range 0x60-0x67 (https://learn.adafruit.com/adafruit-neodriver-i2c-to-neopixel-driver/overview); 25.3 x 25.3 x 10.3 mm (reseller, https://thepihut.com/products/adafruit-neodriver-i2c-to-neopixel-driver-board-stemma-qt). An unopened third-party page, https://docs.cirkitdesigner.com/component/1653b51c-7722-12c7-e39b-2b33faaad7ee/partsadafruit-neodriver-stemma-qt?scrollTo=examples, disagrees with 0x40 and 25 x 25 x 4 mm. Holes and connector positions not found.",
+    "I2C distance sensor: no vendor page opened. Unverified search excerpts for Adafruit VL53L4CD (PID 5396): 25.5 x 17.7 x 4.6 mm (https://www.adafruit.com/product/5396); third-party page gives PCB 25.40 x 17.78 mm and address 0x29 (https://pinout.cc/adafruit/adafruit-vl53l4cd-time-of-flight-distance-sensor/). Holes and sensor window position not found.",
+    "I2C temperature sensor: no candidate researched",
+    "JST-SH cables: plug dimensions, cable lengths, bend clearance and vendor wire-colour order",
+    "magnet_diameter_mm: no magnet datasheet opened and no model specified; the setting's own rule is to measure",
+    "Magnet thickness, tolerance and pull force, including through a 0.8 mm cover",
+    "USB current limiter: model, dimensions, current limit, connector positions",
+    "Screws: size, length, head diameter, pilot-hole size",
+    "Filament: material, diameter, printing tolerances",
+    "Display size: no display is in the parts list",
+    "Case dimensions: no vendor case is in the parts list"
+  ]
+}
