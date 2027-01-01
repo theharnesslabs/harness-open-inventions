@@ -93,19 +93,159 @@
   "parameters": [
     {
       "name": "grip_depth_mm",
-      "default_or_rule": "22, range 20-30"
+      "default_or_rule": "22",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 30,
+      "critical": false,
+      "help": "Total depth with mask fitted. Never goes thinner than your parts need: 22 mm at the defaults, so lower values only work with thinner parts."
     },
     {
       "name": "button_height_mm",
-      "default_or_rule": "1.5, range 1.0-2.5"
+      "default_or_rule": "1.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 2.5,
+      "critical": false,
+      "help": "How far the D-pad and buttons stand above the mask."
     },
     {
       "name": "faceplate_style",
-      "default_or_rule": "plain | split | retro"
+      "default_or_rule": "plain",
+      "type": "choice",
+      "choices": [
+        "plain",
+        "split",
+        "retro"
+      ],
+      "critical": false,
+      "help": "plain: one-piece game relief. split: a centre seam with two thin ties you can snip to mix two colours. retro: pinstripes and screen bars."
     },
     {
       "name": "handedness",
-      "default_or_rule": "right | left"
+      "default_or_rule": "right",
+      "type": "choice",
+      "choices": [
+        "right",
+        "left"
+      ],
+      "critical": false,
+      "help": "Which thumb gets the four action buttons. The D-pad, pegs and ports mirror with it."
+    },
+    {
+      "name": "game_code",
+      "default_or_rule": "maze",
+      "type": "choice",
+      "choices": [
+        "runner",
+        "puzzle",
+        "maze",
+        "open"
+      ],
+      "critical": false,
+      "help": "Sets outline, relief and pegs. runner: inner peg. puzzle: outer peg. maze: both. open: no pegs, opens the menu."
+    },
+    {
+      "name": "mask_overhang_mm",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2,
+      "maximum": 7,
+      "critical": false,
+      "help": "How far the game outline reaches past the 150 x 70 mm core."
+    },
+    {
+      "name": "battery_length_mm",
+      "default_or_rule": "60",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 45,
+      "maximum": 63,
+      "critical": true,
+      "help": "UNCONFIRMED: measure your protected battery, including its circuit end."
+    },
+    {
+      "name": "battery_width_mm",
+      "default_or_rule": "36",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 30,
+      "maximum": 37,
+      "critical": true,
+      "help": "UNCONFIRMED: measure your battery at its widest point."
+    },
+    {
+      "name": "battery_thickness_mm",
+      "default_or_rule": "7",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 5,
+      "maximum": 10,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thickest point. 1 mm of room is added on both faces."
+    },
+    {
+      "name": "lcd_stack_mm",
+      "default_or_rule": "6.2",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4,
+      "maximum": 10,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the glass to the tallest part or solder joint on the back of the module."
+    },
+    {
+      "name": "screen_offset_mm",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "mm",
+      "minimum": -4,
+      "maximum": 4,
+      "critical": true,
+      "help": "UNCONFIRMED: measure how far the lit area sits right (+) or left (-) of the board's centre."
+    },
+    {
+      "name": "switch_stack_mm",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4,
+      "maximum": 7,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the prototype board's face to the top of switch plus silicone pad."
+    },
+    {
+      "name": "peg_press_mm",
+      "default_or_rule": "0.4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure your switch travel. Pegs press this far, then the mask seats on the shell and stops."
+    },
+    {
+      "name": "port_height_mm",
+      "default_or_rule": "5.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4.5,
+      "maximum": 7,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the USB-C and card slot centres above the outside of the back."
+    },
+    {
+      "name": "screw_pilot_mm",
+      "default_or_rule": "2.6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.4,
+      "maximum": 3.0,
+      "critical": true,
+      "help": "UNCONFIRMED: test one screw in a scrap print. M3 screws cut their own thread in this hole."
     }
   ],
   "requirements": [

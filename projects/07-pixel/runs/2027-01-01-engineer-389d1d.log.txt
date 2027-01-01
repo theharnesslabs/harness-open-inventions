@@ -1,0 +1,9 @@
+open_handheld, checked program 1:
+- TAI-13: default: back_shell starts at z = -0.06, not 0; default: shoulder_buttons is 2 solids, valid=True; all at minimum: shoulder_buttons is 2 solids, valid=True; all at maximum: shoulder_buttons is 2 solids, valid=True; grip_depth_mm = 20: shoulder_buttons is 2 solids, valid=True; grip_depth_mm = 30: shoulder_buttons is 2 solids, valid=True
+- TAI-14: face_buttons: 3% of sampled sections are thinner than 0.8 mm (thinnest 0.60 mm). Thicken them or they may not print.
+
+open_handheld, checked program 2:
+- TAI-13: faceplate_style = split: faceplate is 2 solids, valid=True
+
+open_handheld, checked program 3:
+Every check passed.

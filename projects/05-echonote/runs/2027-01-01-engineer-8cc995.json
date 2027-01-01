@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-8cc995",
+  "project_id": "05-echonote",
+  "stage": "engineer",
+  "started_at": "2027-01-01T18:54:52Z",
+  "outcome": "failed",
+  "tinker_version": "studio-agents/2.3.0 (08d490c)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/05-echonote/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 1: Dog-Ear",
+      "reason": "The owner asked Claude Code to pick. You find and hold the folded corner by touch. Shy Ear depends on the microphone position, which nobody has measured.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "echonote: Makes front_shell, back_shell, record_button, light_pipe."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "echonote: All 5 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "echonote: Every part is one valid solid in all 31 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "echonote: Every part is inside 250 mm in all 31 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "echonote: No assembled parts overlap in any of the 31 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "failed",
+      "detail": "echonote: record_button: 2% of sampled sections are thinner than 0.8 mm (thinnest 0.52 mm). Thicken them or they may not print."
+    }
+  ],
+  "files": [],
+  "human_changes": [],
+  "cost_usd": 2.4553,
+  "is_example": false,
+  "duration_seconds": 1286.3
+}

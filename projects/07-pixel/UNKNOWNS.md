@@ -6,14 +6,19 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- None listed.
+- `battery_length_mm`: 60 mm. UNCONFIRMED: measure your protected battery, including its circuit end. `HUMAN REQUIRED`
+- `battery_width_mm`: 36 mm. UNCONFIRMED: measure your battery at its widest point. `HUMAN REQUIRED`
+- `battery_thickness_mm`: 7 mm. UNCONFIRMED: measure the thickest point. 1 mm of room is added on both faces. `HUMAN REQUIRED`
+- `lcd_stack_mm`: 6.2 mm. UNCONFIRMED: measure from the glass to the tallest part or solder joint on the back of the module. `HUMAN REQUIRED`
+- `screen_offset_mm`: 0 mm. UNCONFIRMED: measure how far the lit area sits right (+) or left (-) of the board's centre. `HUMAN REQUIRED`
+- `switch_stack_mm`: 5 mm. UNCONFIRMED: measure from the prototype board's face to the top of switch plus silicone pad. `HUMAN REQUIRED`
+- `peg_press_mm`: 0.4 mm. UNCONFIRMED: measure your switch travel. Pegs press this far, then the mask seats on the shell and stops. `HUMAN REQUIRED`
+- `port_height_mm`: 5.5 mm. UNCONFIRMED: measure the USB-C and card slot centres above the outside of the back. `HUMAN REQUIRED`
+- `screw_pilot_mm`: 2.6 mm. UNCONFIRMED: test one screw in a scrap print. M3 screws cut their own thread in this hole. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `grip_depth_mm`: needs type, help, unit, minimum, maximum
-- `button_height_mm`: needs type, help, unit, minimum, maximum
-- `faceplate_style`: needs type, help, choices
-- `handedness`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 

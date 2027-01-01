@@ -1,0 +1,12 @@
+tempo, checked program 1:
+- TAI-14: tall_base: 2% of sampled sections are thinner than 0.8 mm (thinnest 0.04 mm). Thicken them or they may not print.
+
+tempo, checked program 2:
+- TAI-14: tall_base: 2% of sampled sections are thinner than 0.8 mm (thinnest 0.05 mm). Thicken them or they may not print.; raised_marks: 2% of sampled sections are thinner than 0.8 mm (thinnest 0.01 mm). Thicken them or they may not print.
+
+tempo, checked program 3:
+- TAI-13: usb_port_position = underside: The build stopped before this setting.
+- TAI-14: tall_base: 2% of sampled sections are thinner than 0.8 mm (thinnest 0.56 mm). Thicken them or they may not print.
+
+tempo, checked program 4:
+Every check passed.

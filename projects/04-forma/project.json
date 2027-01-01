@@ -99,23 +99,183 @@
   "parameters": [
     {
       "name": "arm_length_mm",
-      "default_or_rule": "175 each, range 120-220"
+      "default_or_rule": "175",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 120,
+      "maximum": 220,
+      "critical": false,
+      "help": "Length of each arm between its two bolts."
     },
     {
       "name": "arm_count",
-      "default_or_rule": "2, range 1-2"
+      "default_or_rule": "2",
+      "type": "number",
+      "unit": "",
+      "minimum": 1,
+      "maximum": 2,
+      "critical": false,
+      "help": "One arm uses arm_lower only; two arms use both."
     },
     {
       "name": "bolt_diameter_mm",
-      "default_or_rule": "5"
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4,
+      "maximum": 6,
+      "critical": false,
+      "help": "Nominal bolt size; the hole is 0.4 mm larger."
     },
     {
       "name": "head_length_mm",
-      "default_or_rule": "160"
+      "default_or_rule": "160",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 120,
+      "maximum": 210,
+      "critical": false,
+      "help": "Overall length of the light bar."
     },
     {
       "name": "base_diameter_mm",
-      "default_or_rule": "160, calculated minimum applies"
+      "default_or_rule": "160",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 150,
+      "maximum": 220,
+      "critical": false,
+      "help": "Grows by itself if the tipping margin would fall below 1.5."
+    },
+    {
+      "name": "leaf_count",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "",
+      "minimum": 3,
+      "maximum": 9,
+      "critical": false,
+      "help": "Odd number: 3 is lean, 9 is chunky. More leaves, more rubbing faces."
+    },
+    {
+      "name": "leaf_thickness_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.4,
+      "maximum": 3.2,
+      "critical": false,
+      "help": "Thickness of each card in the joint."
+    },
+    {
+      "name": "fit_clearance_mm",
+      "default_or_rule": "0.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.2,
+      "maximum": 0.5,
+      "critical": false,
+      "help": "Side clearance that lets leaves float; slot height uses half of it."
+    },
+    {
+      "name": "weight_diameter_mm",
+      "default_or_rule": "120",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 118,
+      "maximum": 130,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the diameter of your steel disc."
+    },
+    {
+      "name": "weight_thickness_mm",
+      "default_or_rule": "12",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 11,
+      "maximum": 14,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thickness of your steel disc."
+    },
+    {
+      "name": "channel_width_mm",
+      "default_or_rule": "17.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 12,
+      "maximum": 24,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the outside width of the aluminum channel."
+    },
+    {
+      "name": "channel_height_mm",
+      "default_or_rule": "8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 6,
+      "maximum": 14,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the channel height with its diffuser fitted."
+    },
+    {
+      "name": "encoder_hole_mm",
+      "default_or_rule": "7.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 6.5,
+      "maximum": 9.5,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the encoder's threaded neck and add 0.3 mm."
+    },
+    {
+      "name": "shaft_flat_mm",
+      "default_or_rule": "4.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4.0,
+      "maximum": 6.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure flat to round side; 6 means a plain round shaft."
+    },
+    {
+      "name": "mosfet_length_mm",
+      "default_or_rule": "34",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 36,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the longer side of the MOSFET board."
+    },
+    {
+      "name": "mosfet_width_mm",
+      "default_or_rule": "17",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 12,
+      "maximum": 24,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the shorter side of the MOSFET board."
+    },
+    {
+      "name": "usb_width_mm",
+      "default_or_rule": "20",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 9,
+      "maximum": 24,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the board edge that carries the socket."
+    },
+    {
+      "name": "usb_length_mm",
+      "default_or_rule": "20",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 10,
+      "maximum": 26,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the socket edge to the back edge."
     }
   ],
   "requirements": [

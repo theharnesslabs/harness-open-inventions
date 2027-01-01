@@ -6,15 +6,20 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- None listed.
+- `weight_diameter_mm`: 120 mm. UNCONFIRMED: measure the diameter of your steel disc. `HUMAN REQUIRED`
+- `weight_thickness_mm`: 12 mm. UNCONFIRMED: measure the thickness of your steel disc. `HUMAN REQUIRED`
+- `channel_width_mm`: 17.5 mm. UNCONFIRMED: measure the outside width of the aluminum channel. `HUMAN REQUIRED`
+- `channel_height_mm`: 8 mm. UNCONFIRMED: measure the channel height with its diffuser fitted. `HUMAN REQUIRED`
+- `encoder_hole_mm`: 7.3 mm. UNCONFIRMED: measure the encoder's threaded neck and add 0.3 mm. `HUMAN REQUIRED`
+- `shaft_flat_mm`: 4.5 mm. UNCONFIRMED: measure flat to round side; 6 means a plain round shaft. `HUMAN REQUIRED`
+- `mosfet_length_mm`: 34 mm. UNCONFIRMED: measure the longer side of the MOSFET board. `HUMAN REQUIRED`
+- `mosfet_width_mm`: 17 mm. UNCONFIRMED: measure the shorter side of the MOSFET board. `HUMAN REQUIRED`
+- `usb_width_mm`: 20 mm. UNCONFIRMED: measure the board edge that carries the socket. `HUMAN REQUIRED`
+- `usb_length_mm`: 20 mm. UNCONFIRMED: measure from the socket edge to the back edge. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `arm_length_mm`: needs type, help, unit, minimum, maximum
-- `arm_count`: needs type, help, unit, minimum, maximum
-- `bolt_diameter_mm`: needs type, help, unit, minimum, maximum
-- `head_length_mm`: needs type, help, unit, minimum, maximum
-- `base_diameter_mm`: needs type, help, unit, minimum, maximum
+- None.
 
 ## Parts with no cited source
 

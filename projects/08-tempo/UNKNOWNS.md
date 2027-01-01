@@ -6,14 +6,17 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `ring_outer_diameter_mm`: measure. `HUMAN REQUIRED`
+- `ring_outer_diameter_mm`: 66 mm. UNCONFIRMED: no ring is chosen yet and 66 is a placeholder. Measure across the outside of your ring's circuit board. `HUMAN REQUIRED`
+- `case_diameter_mm`: 66 mm. UNCONFIRMED: 66 is a published figure. Measure the widest part of the dial, including the turning ring. `HUMAN REQUIRED`
+- `case_height_mm`: 22 mm. UNCONFIRMED: 22 is a published figure. Measure from the underside to the glass. `HUMAN REQUIRED`
+- `turning_ring_height_mm`: 15 mm. UNCONFIRMED: my estimate. Measure from the glass down to the lowest edge that turns; the rim stays below it. `HUMAN REQUIRED`
+- `weight_thickness_mm`: 5 mm. UNCONFIRMED: no disc is chosen yet. Measure your disc or washer stack. `HUMAN REQUIRED`
+- `usb_port_position`: side. UNCONFIRMED: check whether the port is on the case's side or underside. Underside adds a cable tunnel to the collar. `HUMAN REQUIRED`
+- `usb_opening_width_mm`: 14 mm. UNCONFIRMED: my estimate. Measure the widest part of your right-angle plug and add 1 mm. `HUMAN REQUIRED`
 
 ## Settings that need more detail before the customizer
 
-- `diffuser_mm`: needs type, help, unit, minimum, maximum
-- `ring_outer_diameter_mm`: needs type, help, unit, minimum, maximum
-- `mark_height_mm`: needs type, help, unit, minimum, maximum
-- `base_style`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 
