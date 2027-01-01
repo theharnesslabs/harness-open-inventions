@@ -6,17 +6,11 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `clip: gap_mm, width_mm, hook_mm`: measure. `HUMAN REQUIRED`
-- `knob: shaft_diameter_mm, flat_mm, depth_mm`: measure. `HUMAN REQUIRED`
-- `cover: length_mm, width_mm, tab_mm`: measure. `HUMAN REQUIRED`
-- `clearance_mm`: from the user's own fit coupon. `HUMAN REQUIRED`
+- None listed.
 
 ## Settings that need more detail before the customizer
 
-- `clip: gap_mm, width_mm, hook_mm`: needs type, help, unit, minimum, maximum
-- `knob: shaft_diameter_mm, flat_mm, depth_mm`: needs type, help, unit, minimum, maximum
-- `cover: length_mm, width_mm, tab_mm`: needs type, help, unit, minimum, maximum
-- `clearance_mm`: needs type, help, unit, minimum, maximum
+- None.
 
 ## Parts with no cited source
 

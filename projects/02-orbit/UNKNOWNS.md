@@ -6,17 +6,11 @@ Everything here is unconfirmed. Settle an item in `project.json` with a cited so
 
 ## Sizes to measure
 
-- `case_diameter_mm`: 66 (confirm by measuring). `HUMAN REQUIRED`
-- `case_height_mm`: 22 (confirm by measuring). `HUMAN REQUIRED`
+- None listed.
 
 ## Settings that need more detail before the customizer
 
-- `case_diameter_mm`: needs type, help, unit, minimum, maximum
-- `case_height_mm`: needs type, help, unit, minimum, maximum
-- `ring_clearance_mm`: needs type, help, unit, minimum, maximum
-- `tilt_deg`: needs type, help, unit, minimum, maximum
-- `weight_pocket_diameter_mm`: needs type, help, unit, minimum, maximum
-- `base_style`: needs type, help, choices
+- None.
 
 ## Parts with no cited source
 

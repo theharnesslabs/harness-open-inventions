@@ -1,0 +1,2 @@
+battery_cover, checked program 1:
+Every check passed.

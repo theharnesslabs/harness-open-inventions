@@ -61,20 +61,465 @@
   ],
   "parameters": [
     {
-      "name": "clip: gap_mm, width_mm, hook_mm",
-      "default_or_rule": "measure"
+      "name": "appliance_knob: fit_feel",
+      "default_or_rule": "snug",
+      "type": "choice",
+      "choices": [
+        "easy",
+        "snug",
+        "firm"
+      ],
+      "critical": false,
+      "help": "Same as on your key to copy that hole; easy is one step looser (round), firm one step tighter (square)"
     },
     {
-      "name": "knob: shaft_diameter_mm, flat_mm, depth_mm",
-      "default_or_rule": "measure"
+      "name": "appliance_knob: fit_dots",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "",
+      "minimum": 1,
+      "maximum": 5,
+      "critical": true,
+      "help": "UNCONFIRMED: try the Fit Key on the shaft and count the raised dots at the hole that feels right"
     },
     {
-      "name": "cover: length_mm, width_mm, tab_mm",
-      "default_or_rule": "measure"
+      "name": "appliance_knob: clearance_mm",
+      "default_or_rule": "0.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "critical": true,
+      "help": "UNCONFIRMED: total clearance at 3 dots; use the same value your Fit Key was printed with"
     },
     {
-      "name": "clearance_mm",
-      "default_or_rule": "from the user's own fit coupon"
+      "name": "appliance_knob: step_mm",
+      "default_or_rule": "0.1",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 0.2,
+      "critical": true,
+      "help": "UNCONFIRMED: clearance added per dot; use the same value your Fit Key was printed with"
+    },
+    {
+      "name": "appliance_knob: shaft_diameter_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure across the round part of the shaft"
+    },
+    {
+      "name": "appliance_knob: flat_mm",
+      "default_or_rule": "4.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.5,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the flat to the opposite side; enter the diameter if it is round"
+    },
+    {
+      "name": "appliance_knob: depth_mm",
+      "default_or_rule": "12",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 5.0,
+      "maximum": 30.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the hole depth in the old knob with the caliper's depth rod; drawn exactly"
+    },
+    {
+      "name": "appliance_knob: flat_angle_deg",
+      "default_or_rule": "0",
+      "type": "number",
+      "unit": "deg",
+      "minimum": 0,
+      "maximum": 355,
+      "critical": true,
+      "help": "UNCONFIRMED: on the old knob seen from the front, measure clockwise from the pointer to the shaft flat"
+    },
+    {
+      "name": "appliance_knob: knob_length_mm",
+      "default_or_rule": "44",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 36.0,
+      "maximum": 70.0,
+      "critical": true,
+      "help": "UNCONFIRMED: back of the grip to pointer tip; the tip sweeps up to 0.66 x this from the shaft, so check neighbours"
+    },
+    {
+      "name": "appliance_knob: knob_height_mm",
+      "default_or_rule": "18",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 10.0,
+      "maximum": 40.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the old knob front to back; grows if needed to keep 3 mm in front of the socket"
+    },
+    {
+      "name": "battery_cover: fit_feel",
+      "default_or_rule": "snug",
+      "type": "choice",
+      "choices": [
+        "easy",
+        "snug",
+        "firm"
+      ],
+      "critical": false,
+      "help": "Easy is one step looser (round latch), firm one step tighter (square latch)"
+    },
+    {
+      "name": "battery_cover: best_dots",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "",
+      "minimum": 1,
+      "maximum": 5,
+      "critical": true,
+      "help": "UNCONFIRMED: count the dots beside the coupon tab that felt right; 3 is the middle step"
+    },
+    {
+      "name": "battery_cover: clearance_mm",
+      "default_or_rule": "0.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "critical": true,
+      "help": "UNCONFIRMED: total clearance at the middle step; enter the same number your coupon was printed with"
+    },
+    {
+      "name": "battery_cover: step_mm",
+      "default_or_rule": "0.1",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 0.2,
+      "critical": true,
+      "help": "UNCONFIRMED: clearance added per dot; enter the same number your coupon was printed with"
+    },
+    {
+      "name": "battery_cover: length_mm",
+      "default_or_rule": "60",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 40.0,
+      "maximum": 200.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the opening from the tab end to the latch end"
+    },
+    {
+      "name": "battery_cover: width_mm",
+      "default_or_rule": "40",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 30.0,
+      "maximum": 100.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure across the opening, side to side"
+    },
+    {
+      "name": "battery_cover: cover_thick_mm",
+      "default_or_rule": "3.2",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.4,
+      "maximum": 6.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the old cover from its outside face to the underside of a tab"
+    },
+    {
+      "name": "battery_cover: corner_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 8.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure a corner of the opening with a radius gauge"
+    },
+    {
+      "name": "battery_cover: tab_mm",
+      "default_or_rule": "8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 20.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the width of the slot the cover tab enters"
+    },
+    {
+      "name": "battery_cover: tab_thick_mm",
+      "default_or_rule": "1.6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.2,
+      "maximum": 3.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the old tab thickness"
+    },
+    {
+      "name": "battery_cover: tab_reach_mm",
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure how far the old tab sticks out past the cover edge"
+    },
+    {
+      "name": "battery_cover: tab_count",
+      "default_or_rule": "2",
+      "type": "number",
+      "unit": "",
+      "minimum": 1,
+      "maximum": 2,
+      "critical": true,
+      "help": "UNCONFIRMED: count the slots; one centred tab is used if two cannot fit"
+    },
+    {
+      "name": "battery_cover: tab_spacing_mm",
+      "default_or_rule": "20",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 6.0,
+      "maximum": 80.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the left edge of one slot to the left edge of the other"
+    },
+    {
+      "name": "battery_cover: latch_mm",
+      "default_or_rule": "8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4.0,
+      "maximum": 16.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the width of the recess the latch clicks into (assumed centred)"
+    },
+    {
+      "name": "battery_cover: latch_bite_mm",
+      "default_or_rule": "0.8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.5,
+      "maximum": 1.5,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the recess depth and stay below it; narrow covers limit it to protect the spring"
+    },
+    {
+      "name": "drawer_clip: gap_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thickness of the panel or rail the clip grips"
+    },
+    {
+      "name": "drawer_clip: fit_dots",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "",
+      "minimum": 1,
+      "maximum": 5,
+      "critical": true,
+      "help": "UNCONFIRMED: count the dots on the Fit Key step that felt right; 3 is the middle step"
+    },
+    {
+      "name": "drawer_clip: clearance_mm",
+      "default_or_rule": "0.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "critical": true,
+      "help": "UNCONFIRMED: total clearance at the middle step; use the value your own Fit Key was printed with"
+    },
+    {
+      "name": "drawer_clip: step_mm",
+      "default_or_rule": "0.1",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 0.2,
+      "critical": true,
+      "help": "UNCONFIRMED: clearance added per dot; use the value your own Fit Key was printed with"
+    },
+    {
+      "name": "drawer_clip: fit_feel",
+      "default_or_rule": "snug",
+      "type": "choice",
+      "choices": [
+        "easy",
+        "snug",
+        "firm"
+      ],
+      "critical": false,
+      "help": "Start with your key's feel. Easy is one step looser (round head), firm one step tighter (square head)"
+    },
+    {
+      "name": "drawer_clip: width_mm",
+      "default_or_rule": "12",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 5.0,
+      "maximum": 60.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the old clip along the panel edge; this is the print height"
+    },
+    {
+      "name": "drawer_clip: hook_mm",
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 2.0,
+      "maximum": 15.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure how far the hook sticks out from the clip's outer face"
+    },
+    {
+      "name": "drawer_clip: catch_mm",
+      "default_or_rule": "12",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 40.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the edge of the panel to the flat face of the hook"
+    },
+    {
+      "name": "drawer_clip: reach_mm",
+      "default_or_rule": "23",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 14.0,
+      "maximum": 40.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure how far the old clip covers the panel; it grows if the hook needs more room"
+    },
+    {
+      "name": "drawer_clip: dot_end",
+      "default_or_rule": "left",
+      "type": "choice",
+      "choices": [
+        "left",
+        "right"
+      ],
+      "critical": false,
+      "help": "Look at the hook with the head up, then pick the end nobody will see"
+    },
+    {
+      "name": "fit_coupon: template",
+      "default_or_rule": "knob",
+      "type": "choice",
+      "choices": [
+        "knob",
+        "clip",
+        "cover"
+      ],
+      "critical": false,
+      "help": "knob = shaft holes, clip = jaws, cover = tabs"
+    },
+    {
+      "name": "fit_coupon: fit_feel",
+      "default_or_rule": "snug",
+      "type": "choice",
+      "choices": [
+        "easy",
+        "snug",
+        "firm"
+      ],
+      "critical": false,
+      "help": "Easy tries one step looser (round handle), firm one step tighter (square handle)"
+    },
+    {
+      "name": "fit_coupon: clearance_mm",
+      "default_or_rule": "0.3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "critical": true,
+      "help": "UNCONFIRMED: total clearance at the middle step; replace with the result from your own coupon"
+    },
+    {
+      "name": "fit_coupon: step_mm",
+      "default_or_rule": "0.1",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 0.2,
+      "critical": true,
+      "help": "UNCONFIRMED: clearance added per dot; raise it if neighbouring steps feel the same"
+    },
+    {
+      "name": "fit_coupon: shaft_diameter_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure across the round part of the shaft (knob only)"
+    },
+    {
+      "name": "fit_coupon: flat_mm",
+      "default_or_rule": "4.5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.5,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure from the flat to the opposite side; enter the diameter if it is round (knob only)"
+    },
+    {
+      "name": "fit_coupon: gap_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 12.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the thickness of the panel or rail the clip grips (clip only)"
+    },
+    {
+      "name": "fit_coupon: tab_mm",
+      "default_or_rule": "8",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 20.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the width of the slot the cover tab enters (cover only)"
+    },
+    {
+      "name": "fit_coupon: tab_thick_mm",
+      "default_or_rule": "1.6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.2,
+      "maximum": 3.0,
+      "critical": true,
+      "help": "UNCONFIRMED: measure the old tab thickness; the same on all five tabs (cover only)"
+    },
+    {
+      "name": "fit_coupon: thickness_mm",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 4.0,
+      "maximum": 8.0,
+      "critical": false,
+      "help": "Thicker gives a truer feel of the grip but prints slower"
     }
   ],
   "requirements": [

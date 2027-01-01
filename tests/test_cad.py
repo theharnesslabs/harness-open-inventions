@@ -43,3 +43,8 @@ def test_every_committed_part_builds_and_matches_its_project(path: Path, tmp_pat
     listed = [x.split(" (")[0] for x in json.loads((path.parents[1] / "project.json").read_text(encoding="utf-8"))["printed_parts"]]
     assert set(made["parts"]) <= set(listed)
     assert all(max(part["size_mm"]) <= 250 for part in made["parts"].values())
+
+
+def test_a_setting_can_be_for_one_part_or_for_all() -> None:
+    given = {"width_mm": "20", "cover.width_mm": "40"}
+    assert cad.mine(given, "clip") == {"width_mm": "20"} and cad.mine(given, "cover") == {"width_mm": "40"}

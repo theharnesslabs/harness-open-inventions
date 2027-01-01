@@ -2,6 +2,8 @@
 
 make cad PROJECT=10-refit                              every part at its default settings
 make cad PROJECT=10-refit SET="gap_mm=18 style=ridged" your own settings
+make cad PROJECT=10-refit SET="drawer_clip.width_mm=14" a setting for one part only
+make cad PROJECT=10-refit ONLY=drawer_clip             build one part
 make cad PROJECT=10-refit LIST=1                       what you can change
 
 The files land in build/<project>/: one STL, STEP and 3MF for each part, and settings.json with what they were built from.
@@ -77,6 +79,12 @@ def build(path: Path, given: dict[str, str], out: Path) -> dict[str, Any]:
     return {"program": path.name, "program_sha256": sha256(path), "settings": values, "parts": made}
 
 
+def mine(given: dict[str, str], program: str) -> dict[str, str]:
+    """The settings for one program: `width_mm` goes to every part that has it, `drawer_clip.width_mm` to one, and wins."""
+    shared = {k: v for k, v in given.items() if "." not in k}
+    return shared | {k.split(".", 1)[1]: v for k, v in given.items() if k.startswith(f"{program}.")}
+
+
 def describe(path: Path) -> None:
     print(f"\n{path.stem}")
     for name, s in load(path)["PARAMS"].items():
@@ -95,6 +103,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("project")
     ap.add_argument("--set", nargs="*", default=[], metavar="NAME=VALUE")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--only", nargs="*", default=[], metavar="PROGRAM")
     a = ap.parse_args(argv)
     known = {p.name: p for p in project_dirs()}
     if a.project not in known:
@@ -113,13 +122,18 @@ def main(argv: list[str]) -> int:
         for path in programs:
             describe(path)
         return 0
-    unknown = set(given) - {k for path in programs for k in load(path)["PARAMS"]}
+    missing = set(a.only) - {path.stem for path in programs}
+    if missing:
+        print(f"{a.project} has no {', '.join(sorted(missing))}. It has {', '.join(path.stem for path in programs)}.", file=sys.stderr)
+        return 2
+    programs = [path for path in programs if not a.only or path.stem in a.only]
+    unknown = set(given) - {name for path in programs for k in load(path)["PARAMS"] for name in (k, f"{path.stem}.{k}")}
     if unknown:
         print(f"{a.project} has no setting called {', '.join(sorted(unknown))}. LIST=1 shows what you can change.", file=sys.stderr)
         return 2
     out = ROOT / "build" / a.project
     try:
-        made = [build(path, given, out) for path in programs]
+        made = [build(path, mine(given, path.stem), out) for path in programs]
     except BadSetting as e:
         print(e, file=sys.stderr)
         return 1

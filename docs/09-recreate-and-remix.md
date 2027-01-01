@@ -35,6 +35,12 @@ Then set what you want:
 make cad PROJECT=10-refit SET="clearance_mm=0.25"
 ```
 
+When a project has several separate parts, put the part's name in front to change just that one, or build it alone:
+
+```sh
+make cad PROJECT=10-refit ONLY=drawer_clip SET="drawer_clip.width_mm=14"
+```
+
 A description that starts with `UNCONFIRMED` is a size nobody has measured yet. Measure it on your own part and set it before you print.
 
 ## Change the design

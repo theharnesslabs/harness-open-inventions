@@ -73,27 +73,164 @@
   "parameters": [
     {
       "name": "case_diameter_mm",
-      "default_or_rule": "66 (confirm by measuring)"
+      "default_or_rule": "66",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 60.0,
+      "maximum": 72.0,
+      "critical": true,
+      "help": "UNCONFIRMED: 66 is a published figure. Measure the widest part of the dial, including the turning ring."
     },
     {
       "name": "case_height_mm",
-      "default_or_rule": "22 (confirm by measuring)"
+      "default_or_rule": "22",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 18.0,
+      "maximum": 26.0,
+      "critical": true,
+      "help": "UNCONFIRMED: 22 is a published figure. Measure from the underside to the glass."
+    },
+    {
+      "name": "turning_ring_height_mm",
+      "default_or_rule": "15",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 8.0,
+      "maximum": 19.0,
+      "critical": true,
+      "help": "UNCONFIRMED: my estimate. Measure from the glass down to the lowest edge that turns; the rim stays below it."
     },
     {
       "name": "ring_clearance_mm",
-      "default_or_rule": "0.4"
+      "default_or_rule": "0.4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "critical": false,
+      "help": "Gap per side around the case. The gap under the turning part is twice this."
     },
     {
       "name": "tilt_deg",
-      "default_or_rule": "15, range 0-25"
+      "default_or_rule": "15",
+      "type": "number",
+      "unit": "deg",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "critical": false,
+      "help": "How far the dial leans towards you."
     },
     {
       "name": "weight_pocket_diameter_mm",
-      "default_or_rule": "60"
+      "default_or_rule": "60",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 40.0,
+      "maximum": 62.0,
+      "critical": false,
+      "help": "Size of the pocket itself. Use steel about 1 mm smaller, or set 61 for a 60 mm disc."
+    },
+    {
+      "name": "weight_thickness_mm",
+      "default_or_rule": "5",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.0,
+      "maximum": 10.0,
+      "critical": true,
+      "help": "UNCONFIRMED: no disc is chosen yet. Measure your disc or washer stack."
+    },
+    {
+      "name": "outer_diameter_mm",
+      "default_or_rule": "82",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 80.0,
+      "maximum": 96.0,
+      "critical": false,
+      "help": "Width of the base and collar. It grows by itself if the case or screws need more room."
     },
     {
       "name": "base_style",
-      "default_or_rule": "smooth | fluted"
+      "default_or_rule": "smooth",
+      "type": "choice",
+      "choices": [
+        "smooth",
+        "fluted"
+      ],
+      "critical": false,
+      "help": "Plain pebble sides or upright flutes."
+    },
+    {
+      "name": "rim_landmarks",
+      "default_or_rule": "calm_waves",
+      "type": "choice",
+      "choices": [
+        "calm_waves",
+        "sharp_peaks",
+        "custom"
+      ],
+      "critical": false,
+      "help": "Soft hills, crisp peaks, or your own layout from the next setting."
+    },
+    {
+      "name": "custom_landmarks",
+      "default_or_rule": "270:twin, 0:hill, 180:dip",
+      "type": "text",
+      "critical": false,
+      "help": "Used with custom. List angle:shape pairs; shapes are hill, twin and dip. 0 is right, 270 is front."
+    },
+    {
+      "name": "landmark_height_mm",
+      "default_or_rule": "3",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "critical": false,
+      "help": "Height of the hills. Limited automatically so they stay below the turning part."
+    },
+    {
+      "name": "usb_port_position",
+      "default_or_rule": "side",
+      "type": "choice",
+      "choices": [
+        "side",
+        "underside"
+      ],
+      "critical": true,
+      "help": "UNCONFIRMED: check whether the port is on the case's side or underside. Underside adds a cable tunnel and 9 mm of height."
+    },
+    {
+      "name": "usb_opening_width_mm",
+      "default_or_rule": "14",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 10.0,
+      "maximum": 20.0,
+      "critical": true,
+      "help": "UNCONFIRMED: my estimate. Measure the widest part of your right-angle plug and add 1 mm."
+    },
+    {
+      "name": "insert_hole_diameter_mm",
+      "default_or_rule": "4",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 3.6,
+      "maximum": 5.0,
+      "critical": true,
+      "help": "UNCONFIRMED: check the hole size on your M3 heat-set insert's datasheet."
+    },
+    {
+      "name": "insert_hole_depth_mm",
+      "default_or_rule": "6",
+      "type": "number",
+      "unit": "mm",
+      "minimum": 5.5,
+      "maximum": 8.0,
+      "critical": true,
+      "help": "UNCONFIRMED: check your insert's length. An M3x8 countersunk screw reaches 5.4 mm into this hole."
     }
   ],
   "requirements": [

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-engineer-3afaeb",
+  "project_id": "10-refit",
+  "stage": "engineer",
+  "started_at": "2027-01-01T17:30:39Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (5506d2e with local changes)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/10-refit/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Concept 2: Fit Key",
+      "reason": "The owner chose Fit Key.",
+      "decided_by": "human"
+    },
+    {
+      "decision": "battery_cover: Battery Cover with Key Latch",
+      "reason": "A one-piece snap-in cover: a 59.7 x 39.7 x 3.2 mm plate for a placeholder 60 x 40 mm opening, with two 7.7 mm tabs and a spring latch shaped like a small Fit Key (round = easy, hexagon = snug, square = firm). It uses the coupon's clearance rule, and the hidden face carries the same key shape with your dot count as recessed dots. Every device size is still UNCONFIRMED until measured. I built 36 cases, covering each setting at its minimum and maximum, alone and all together, and every one was a single valid solid; one of them skipped the small edge chamfer. It hasn't been printed or fit-tested.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "battery_cover: Makes battery_cover."
+    },
+    {
+      "requirement_id": "CAD-2",
+      "result": "passed",
+      "detail": "battery_cover: All 4 listed settings are there, each with a range or choices and a description."
+    },
+    {
+      "requirement_id": "TAI-13",
+      "result": "passed",
+      "detail": "battery_cover: Every part is one valid solid in all 32 builds: default, minimum, maximum and each choice."
+    },
+    {
+      "requirement_id": "CAD-4",
+      "result": "passed",
+      "detail": "battery_cover: Every part is inside 250 mm in all 32 builds."
+    },
+    {
+      "requirement_id": "TAI-15",
+      "result": "passed",
+      "detail": "battery_cover: No assembled parts overlap in any of the 32 builds."
+    },
+    {
+      "requirement_id": "TAI-14",
+      "result": "passed",
+      "detail": "battery_cover: At the default settings, each mesh is closed and every sampled wall section is 0.8 mm or more. Walls at other settings and hole sizes weren't checked."
+    },
+    {
+      "requirement_id": "TAI-7",
+      "result": "passed",
+      "detail": "battery_cover: the critic accepted it: Vera, this is good work: the hexagonal key is the latch and the finger pull, so the idea earns its place. The 59.7 x 39.7 mm plate leaves the intended 0.3 mm total clearance in the placeholder opening, and it lies flat with the spring bending along the layers, not across them. I can't see the underside dots in these views, and the latch's feel and lifespan are unknown until someone prints it."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/10-refit/cad/battery_cover.py",
+      "sha256": "31327119000a6b2999b43af460e9e23bbd460ac23b7ef8af7b44ad3b814664c1",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/10-refit/guide/battery_cover-assembled.png",
+      "sha256": "186a501f4c39a2ca0e840a9a8c6146335a1a593d5d80ef6e8df79e179754b397",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.8596,
+  "is_example": false,
+  "duration_seconds": 312.8
+}

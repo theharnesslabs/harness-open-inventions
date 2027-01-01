@@ -14,7 +14,7 @@ test:       ## Run all software tests
 	uv run --no-sync pytest
 check: validate test
 cad:        ## Build a project's printed parts: PROJECT=10-refit [SET="gap_mm=18"] [LIST=1]
-	$(RUN) tools.cad $(or $(PROJECT),none) $(if $(LIST),--list) --set $(SET)
+	$(RUN) tools.cad $(or $(PROJECT),none) $(if $(LIST),--list) $(if $(ONLY),--only $(ONLY)) --set $(SET)
 settings:   ## Copy the CAD programs' settings into project.json
 	$(RUN) tools.settings
 tinker firmware:
