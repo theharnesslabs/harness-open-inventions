@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-01-discover-f0f95a",
+  "project_id": "05-echonote",
+  "stage": "discover",
+  "started_at": "2027-01-01T17:37:00Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (0bb680e)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/05-echonote/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "TAI-8",
+      "result": "passed",
+      "detail": "51 cited values, 51 with the quote found again on the page, 23 not found."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/05-echonote/FACTS.json",
+      "sha256": "428919f11d36d779c4da1a3ecdcc59f03a871957f807ec4a0f94b1787fc98de8",
+      "made_by": [
+        "tinker-ai"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.3919,
+  "is_example": false,
+  "duration_seconds": 73.3
+}

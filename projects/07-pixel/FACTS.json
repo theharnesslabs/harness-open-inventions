@@ -1,0 +1,220 @@
+{
+  "note": "Published values Tinker found, with the words that state them. They aren't measurements of your part: measure before you print.",
+  "checked": "2027-01-01",
+  "facts": [
+    {
+      "name": "LCD module PCB size (candidate MSP2807/MSP2806)",
+      "value": "50.0 x 86.0",
+      "unit": "mm",
+      "quote": "Module PCB Size 50.0x86.0(mm)",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD active area (candidate MSP2807/MSP2806)",
+      "value": "43.2 x 57.6",
+      "unit": "mm",
+      "quote": "Active Area (AA area) 43.2x57.6(mm)",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD screen size",
+      "value": "2.8",
+      "unit": "inch",
+      "quote": "Screen Size  2.8(inch)",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD resolution",
+      "value": "320 x 240",
+      "unit": "pixel",
+      "quote": "Resolution 320*240 (Pixel)",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD driver IC",
+      "value": "ILI9341",
+      "unit": "none",
+      "quote": "Driver IC ILI9341",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD supply voltage",
+      "value": "3.3 to 5",
+      "unit": "V",
+      "quote": "VCC power voltage 3.3V~5V",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD logic voltage",
+      "value": "3.3",
+      "unit": "V",
+      "quote": "Logic IO port voltage 3.3V(TTL)",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD power consumption",
+      "value": "0.31",
+      "unit": "W",
+      "quote": "Power Consumption 0.31W",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 1",
+      "value": "VCC",
+      "unit": "pin",
+      "quote": "| 1 | VCC | 5V/3.3V power input |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 2",
+      "value": "GND",
+      "unit": "pin",
+      "quote": "| 2 | GND | Ground |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 3",
+      "value": "CS, active low",
+      "unit": "pin",
+      "quote": "| 3 | CS | LCD chip select signal, low level enable |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 4",
+      "value": "RESET, active low",
+      "unit": "pin",
+      "quote": "| 4 | RESET | LCD reset signal, low level reset |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 5 (verify polarity against ILI9341 datasheet)",
+      "value": "DC/RS; page states high = register, low = data",
+      "unit": "pin",
+      "quote": "high level: register, low level: data",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 6",
+      "value": "SDI(MOSI)",
+      "unit": "pin",
+      "quote": "| 6 | SDI(MOSI) | SPI bus write data signal |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 7",
+      "value": "SCK",
+      "unit": "pin",
+      "quote": "| 7 | SCK | SPI bus clock signal |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 8",
+      "value": "LED backlight, active high; tie to 3.3 V if not controlled",
+      "unit": "pin",
+      "quote": "Backlight control, high level lighting,<br>if not controlled, connect 3.3V always bright",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 9",
+      "value": "SDO(MISO), optional",
+      "unit": "pin",
+      "quote": "SPI bus read data signal, if you do not need to the read function, you can not connect it",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 10 (touch version)",
+      "value": "T_CLK",
+      "unit": "pin",
+      "quote": "| 10 | T_CLK | Touch SPI bus clock signal |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 11 (touch version)",
+      "value": "T_CS, active low",
+      "unit": "pin",
+      "quote": "| 11 | T_CS | Touch screen chip select signal, low level enable |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 12 (touch version)",
+      "value": "T_DIN",
+      "unit": "pin",
+      "quote": "| 12 | T_DIN | Touch SPI bus input |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 13 (touch version)",
+      "value": "T_DO",
+      "unit": "pin",
+      "quote": "| 13 | T_DO | Touch SPI bus output |",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "LCD pin 14 (touch version)",
+      "value": "T_IRQ, low when touched",
+      "unit": "pin",
+      "quote": "Touch screen interrupt signal, low level when touch is detected",
+      "url": "https://www.lcdwiki.com/2.8inch_SPI_Module_ILI9341_SKU:MSP2807",
+      "quote_seen": true
+    },
+    {
+      "name": "Charger/5 V board size with USB-A fitted (candidate Adafruit 2465 PowerBoost 1000C)",
+      "value": "23 x 45 x 10",
+      "unit": "mm",
+      "quote": "Dimensions (assembled with USB-A): 23mm x 45mm x 10mm / 0.9\" x 1.8\" x 0.4\"",
+      "url": "https://www.adafruit.com/product/2465",
+      "quote_seen": true
+    },
+    {
+      "name": "Charger/5 V board maximum charge rate (candidate Adafruit 2465)",
+      "value": "1000",
+      "unit": "mA",
+      "quote": "will recharge any 3.7V/4.2V LiIon or LiPoly battery at 1000mA max rate",
+      "url": "https://www.adafruit.com/product/2465",
+      "quote_seen": true
+    },
+    {
+      "name": "Charger/5 V board low-battery LED threshold (candidate Adafruit 2465)",
+      "value": "3.2",
+      "unit": "V",
+      "quote": "Low battery indicator LED lights up red when the voltage dips below 3.2V",
+      "url": "https://www.adafruit.com/product/2465",
+      "quote_seen": true
+    }
+  ],
+  "not_found": [
+    "Exact manufacturer and part number for every listed part: the list is generic. LCD and charger values above are for candidate parts only",
+    "ESP32-S3 board: size, screw holes, USB and button positions, pin assignments, and GPIOs reserved by 8 MB PSRAM (no vendor page opened)",
+    "LCD: screw hole positions and diameter, header position and pitch, active-area offset from PCB edge, thickness. Linked MSP2807_Size.pdf could not be opened",
+    "MAX98357A board: size, screw holes, pin assignments (no vendor page opened)",
+    "Speaker: size, impedance, power, mounting",
+    "Tactile switches: body size, height, travel, footprint",
+    "Silicone pads: size, height, travel, contact pattern",
+    "Charger/5 V board: screw holes, connector positions, pin assignments, size without USB-A (drawing and pinout guide not opened)",
+    "Battery: size, connector, polarity, protection thresholds, maximum charge current (no vendor page opened)",
+    "Prototype board: size, hole pitch, screw holes",
+    "Screws, wire and filament: sizes and material data",
+    "Case dimensions: no vendor case is listed"
+  ]
+}
