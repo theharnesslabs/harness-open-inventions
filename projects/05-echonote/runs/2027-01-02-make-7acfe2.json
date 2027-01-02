@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-7acfe2",
+  "project_id": "05-echonote",
+  "stage": "make",
+  "started_at": "2027-01-02T03:18:47Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/05-echonote/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "EchoNote firmware draft. It compiles for the ESP32-S3 and its logic tests pass on a computer. It has never run on a board.\n\n**How it works**\n- **Record:** hold the folded corner to record and let go to save. The light turns on before the microphone starts and stays on until the microphone stops. If the light pin fails, it won't record.\n- **Side (BOOT) button:** click to Sync. Hold for 2 seconds to ask for a delete, then hold again to confirm. Click to cancel.\n- **Saving:** sound is saved about once a second. After a power cut, the unfinished note is repaired when the card next mounts. Finished notes aren't opened for repair.\n- **Encryption:** notes are encrypted on the card by default (.enw files), so Sync to your own HTTPS server is the only way to get playable WAVs. For the bench recordings, set ENCRYPT_NOTES to 0 to get plain WAV files.\n- **Delete:** the local file goes at once. The server request waits on the card until the next Sync, because nothing may use the network before then.\n- **Screen:** a notebook page with a folded corner shows the last note's time, length and battery level, with a reminder to ask before recording others.\n\n**Before first use**\n1. Compare src/board.h with the schematic for your board version. Audio power and battery hold are left off until you confirm them, so the microphone or battery operation may not work yet.\n2. Copy config.example.h to src/echonote_config.h and edit it. Without it, the firmware uses built-in defaults and Sync stays off.\n3. Within 30 seconds of starting, before the board sleeps, set the clock over USB serial at 115200: `T2027-01-01 09:30:00`.\n4. Measure the battery divider and enter it. Until then the screen says \"Battery: not set\".",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for echonote (esp32-s3-devkitc-1). It has never run on a board. RAM:   [==        ]  16.6% (used 54512 bytes from 327680 bytes)\nFlash: [===       ]  33.0% (used 1037237 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 50.62 seconds ========================="
+    },
+    {
+      "requirement_id": "ECHONOTE-F1",
+      "result": "not_run",
+      "detail": "The test shows only that the logic asks for the microphone in the same step as the press. Codec start-up, wake from sleep and the first word need test T1 on a board. The serial log prints the time from the detected press to the first sound read, but it leaves out wake time."
+    },
+    {
+      "requirement_id": "ECHONOTE-F2",
+      "result": "not_run",
+      "detail": "The order is tested in simulation. The firmware can detect a pin that doesn't change, but not a dead or unconnected LED. Check the light by eye."
+    },
+    {
+      "requirement_id": "ECHONOTE-F3",
+      "result": "not_run",
+      "detail": "Power cuts were simulated, not done on a real card, so T4 is still needed. Up to about a second of the current note can be lost. A note cut off by power loss stays a .part file until the board restarts with the card in. Notes have no date in their name until the clock is set."
+    },
+    {
+      "requirement_id": "ECHONOTE-F4",
+      "result": "not_run",
+      "detail": "The battery level shows \"not set\" until the owner measures the GPIO4 divider, because no source gives its ratio. The percentage curve is approximate. The level updates only when the screen redraws. The e-paper driver (GxEPD2_154_D67) is a guess at the panel type."
+    },
+    {
+      "requirement_id": "ECHONOTE-F5",
+      "result": "not_run",
+      "detail": "Tested with a simulated network. T5, a router log from a real device, is still needed. The server isn't part of this firmware; it must accept PUT and DELETE at SERVER_URL/<note name>."
+    },
+    {
+      "requirement_id": "ECHONOTE-F6",
+      "result": "not_run",
+      "detail": "Partly met. Notes use AES-256-CTR, but the tests use a stand-in cipher, so AES on the board is unchecked. The key sits in the board's flash and can be copied unless ESP32 flash encryption is turned on. Changes to a file aren't detected. ENCRYPT_NOTES 0 turns encryption off and must not be used for an Assembled label."
+    },
+    {
+      "requirement_id": "ECHONOTE-F7",
+      "result": "not_run",
+      "detail": "Server deletion is requested at the next Sync, not at once, to respect F5. It was tested only with a simulated server, so T6 is needed. Deleting a file doesn't wipe its old blocks from the card; those are readable if encryption was off."
+    },
+    {
+      "requirement_id": "Microphone hardware setup",
+      "result": "not_run",
+      "detail": "The vendor lists audio power on both GPIO18 and GPIO42, so PIN_AUDIO_POWER is -1 and recording may fail until it's confirmed. The ES8311 address, its bus and its register values are unconfirmed; the values came from memory of Espressif's driver."
+    },
+    {
+      "requirement_id": "Power button and running from the battery",
+      "result": "not_run",
+      "detail": "The PWR button's GPIO isn't in the vendor table, so PIN_POWER is -1 and the button does nothing in firmware. The hold level for GPIO17 is also unknown and isn't driven, so the board may turn off on battery. Use USB power until both are confirmed."
+    },
+    {
+      "requirement_id": "Battery life: 7 days at 10 minutes a day (T3)",
+      "result": "not_run",
+      "detail": "Not measured, and the battery capacity is unknown. The board uses light sleep after 30 seconds idle so it can wake quickly. That uses more power than deep sleep."
+    },
+    {
+      "requirement_id": "Board versions V1 and V2",
+      "result": "not_run",
+      "detail": "The vendor says V1 and V2 examples aren't interchangeable and doesn't say which version its pin table covers. Only one generic ESP32-S3 build was compiled. V1 has 4 MB of flash and may need a smaller partition table."
+    },
+    {
+      "requirement_id": "Audio quality and transcription (T2)",
+      "result": "not_run",
+      "detail": "This needs recordings from a real board. Microphone gain and the three microphone openings haven't been compared."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/05-echonote/firmware/config.example.h",
+      "sha256": "660681b521d74fb6ce7c2a5bce0f4751236045992f15e95dacdb262b15f55f7d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/firmware/src/board.h",
+      "sha256": "0f57d7c0da140d7f892b37e13b32dfbd11ac5727c0357d0812ed0656d6dc96dc",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/firmware/src/echonote.cpp",
+      "sha256": "ac4401a20b9a908711c2086f0984c1784aa8d11cf990de96f094339ce73225cc",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/firmware/src/echonote.h",
+      "sha256": "0a23e9d21b6f9b7b5e378f70d2e983f4be17b07a3ce1bcf63e2107c4edec34c5",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/firmware/test/test_logic.cpp",
+      "sha256": "5861f9ead4e20eb2fa7fbbc292168c3bff40f2090d74df8347ea361961c00468",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/05-echonote/firmware/platformio.ini",
+      "sha256": "7997f41e6e85c69d79cf8759bbb27a1560de18ff8a6544c016741e4b4139eecc",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.9089,
+  "is_example": false,
+  "duration_seconds": 707.4
+}

@@ -34,4 +34,4 @@ It's for advanced makers who enjoy printing, soldering and tuning, and it isn't 
 
 **Can I trust it on my table?** Not yet. Start on the floor. Glass, glossy, black or patterned surfaces may fool the edge sensors, and they can't see a drop behind or beside the rover.
 
-**What isn't known yet?** Nobody has built it, and the firmware isn't written. Part fit, stopping distance, battery life and how well the eye reads across a room all still need testing.
+**What isn't known yet?** Nobody has built it, and the firmware has never run on a board. Part fit, stopping distance, battery life and how well the eye reads across a room all still need testing.

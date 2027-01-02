@@ -33,7 +33,7 @@
       },
       {
         "q": "What don't you know yet?",
-        "a": "Nobody has built one. The board's exact size and button position still need measuring, the program isn't written, and we don't know how the paw will feel, how warm the body will get or how fast replies will come. The key sizes are settings, so you can adjust the fit before you print."
+        "a": "Nobody has built one. The board's exact size and button position still need measuring, the program has never run on a board, and we don't know how the paw will feel, how warm the body will get or how fast replies will come. The key sizes are settings, so you can adjust the fit before you print."
       }
     ],
     "film": {
@@ -235,7 +235,7 @@
       }
     ],
     "cautions": [
-      "The firmware and board.h are not written yet, so the wiring has not been checked against a program.",
+      "The program has never run on a board. Voice stays off until you confirm the two audio data pins in board.h.",
       "Measure your board before printing. Its outline, thickness, USB-C position and BOOT button position are all unconfirmed.",
       "Check the label on the back of the board. V1 uses the SH8601 and FT3168 chips, and V2 uses the CO5300 and CST820. The firmware must match.",
       "Do not fit a battery in this version. It has no battery bay, and a pouch must never sit near screw tips or ribs.",
@@ -482,7 +482,7 @@
       {
         "title": "Load the firmware",
         "detail": "Load the build that matches your board, V1 or V2. If the computer can't find the board, unplug it, hold BOOT and plug it in again to enter download mode.",
-        "caution": "The pet's firmware isn't written yet. Until it is, you can build the body but not bring the pet to life.",
+        "caution": "The pet's program has never run on a board. Check the pins in board.h first. Until it is, you can build the body but not bring the pet to life.",
         "action": "flash",
         "components": [
           "board",

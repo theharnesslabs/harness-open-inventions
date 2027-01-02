@@ -122,7 +122,7 @@
     ]
   },
   "electronics": {
-    "summary": "A small game board reads fourteen switches, draws on a 2.8-inch screen, plays sound and saves to a microSD card. Two of the switches sit behind the faceplate, where pegs on each game mask press them. A ready-made charger and 5 V board runs it from a protected battery. Nobody has built it, and no program has been checked against this wiring.",
+    "summary": "A small game board reads fourteen switches, draws on a 2.8-inch screen, plays sound and saves to a microSD card. Two of the switches sit behind the faceplate, where pegs on each game mask press them. A ready-made charger and 5 V board runs it from a protected battery. Nobody has built it, and the program has never run on a board.",
     "board": "ESP32-S3 board, 16 MB flash, 8 MB PSRAM, with USB-C (exact model to be chosen)",
     "power": {
       "source": "Ready-made protected 2,000 mAh lithium battery through a ready-made charger and 5 V board with power sharing. For first tests, USB-C into the game board with the battery left out.",
@@ -1028,10 +1028,10 @@
         "note": null
       },
       {
-        "from": "mcu.5V",
+        "from": "mcu.3V3",
         "to": "lcd.VCC",
-        "signal": "5V",
-        "note": "Module is published for 3.3 to 5 V"
+        "signal": "3.3V",
+        "note": "The program's notes ask for 3.3 V"
       },
       {
         "from": "mcu.GND",
@@ -1046,10 +1046,10 @@
         "note": null
       },
       {
-        "from": "mcu.EN",
+        "from": "mcu.3V3",
         "to": "lcd.RESET",
-        "signal": "Reset",
-        "note": "Shared with the board's reset pin, sometimes marked RST"
+        "signal": "Reset, held high",
+        "note": "The program resets the screen by command"
       },
       {
         "from": "mcu.GPIO9",
@@ -1070,10 +1070,10 @@
         "note": null
       },
       {
-        "from": "mcu.GPIO18",
+        "from": "mcu.3V3",
         "to": "lcd.LED",
-        "signal": "Backlight PWM",
-        "note": "Check the module's LED pin current first"
+        "signal": "Backlight power",
+        "note": "Always bright. Check the module's LED pin current first"
       },
       {
         "from": "mcu.3V3",
@@ -1088,28 +1088,28 @@
         "note": null
       },
       {
-        "from": "mcu.GPIO14",
+        "from": "mcu.3V3",
         "to": "sd.CS",
-        "signal": "SPI CS",
-        "note": null
+        "signal": "Pull-up",
+        "note": "Through a pull-up resistor. The card runs in one-bit SD mode"
       },
       {
-        "from": "mcu.GPIO11",
+        "from": "mcu.GPIO38",
         "to": "sd.MOSI",
-        "signal": "SPI MOSI",
-        "note": "Shared with the screen"
+        "signal": "SD CMD",
+        "note": "Card command line (CMD)"
       },
       {
-        "from": "mcu.GPIO13",
+        "from": "mcu.GPIO40",
         "to": "sd.MISO",
-        "signal": "SPI MISO",
-        "note": null
+        "signal": "SD D0",
+        "note": "Card data line (D0)"
       },
       {
-        "from": "mcu.GPIO12",
+        "from": "mcu.GPIO39",
         "to": "sd.SCK",
-        "signal": "SPI clock",
-        "note": "Shared with the screen"
+        "signal": "SD clock",
+        "note": "Card clock"
       },
       {
         "from": "mcu.5V",
@@ -1203,7 +1203,7 @@
       },
       {
         "from": "sw_1.A",
-        "to": "mcu.GPIO38",
+        "to": "mcu.GPIO8",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1215,7 +1215,7 @@
       },
       {
         "from": "sw_2.A",
-        "to": "mcu.GPIO39",
+        "to": "mcu.GPIO13",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1227,7 +1227,7 @@
       },
       {
         "from": "sw_3.A",
-        "to": "mcu.GPIO40",
+        "to": "mcu.GPIO14",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1239,7 +1239,7 @@
       },
       {
         "from": "sw_4.A",
-        "to": "mcu.GPIO41",
+        "to": "mcu.GPIO18",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1263,7 +1263,7 @@
       },
       {
         "from": "sw_start.A",
-        "to": "mcu.GPIO2",
+        "to": "mcu.GPIO41",
         "signal": "Button and wake",
         "note": "Internal pull-up"
       },
@@ -1275,7 +1275,7 @@
       },
       {
         "from": "sw_l.A",
-        "to": "mcu.GPIO47",
+        "to": "mcu.GPIO21",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1287,7 +1287,7 @@
       },
       {
         "from": "sw_r.A",
-        "to": "mcu.GPIO48",
+        "to": "mcu.GPIO47",
         "signal": "Button",
         "note": "Internal pull-up"
       },
@@ -1299,7 +1299,7 @@
       },
       {
         "from": "code_in.A",
-        "to": "mcu.GPIO8",
+        "to": "mcu.GPIO2",
         "signal": "Mask code",
         "note": "Internal pull-up"
       },
@@ -1311,7 +1311,7 @@
       },
       {
         "from": "code_out.A",
-        "to": "mcu.GPIO21",
+        "to": "mcu.GPIO48",
         "signal": "Mask code",
         "note": "Internal pull-up"
       },
@@ -1328,7 +1328,7 @@
       "Nobody has tested the fit, the heat or the charging.",
       "Get everything working on USB power at the data port first, with the battery left out.",
       "Use one USB port at a time. Disconnect the battery when loading programs.",
-      "The wiring hasn't been checked against a program. No pin file exists yet.",
+      "The wiring uses the same pins as the program's board.h, and none is confirmed yet. Low-battery saving stays off until you set BATTERY_ADC there. No pin file exists yet.",
       "The wiring uses 25 GPIO pins and leaves no easy spares. Check that your exact board brings them all out and doesn't use GPIO38 or GPIO48 for a light. If it does, this plan needs a pin expander.",
       "Confirm that the charger board has USB-C, power sharing and a charge current your battery allows. The published facts for the Adafruit 2465 don't confirm its port type.",
       "The screen's published page says its data/command pin is high for register and low for data. Check that against the ILI9341 datasheet before writing the driver.",
@@ -2310,25 +2310,25 @@
           "sw_left.B->mcu.GND",
           "sw_right.A->mcu.GPIO7",
           "sw_right.B->mcu.GND",
-          "sw_1.A->mcu.GPIO38",
+          "sw_1.A->mcu.GPIO8",
           "sw_1.B->mcu.GND",
-          "sw_2.A->mcu.GPIO39",
+          "sw_2.A->mcu.GPIO13",
           "sw_2.B->mcu.GND",
-          "sw_3.A->mcu.GPIO40",
+          "sw_3.A->mcu.GPIO14",
           "sw_3.B->mcu.GND",
-          "sw_4.A->mcu.GPIO41",
+          "sw_4.A->mcu.GPIO18",
           "sw_4.B->mcu.GND",
           "sw_select.A->mcu.GPIO42",
           "sw_select.B->mcu.GND",
-          "sw_start.A->mcu.GPIO2",
+          "sw_start.A->mcu.GPIO41",
           "sw_start.B->mcu.GND",
-          "sw_l.A->mcu.GPIO47",
+          "sw_l.A->mcu.GPIO21",
           "sw_l.B->mcu.GND",
-          "sw_r.A->mcu.GPIO48",
+          "sw_r.A->mcu.GPIO47",
           "sw_r.B->mcu.GND",
-          "code_in.A->mcu.GPIO8",
+          "code_in.A->mcu.GPIO2",
           "code_in.B->mcu.GND",
-          "code_out.A->mcu.GPIO21",
+          "code_out.A->mcu.GPIO48",
           "code_out.B->mcu.GND"
         ],
         "printed": []
@@ -2357,20 +2357,20 @@
           "r_top.2->r_bot.1",
           "r_bot.1->mcu.GPIO1",
           "r_bot.2->mcu.GND",
-          "mcu.5V->lcd.VCC",
+          "mcu.3V3->lcd.VCC",
           "mcu.GND->lcd.GND",
           "mcu.GPIO10->lcd.CS",
-          "mcu.EN->lcd.RESET",
+          "mcu.3V3->lcd.RESET",
           "mcu.GPIO9->lcd.DC/RS",
           "mcu.GPIO11->lcd.SDI(MOSI)",
           "mcu.GPIO12->lcd.SCK",
-          "mcu.GPIO18->lcd.LED",
+          "mcu.3V3->lcd.LED",
           "mcu.3V3->sd.VCC",
           "mcu.GND->sd.GND",
-          "mcu.GPIO14->sd.CS",
-          "mcu.GPIO11->sd.MOSI",
-          "mcu.GPIO13->sd.MISO",
-          "mcu.GPIO12->sd.SCK",
+          "mcu.3V3->sd.CS",
+          "mcu.GPIO38->sd.MOSI",
+          "mcu.GPIO40->sd.MISO",
+          "mcu.GPIO39->sd.SCK",
           "mcu.5V->amp.VIN",
           "mcu.GND->amp.GND",
           "mcu.GPIO15->amp.BCLK",
@@ -2383,7 +2383,7 @@
       },
       {
         "title": "Test on USB power",
-        "detail": "With the battery left out, connect the game board's data port to your computer. Load the program once it's written and matched to these pins, then check the screen, sound, card and every switch.",
+        "detail": "With the battery left out, connect the game board's data port to your computer. Load the program, then check the screen, sound, card and every switch.",
         "caution": "Use only the data port. Unplug at once if anything gets hot or smells. Don't go on until everything works.",
         "action": "test",
         "components": [

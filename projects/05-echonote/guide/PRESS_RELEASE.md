@@ -30,7 +30,7 @@ It's for makers who can solder a few wires and enjoy fitting parts, and it isn't
 
 ## Fair questions
 
-**What isn't known yet?** Nobody has built one. Sound quality, battery life, charging, heat and fit are all untested, and the firmware isn't written. Many sizes are placeholders, and with them the body is longer and thicker than the original goal, so measure your parts before printing.
+**What isn't known yet?** Nobody has built one. Sound quality, battery life, charging, heat and fit are all untested, and the firmware has never run on a board. Many sizes are placeholders, and with them the body is longer and thicker than the original goal, so measure your parts before printing.
 
 **Where do my recordings go?** The plan is to save them on the memory card inside and send nothing unless you press Sync. Encryption is planned too. Neither exists yet, so don't trust an early build with secrets.
 

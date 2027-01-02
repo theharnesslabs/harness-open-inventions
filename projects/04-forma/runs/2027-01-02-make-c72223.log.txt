@@ -1,0 +1,47 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: src/forma.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: src/forma.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: The logic tests don't compile:
+test/test_logic.cpp:64:20: error: cannot deduce type of initializer list because std::initializer_list was not found; include <initializer_list>
+   64 |   for (float bad : {0.0f, -1.0f, NAN, inf}) {
+      |                    ^
+test/test_logic.cpp:133:18: error: cannot deduce type of initializer list because std::initializer_list was not found; include <initializer_list>
+  133 |   for (int bad : {0, -3, kSteps + 1, 255})
+      |                  ^
+test/test_logic.cpp:139:25: error: cannot deduce type of initializer list because std::initializer_list was not found; include <initializer_list>
+  139 |   for (uint32_t start : {1000u, 0xFFFFFF00u}) {  // the second wraps millis() mid-fade
+      |                         ^
+test/test_logic.cpp:169:24: error: cannot deduce type of initializer list because std::initializer_list was not found; include <initializer_list>
+  169 |     for (float limit : {3.0f, 5.0f, 9.0f}) {
+      |                        ^
+4 errors generated.
+
+TAI-17 failed: src/forma.cpp:12:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 2.28 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: PASS FORMA-A1 curve values, edges and bad input; cap arithmetic and bad settings
+FAIL FORMA-F1 one click is not one step
+FAIL FORMA-F2 did not save step 15 once
+PASS FORMA-F3 reaches the target at 500 ms, smoothly, also across a clock wrap
+FAIL FORMA-F4 valid settings give no light
+FAIL FORMA-F5 lamp was not on before the reset
+
+
+TAI-17 passed: Compiles for forma (esp32-c3-devkitm-1). It has never run on a board. RAM:   [          ]   4.3% (used 14068 bytes from 327680 bytes)
+Flash: [=         ]   8.2% (used 256788 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 8.35 seconds =========================
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: FORMA-A1, FORMA-F1, FORMA-F2, FORMA-F3, FORMA-F4, FORMA-F5.
+TAI-17 passed: Compiles for forma (esp32-c3-devkitm-1). It has never run on a board. RAM:   [          ]   4.3% (used 14068 bytes from 327680 bytes)
+Flash: [=         ]   8.2% (used 256788 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 8.13 seconds =========================

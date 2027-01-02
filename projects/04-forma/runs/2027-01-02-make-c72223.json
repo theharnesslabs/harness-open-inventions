@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-c72223",
+  "project_id": "04-forma",
+  "stage": "make",
+  "started_at": "2027-01-02T03:18:47Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/04-forma/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "Firmware draft for Forma (Deck concept) on the candidate XIAO ESP32C3. The logic tests pass on a computer and the firmware compiles for the esp32-c3-devkitm-1 target. It has never run on a board.\n\nBehavior:\n- Press for on and off. Turn to dim over 30 steps, one full turn of a 30-detent encoder. Turning does nothing while the light is off, and dimming stops at a low but lit step.\n- PWM is set to 5 kHz at 13 bits, with a perceptual brightness curve and a 100 ms glide for each click.\n- The light fades in over 500 ms and out over 250 ms.\n- Brightness is saved once, 2 s after the last turn. Unplugging sooner loses that change.\n- Every boot starts dark and needs a fresh press, including after a watchdog reset. A 3 s watchdog resets a hung loop.\n\nBefore the light will work: copy config.example.h to src/config.h and set STRIP_FULL_WATTS to your measured strip power. At the default of 0 the lamp stays dark, because the power cap can't be calculated. The cap aims for 4.5 W in total, leaving a 10% margin below 5 W. Lower POWER_LIMIT_WATTS if the heat test runs hot.\n\nEach default is written both in config.example.h and in src/forma.cpp, because the build can't include the example file. Keep the two in step.\n\nWiring notes are in src/board.h: a diode before the XIAO's 5V pin, 3V3 for the encoder, and a pull-down on the MOSFET signal.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: FORMA-A1, FORMA-F1, FORMA-F2, FORMA-F3, FORMA-F4, FORMA-F5."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for forma (esp32-c3-devkitm-1). It has never run on a board. RAM:   [          ]   4.3% (used 14068 bytes from 327680 bytes)\nFlash: [=         ]   8.2% (used 256788 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 8.13 seconds ========================="
+    },
+    {
+      "requirement_id": "FORMA-A2",
+      "result": "not_run",
+      "detail": "This is a CAD script check (tipping margin), not firmware."
+    },
+    {
+      "requirement_id": "FORMA-A3",
+      "result": "not_run",
+      "detail": "This is a CAD export check (hinge parts lying flat), not firmware."
+    },
+    {
+      "requirement_id": "FORMA-F1 on hardware",
+      "result": "not_run",
+      "detail": "Tests cover the frequency setting, step sizes and glide only. The real PWM frequency and visible flicker need a scope and a person. The MOSFET board has no chosen model, so whether it switches fully from 3.3 V and handles 5 kHz is unconfirmed."
+    },
+    {
+      "requirement_id": "FORMA-F2 on hardware",
+      "result": "not_run",
+      "detail": "When to save and how bad values are handled are tested. Writing to flash and surviving a real power cut are not."
+    },
+    {
+      "requirement_id": "FORMA-F3 on hardware",
+      "result": "not_run",
+      "detail": "The 500 ms fade is tested in simulated time only, not measured at the LED."
+    },
+    {
+      "requirement_id": "FORMA-F4 on hardware",
+      "result": "not_run",
+      "detail": "The cap is calculated from watts the owner enters, because there is no current sensor. It limits average power: during each PWM pulse a larger strip still draws its full current, which the USB-C input board, supply and wiring must handle. The 0.5 W electronics allowance is unconfirmed. Check the total with a USB meter."
+    },
+    {
+      "requirement_id": "FORMA-F5 on hardware",
+      "result": "not_run",
+      "detail": "The restart logic is tested, but no real watchdog reset has been triggered. The MOSFET signal pin's state during reset is unconfirmed, so a pull-down of about 10k is advised to prevent a flash."
+    },
+    {
+      "requirement_id": "Board and encoder match",
+      "result": "not_run",
+      "detail": "The parts list names no models. Pins are cited for the XIAO ESP32C3, and the knob default suits the Alps EC11E15244G1. Other parts need changes in src/board.h or src/config.h. The compile target is the ESP32-C3 DevKitM-1, not the XIAO itself."
+    },
+    {
+      "requirement_id": "FORMA-T1 to FORMA-T5",
+      "result": "not_run",
+      "detail": "These are physical tests for a person. The firmware has no temperature sensor, so it can't detect overheating."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/04-forma/firmware/config.example.h",
+      "sha256": "c43d8fa89958b3bf0380fb991e377e81269c4b378fc1fc2ec513805ffa704e69",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/firmware/src/board.h",
+      "sha256": "2208a3052022f4918d00f6e9d6c9a16e56a0cfc1af2c99e7da1ae0f2402f641f",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/firmware/src/forma.cpp",
+      "sha256": "6f510c82928e7b6359c34e2b783255df9f619bcc510cc5553f7e92f1c4e17664",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/firmware/src/forma.h",
+      "sha256": "b034e0f11b552ac6d79152fd25edd46ede786d6fcc1facad9c2e04298086a3eb",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/firmware/test/test_logic.cpp",
+      "sha256": "cb1dad972353da31382a2a867be6336ddabf952c3db02ee5c389d2da90fc5f59",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/04-forma/firmware/platformio.ini",
+      "sha256": "53cc632f8556c4949231f9f2eb5028cc228fb18f5d799fe099bd58ace7409d96",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0.643,
+  "is_example": false,
+  "duration_seconds": 193.0
+}

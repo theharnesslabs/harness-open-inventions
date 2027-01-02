@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-kit-cc0001",
+  "project_id": "06-atlas",
+  "stage": "kit",
+  "started_at": "2027-01-02T01:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/06-atlas/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Match the wiring plan to the finished program",
+      "reason": "Tinker drew the wiring before it wrote the program, and chose other pins. The program's own pins from board.h are copied here. The notes that said no program was written are corrected. Nothing was wired or tested.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "Every wire named in a build step exists in the wiring plan, and only bus wires share a pin."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/06-atlas/guide/kit.json",
+      "sha256": "df2d80c43782402f7f4ba80d7148e46d4228b305065b0834580a92f223eea599",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/guide/PRESS_RELEASE.md",
+      "sha256": "80fc7783c719c5aa4eacf548031c5a9fbd214063c8ab818517552ea9723269a9",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

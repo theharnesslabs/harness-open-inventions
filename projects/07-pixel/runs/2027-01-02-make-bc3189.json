@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-bc3189",
+  "project_id": "07-pixel",
+  "stage": "make",
+  "started_at": "2027-01-02T03:29:49Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/07-pixel/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "This is a firmware draft for Concept 3, Game Masks. It compiles for the ESP32-S3 and its logic tests pass on a computer. It has never run on a board.\n\n**How it behaves**\n- Two hidden switches behind the faceplate are read once at power-on. They open the start screen for runner, puzzle or maze; with no mask fitted, the menu opens. The start screen names the game and B opens the full menu, so a bad peg can't trap you.\n- Shoulder buttons change the volume everywhere. Start pauses and shows the frame-time report. Select saves and returns to the menu.\n\n**Files**\n- `src/engine.h`: button debouncing, partial screen updates, sound, saves, battery rules and the game API.\n- `src/games.h`: three original games and the license list.\n- `src/console.h`: start screen, menu, pause and safe-save behavior.\n- `src/board.h`: every pin. All GPIO choices are UNCONFIRMED.\n- `src/handheld.cpp`: the thin Arduino side.\n- `test/test_logic.cpp`: a desktop simulator without a window. A bot plays three simulated minutes of each game through the real button and screen-update code.\n\n**Saves and safety**\n- Each save alternates between two checked slots in internal flash, and on microSD if a card was present at power-on. Tests cut a write at every byte and the last good save survives.\n- Battery sensing is off until you fit and measure a voltage divider. Without it, progress is still saved at level ends, on a crash, on pause and on return to the menu.\n- The backlight isn't driven by a GPIO, because its current is unknown.\n- There is no network code.\n\n**Before you wire it**\nCompare every line in `src/board.h` with your own board's pinout. Check battery polarity with a meter before connecting, and never charge unattended during testing.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: PIXEL-F1, PIXEL-F2, PIXEL-F3, PIXEL-F4, PIXEL-A2, PIXEL-A1, PIXEL-F5, PIXEL-A3, PIXEL-F6."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for handheld (esp32-s3-devkitc-1). It has never run on a board. RAM:   [======    ]  56.4% (used 184952 bytes from 327680 bytes)\nFlash: [=         ]  13.2% (used 416025 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 21.54 seconds ========================="
+    },
+    {
+      "requirement_id": "PIXEL-F1",
+      "result": "not_run",
+      "detail": "Debouncing is tested and the scan task is set to 200 Hz, but the real rate hasn't been measured. The device prints scans per second on the serial port."
+    },
+    {
+      "requirement_id": "PIXEL-F2",
+      "result": "not_run",
+      "detail": "30 fps is shown only in a model that assumes a 40 MHz LCD bus and estimated drawing costs. The bus speed is unconfirmed for this LCD. A save to flash or microSD can also make a frame late, and the model leaves that out."
+    },
+    {
+      "requirement_id": "PIXEL-F5",
+      "result": "not_run",
+      "detail": "The low-battery logic is tested, but BATTERY_ADC is -1, so the device can't see a low battery yet. It needs a measured divider on an analog pin. The 3.5 V and 3.3 V limits are proposals to check against the chosen cell and charger."
+    },
+    {
+      "requirement_id": "PIXEL-F6",
+      "result": "not_run",
+      "detail": "The code contains only the three built-in games, but the test checks the asset list, not every file or link in the repository."
+    },
+    {
+      "requirement_id": "PIXEL-A1",
+      "result": "not_run",
+      "detail": "The games run in the simulator without a window, as part of the logic tests. There is no playable desktop window, and the CI workflow file is outside the files I may write. CI needs to run the command at the top of test/test_logic.cpp."
+    },
+    {
+      "requirement_id": "PIXEL-A2",
+      "result": "not_run",
+      "detail": "The simulator checks a modeled budget. The on-device report compiles and appears on the pause screen and serial port, but it hasn't been seen on hardware."
+    },
+    {
+      "requirement_id": "PIXEL-A3",
+      "result": "not_run",
+      "detail": "The check covers the font and the three games, which are all drawn by code. New assets must be added to the list by hand. The owner must confirm CC0-1.0, which I chose as a proposal."
+    },
+    {
+      "requirement_id": "Confirmed pin table",
+      "result": "not_run",
+      "detail": "No vendor page was available for the ESP32-S3 board, amplifier, card reader or charger, so every GPIO is UNCONFIRMED. The LCD page also describes the DC signal the opposite way from ILI9341 drivers, so check that first if the screen stays blank."
+    },
+    {
+      "requirement_id": "Adjustable brightness",
+      "result": "not_run",
+      "detail": "The LCD LED pin's current is unknown, so LCD_LED is -1 and the backlight is wired always bright. PIXEL-T3 asks for medium brightness, which needs a confirmed driver, dimming code and a free GPIO."
+    },
+    {
+      "requirement_id": "PIXEL-T1 to PIXEL-T6",
+      "result": "not_run",
+      "detail": "HUMAN REQUIRED. Frame rate, button delay, battery life, charging heat, faceplate swap and button life need a built console and a person."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/07-pixel/firmware/config.example.h",
+      "sha256": "6f41b77951f21906c030f69ba9a5bd30ed39f97bc9c25e60686e8d5442018ef8",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/src/board.h",
+      "sha256": "311235e8906d77232f5f52e948e3a25c90372a2f7098c5295ee74ad143f3e3f2",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/src/console.h",
+      "sha256": "cb43de21a2627439748bcdc3fb8c87f430b4c59f5575090cd1aaca854b57aaba",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/src/engine.h",
+      "sha256": "e0430e4974c818617e1cfd00e6f4abd7e0c99a1c46d2b03075962eb019e67972",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/src/games.h",
+      "sha256": "2078cae9321cb7e7ed2671f69595ea058a8af12f4752eac1b32c4eaa4c9e6127",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/src/handheld.cpp",
+      "sha256": "1ab97c4443126b56355ad6a654557a1c717a3c781197def8d2cf596c2cfebe92",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/test/test_logic.cpp",
+      "sha256": "5c8a6da4c7ebce12fb90defe37af07fcd37a1cb35a373c87d05128de120f0455",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/07-pixel/firmware/platformio.ini",
+      "sha256": "bc8cb889547b405cf214de1ba3788f0378f2434a5ad11f2b8c405b66922ba3ce",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.7165,
+  "is_example": false,
+  "duration_seconds": 557.3
+}

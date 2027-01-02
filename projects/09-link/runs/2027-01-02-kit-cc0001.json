@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-kit-cc0001",
+  "project_id": "09-link",
+  "stage": "kit",
+  "started_at": "2027-01-02T01:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/09-link/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Say that the program now exists",
+      "reason": "The notes that said no program was written are corrected. Nothing was wired or tested.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "Every wire named in a build step exists in the wiring plan, and only bus wires share a pin."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/09-link/guide/kit.json",
+      "sha256": "ef17db0fff8f1b4989394820ceff46ad0009082cb549028ab32c8d6cb5cf9566",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    },
+    {
+      "path": "projects/09-link/guide/PRESS_RELEASE.md",
+      "sha256": "3211a66b77e9e3df9a6624f7f9de74cbe89404aedefbd72c7bc51f210e4d6db9",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

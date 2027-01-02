@@ -25,7 +25,7 @@
     "faq": [
       {
         "q": "Do I really not need to write code?",
-        "a": "Not to make a rule. You do load a program onto the brain once, and that program still has to be written. The first version is planned to learn one \"when\" and one \"then\" at a time."
+        "a": "Not to make a rule. You do load a program onto the brain once, and that program has never run on a board. The first version is planned to learn one \"when\" and one \"then\" at a time."
       },
       {
         "q": "Aren't small magnets dangerous?",
@@ -708,7 +708,7 @@
     ],
     "cautions": [
       "Swallowed magnets can be fatal. Keep loose magnets and any cracked block away from children. Not for young children.",
-      "The wiring hasn't been checked against a program, because none is written yet. Pin names, and the reported IO41 and IO40 on the brain's port, need checking against the vendor pin table.",
+      "The program uses the same I2C pins. Its lights stay off until you confirm the light board's data pin in board.h. Pin names, and the reported IO41 and IO40 on the brain's port, need checking against the vendor pin table.",
       "The light and button boards are not chosen. Each must fit within 25.6 x 25.3 mm, run on 3.3 V I2C and have two JST-SH ports. The button must sit at the centre of its board.",
       "Measure every board, plug and magnet before printing. Connector positions, cable lengths and bend space are unconfirmed.",
       "Every board needs its own I2C address. The knob board defaults to 0x36 and can be set from 0x36 to 0x3D. Confirm the others, and the combined pull-ups, from the vendor pages.",
@@ -1351,7 +1351,7 @@
       },
       {
         "title": "Power it on",
-        "detail": "Plug USB-C into the brain's front door through the limiter. Check that all four addresses still appear. Once the Link program exists, try the first rule: flip, press the button, set the light with the knob, and flip again.",
+        "detail": "Plug USB-C into the brain's front door through the limiter. Check that all four addresses still appear. With the Link program loaded, try the first rule: flip, press the button, set the light with the knob, and flip again.",
         "caution": "Don't hold the paddle while plugging in, because it presses the brain's boot button. Unplug before changing any cable. Stop using any block that cracks.",
         "action": "test",
         "components": [

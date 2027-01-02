@@ -1,0 +1,33 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: src/rover.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: src/rover.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ATLAS-A2, ATLAS-F1, ATLAS-F2, ATLAS-F3, ATLAS-A3, ATLAS-F4, ATLAS-F5, ATLAS-F6, ATLAS-A1, ATLAS-F7.
+TAI-17 failed: src/rover.cpp:27:23: error: 'WHEEL_DIAMETER_MM' was not declared in this scope
+src/rover.cpp:28:20: error: 'TRACK_WIDTH_MM' was not declared in this scope
+src/rover.cpp:29:25: error: 'COUNTS_PER_WHEEL_REV' was not declared in this scope
+src/rover.cpp:30:17: error: 'CRUISE_MM_S' was not declared in this scope
+src/rover.cpp:31:22: error: 'SENSOR_HEIGHT_MM' was not declared in this scope
+src/rover.cpp:32:19: error: 'GRID_FLIP_COLUMNS' was not declared in this scope
+src/rover.cpp:33:16: error: 'GRID_FLIP_ROWS' was not declared in this scope
+src/rover.cpp:92:42: error: 'EDGE_FLOOR_MIN' was not declared in this scope
+src/rover.cpp:92:58: error: 'EDGE_FLOOR_MAX' was not declared in this scope
+========================== [FAILED] Took 3.67 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ATLAS-A2, ATLAS-F1, ATLAS-F2, ATLAS-F3, ATLAS-A3, ATLAS-F4, ATLAS-F5, ATLAS-F6, ATLAS-A1, ATLAS-F7.
+TAI-17 failed: src/rover.cpp:14:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 3.69 seconds ==========================
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ATLAS-A2, ATLAS-F1, ATLAS-F2, ATLAS-F3, ATLAS-A3, ATLAS-F4, ATLAS-F5, ATLAS-F6, ATLAS-A1, ATLAS-F7.
+TAI-17 passed: Compiles for rover (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   6.4% (used 20808 bytes from 327680 bytes)
+Flash: [=         ]  13.1% (used 412649 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 18.73 seconds =========================

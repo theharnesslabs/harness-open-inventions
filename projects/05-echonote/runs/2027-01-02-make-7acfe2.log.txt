@@ -1,0 +1,49 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: src/echonote.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: src/echonote.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6.
+TAI-17 failed: <build>/pio/core/packages/framework-arduinoespressif32/libraries/SD_MMC/src/SD_MMC.h:21:10: fatal error: FS.h: No such file or directory
+========================== [FAILED] Took 3.00 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6.
+TAI-17 failed: src/echonote.cpp:189:54: error: 'MIC_GAIN' was not declared in this scope
+src/echonote.cpp:257:57: error: 'ENCRYPT_NOTES' was not declared in this scope
+src/echonote.cpp:290:42: error: 'MAX_NOTE_MINUTES' was not declared in this scope
+src/echonote.cpp:309:70: error: 'ENCRYPT_NOTES' was not declared in this scope
+src/echonote.cpp:368:16: error: 'WIFI_SSID' was not declared in this scope
+src/echonote.cpp:368:27: error: 'WIFI_PASSWORD' was not declared in this scope
+src/echonote.cpp:387:19: error: 'SERVER_CA' was not declared in this scope
+src/echonote.cpp:389:41: error: 'SERVER_URL' was not declared in this scope
+src/echonote.cpp:391:46: error: expected ')' before 'SERVER_TOKEN'
+src/echonote.cpp:411:45: error: 'BATTERY_DIVIDER_X100' was not declared in this scope
+src/echonote.cpp:451:25: error: 'WIFI_SSID' was not declared in this scope
+src/echonote.cpp:451:36: error: 'SERVER_URL' was not declared in this scope
+src/echonote.cpp:451:48: error: 'SERVER_CA' was not declared in this scope
+========================== [FAILED] Took 3.10 seconds ==========================
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6.
+TAI-17 failed: src/echonote.cpp:31:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 2.99 seconds ==========================
+
+Check 5:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6.
+TAI-17 failed: <build>/pio/core/packages/framework-arduinoespressif32/libraries/SD_MMC/src/SD_MMC.h:21:10: fatal error: FS.h: No such file or directory
+========================= [FAILED] Took 29.41 seconds =========================
+
+Check 6:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: ECHONOTE-A1, ECHONOTE-F3, ECHONOTE-A3, ECHONOTE-F2, ECHONOTE-F1, ECHONOTE-F4, ECHONOTE-A2, ECHONOTE-F5, ECHONOTE-F7, ECHONOTE-F6.
+TAI-17 passed: Compiles for echonote (esp32-s3-devkitc-1). It has never run on a board. RAM:   [==        ]  16.6% (used 54512 bytes from 327680 bytes)
+Flash: [===       ]  33.0% (used 1037237 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 50.62 seconds =========================

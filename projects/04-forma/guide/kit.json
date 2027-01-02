@@ -33,7 +33,7 @@
       },
       {
         "q": "What isn't known yet?",
-        "a": "Nobody has built Forma. We don't know how the joints wear, how much the arms sag or how warm the head gets, and the firmware still has to be written. Several bought parts also need measuring before you print."
+        "a": "Nobody has built Forma. We don't know how the joints wear, how much the arms sag or how warm the head gets, and the firmware has never run on a board. Several bought parts also need measuring before you print."
       }
     ],
     "film": {
@@ -521,10 +521,10 @@
         "note": null
       },
       {
-        "from": "mcu.D10",
+        "from": "mcu.D1",
         "to": "mosfet.SIG",
         "signal": "PWM",
-        "note": "GPIO10, above 1 kHz"
+        "note": "GPIO3, above 1 kHz"
       },
       {
         "from": "mcu.GND",
@@ -534,15 +534,15 @@
       },
       {
         "from": "encoder.A",
-        "to": "mcu.D4",
+        "to": "mcu.D2",
         "signal": "Encoder A",
-        "note": "GPIO6, internal pull-up"
+        "note": "GPIO4, internal pull-up"
       },
       {
         "from": "encoder.B",
-        "to": "mcu.D5",
+        "to": "mcu.D3",
         "signal": "Encoder B",
-        "note": "GPIO7, internal pull-up"
+        "note": "GPIO5, internal pull-up"
       },
       {
         "from": "encoder.C",
@@ -552,9 +552,9 @@
       },
       {
         "from": "encoder.D",
-        "to": "mcu.D3",
+        "to": "mcu.D4",
         "signal": "Switch",
-        "note": "GPIO5, internal pull-up"
+        "note": "GPIO6, internal pull-up"
       },
       {
         "from": "encoder.E",
@@ -576,7 +576,7 @@
       }
     ],
     "cautions": [
-      "The wiring has not been checked against a program. The firmware and its pin file are not written yet.",
+      "The wiring uses the same pins as the program's board.h. Its computer tests pass and it compiles, but it has never run on a board.",
       "The MOSFET, USB-C and LED strip pin names are generic. Match them to the labels on the parts you buy.",
       "Choose a MOSFET board that switches fully from a 3.3 V signal and works above 1 kHz. Check that it holds the light off while the ESP32 restarts; if not, add a pull-down resistor at its input.",
       "Choose a USB-C board that requests 5 V correctly from a C-to-C cable.",
@@ -1014,7 +1014,7 @@
       {
         "title": "Load the firmware",
         "detail": "Connect the XIAO to your computer by its own USB-C socket and load the Forma firmware. Do this while the board is still loose.",
-        "caution": "The firmware has not been written yet. It must cap the whole lamp at 5 W and start with the light off after a watchdog reset.",
+        "caution": "The firmware has never run on a board. It must cap the whole lamp at 5 W and start with the light off after a watchdog reset.",
         "action": "flash",
         "components": [
           "mcu"
@@ -1066,12 +1066,12 @@
           "usb.5V->diode.A",
           "diode.K->mcu.5V",
           "usb.GND->mcu.GND",
-          "mcu.D10->mosfet.SIG",
+          "mcu.D1->mosfet.SIG",
           "mcu.GND->mosfet.SIG_GND",
-          "encoder.A->mcu.D4",
-          "encoder.B->mcu.D5",
+          "encoder.A->mcu.D2",
+          "encoder.B->mcu.D3",
           "encoder.C->mcu.GND",
-          "encoder.D->mcu.D3",
+          "encoder.D->mcu.D4",
           "encoder.E->mcu.GND"
         ],
         "printed": []

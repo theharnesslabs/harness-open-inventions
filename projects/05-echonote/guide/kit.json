@@ -25,7 +25,7 @@
     "faq": [
       {
         "q": "What isn't known yet?",
-        "a": "Nobody has built one. Sound quality, battery life, charging, heat and fit are all untested, and the firmware isn't written. Many sizes are placeholders, and with them the body is longer and thicker than the original goal, so measure your parts before printing."
+        "a": "Nobody has built one. Sound quality, battery life, charging, heat and fit are all untested, and the firmware has never run on a board. Many sizes are placeholders, and with them the body is longer and thicker than the original goal, so measure your parts before printing."
       },
       {
         "q": "Where do my recordings go?",
@@ -385,7 +385,7 @@
       }
     ],
     "cautions": [
-      "The firmware and board.h aren't written yet, so this wiring hasn't been checked against a program. IO1 and IO2 are free in the vendor's pin table, but confirm that the table fits your V1 or V2 board.",
+      "The wiring uses the same pins as the program's board.h. Recording may fail until you confirm the audio power pin there. IO1 and IO2 are free in the vendor's pin table, but confirm that the table fits your V1 or V2 board.",
       "The header's pin order, including ground and power, wasn't found. Read the vendor schematic before connecting any wire. The card's chip-select pin and the PWR button's pin are also unconfirmed.",
       "Lithium batteries can catch fire if crushed, punctured, overheated or wired backwards. Use a ready-made one with built-in protection, and check plus and minus with a meter against the board's markings before plugging it in.",
       "Get everything working on USB power with the battery left out. Watch the first charge, and stop if the battery gets hot or swells.",
@@ -747,7 +747,7 @@
       },
       {
         "title": "Test on USB power",
-        "detail": "Connect USB-C with the battery left out. EchoNote's firmware isn't written yet, so start with a vendor example for your board revision to check the screen and sound. Once the firmware is ready, load it, then check that the light comes on with the switch and a note saves to the card.",
+        "detail": "Connect USB-C with the battery left out. EchoNote's firmware has never run on a board, so start with a vendor example for your board revision to check the screen and sound. Then load EchoNote's firmware and check that the light comes on with the switch and a note saves to the card.",
         "caution": "V1 and V2 examples aren't interchangeable. Unplug at once if anything gets hot. Don't go on until everything works.",
         "action": "test",
         "components": [

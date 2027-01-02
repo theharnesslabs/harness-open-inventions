@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-8f2388",
+  "project_id": "09-link",
+  "stage": "make",
+  "started_at": "2027-01-02T03:30:26Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/09-link/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "This is a firmware draft for Link's brain. The logic tests pass on a simulated bus and it compiles for the ESP32-S3, but it has never run on a board.\n\n**Do this first:** set `LIGHT_DATA` in `src/board.h`. It's -1, so lights are found but never lit, and teaching won't start. My lead is pin 15, from memory. Check the PID 5766 guide, because driving the wrong output could damage the light board.\n\n**What it does**\n- **Blocks:** it scans every second, names blocks from the registry in `src/link.h`, and handles adding and removing them without a restart.\n- **Problem blocks:** unknown blocks are shown by address and ignored. Clashes come with a fix and a free address.\n- **Teaching:**\n  1. Flip the paddle.\n  2. Tap or hold a button, or warm or cool the sensor.\n  3. Turn the knob until the light looks right.\n  4. Watch the replay, then flip again to save. Saving with the light at 0 forgets that rule.\n- **Rules:** up to 8 are saved as JSON. A tap switches the light on or off; hold, above and below light it only while true. If the input block is unplugged, its light goes off.\n- **Light limit:** all lights share an estimated 150 mA budget.\n- **Serial commands:** `list`, `count`, `rules`, `load`, `clear` and `registry`.\n\n**Choices to review**\n- The button code is for the NeoKey 1x4. Its listed length is 76.5 mm, so it won't fit a 40 mm block. Use a two-wide block or pick another board.\n- The sensor code is for an MCP9808 temperature board, which isn't in the researched parts. The VL53L4CD distance board is recognized but not read.\n- Don't hold the paddle while plugging in USB, because that button also picks the boot mode.\n\nTo change settings, copy `config.example.h` to `src/config.h`.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: LINK-F1, LINK-F2, LINK-F3, LINK-F4, LINK-F5, LINK-A1, LINK-A2."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for link (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   7.2% (used 23520 bytes from 327680 bytes)\nFlash: [=         ]  10.2% (used 322345 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 6.90 seconds ========================="
+    },
+    {
+      "requirement_id": "LINK-A3",
+      "result": "not_run",
+      "detail": "Magnet cover is a CAD check. Firmware can't show it."
+    },
+    {
+      "requirement_id": "LINK-F4: matching blocks on one address",
+      "result": "not_run",
+      "detail": "Two identical boards give the same answer, so a scan can't tell them apart. The owner types 'count' with the number of blocks they have, and the brain explains the fix if fewer answer. Clashes between different types are detected in simulation only."
+    },
+    {
+      "requirement_id": "LINK-F3: working light on hardware",
+      "result": "not_run",
+      "detail": "The light board's data pin has no cited source, so LIGHT_DATA is -1. Lights and teaching are off until someone confirms it. The tests use a simulated pin 15."
+    },
+    {
+      "requirement_id": "LINK-A1: separate schema file",
+      "result": "not_run",
+      "detail": "The schema rules are code (checkRegistry) and are tested. A standalone JSON Schema file for outside makers is outside the files I may write. The 'registry' command prints the registry as JSON."
+    },
+    {
+      "requirement_id": "Confirmed pins, addresses and block IDs",
+      "result": "not_run",
+      "detail": "Only the paddle pin and knob addresses have cited pages. The I2C pins, other addresses, button key pins, all ID values and the chip commands came from search excerpts or memory. Check them against vendor guides and the real boards."
+    },
+    {
+      "requirement_id": "Distance sensor readings",
+      "result": "not_run",
+      "detail": "The VL53L4CD needs a setup sequence I have no cited source for, and no allowed library supports it. It's listed as found and never used in a rule."
+    },
+    {
+      "requirement_id": "500 mA chain limit and LINK-T4",
+      "result": "not_run",
+      "detail": "The firmware can't measure current or cut power. Its light budget uses an unmeasured estimate, so the USB current limiter is still required."
+    },
+    {
+      "requirement_id": "Light off during a clash",
+      "result": "not_run",
+      "detail": "Nothing is sent to clashing blocks, so a light that was already on stays at its last level until the clash is fixed or it's unplugged."
+    },
+    {
+      "requirement_id": "LINK-T3 and the other physical tests",
+      "result": "not_run",
+      "detail": "These need a person and real blocks. Recognition took about 1 s in simulated time, which doesn't include real bus delays."
+    },
+    {
+      "requirement_id": "One-command flashing",
+      "result": "not_run",
+      "detail": "The build and flashing files are outside the files I may write. The build needs ARDUINO_USB_CDC_ON_BOOT=1 for serial over the brain's USB-C port."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/09-link/firmware/config.example.h",
+      "sha256": "dd434966eaff7d50fa77c3c0e892f7a3198e080629313570b36f35d5ff914018",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/firmware/src/board.h",
+      "sha256": "7ad13c67d81961e841681094aa48d0f486ea2199dbeabfaccacf6597f775a1bb",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/firmware/src/link.cpp",
+      "sha256": "c3e3621053a8d15e96a40132680c20014b3d9b6a98acd820e82e5712c2c2415a",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/firmware/src/link.h",
+      "sha256": "d3dd1225ad3b2390bad7a70afa063e07bc9243f9fad0633d9f5c3b9e60d645c3",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/firmware/test/test_logic.cpp",
+      "sha256": "c786dcecc26ed5b0206779c831d922b9cfba8a7cce67fbaf8eac82fad3b53fff",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/09-link/firmware/platformio.ini",
+      "sha256": "f4a3e876c4e57c427cfc6db576e64b79f4e4d8db5859124d62080bdba2870d3e",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.6299,
+  "is_example": false,
+  "duration_seconds": 485.8
+}

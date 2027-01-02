@@ -30,7 +30,7 @@ Link is for makers who are happy to print, solder a little and assemble it thems
 
 ## Fair questions
 
-**Do I really not need to write code?** Not to make a rule. You do load a program onto the brain once, and that program still has to be written. The first version is planned to learn one "when" and one "then" at a time.
+**Do I really not need to write code?** Not to make a rule. You do load a program onto the brain once, and that program has never run on a board. The first version is planned to learn one "when" and one "then" at a time.
 
 **Aren't small magnets dangerous?** Yes. Swallowed magnets can be fatal. The design seals each one inside the plastic, behind a cover of at least 0.8 mm, but that seal hasn't been drop tested. Keep loose magnets and cracked blocks away from children.
 

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-kit-cc0001",
+  "project_id": "07-pixel",
+  "stage": "kit",
+  "started_at": "2027-01-02T01:00:00Z",
+  "outcome": "accepted",
+  "tinker_version": "none: written by claude-code",
+  "model": "none",
+  "brief_file": "projects/07-pixel/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Match the wiring plan to the finished program",
+      "reason": "Tinker drew the wiring before it wrote the program, and chose other pins. The program's own pins from board.h are copied here. The notes that said no program was written are corrected. Nothing was wired or tested.",
+      "decided_by": "claude-code"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-16",
+      "result": "passed",
+      "detail": "Every wire named in a build step exists in the wiring plan, and only bus wires share a pin."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/07-pixel/guide/kit.json",
+      "sha256": "2d35dc994fa9d550098dbd1012af12cbaa4dfe0c1dd321f83305e870f79b4b14",
+      "made_by": [
+        "tinker-ai",
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 0,
+  "is_example": false,
+  "duration_seconds": 60
+}

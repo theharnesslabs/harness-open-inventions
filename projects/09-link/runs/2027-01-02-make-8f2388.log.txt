@@ -1,0 +1,11 @@
+Check 1:
+FW-3 failed: BUTTON_LAST: say where it comes from, with a cited page or UNCONFIRMED
+FW-4 failed: test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: LINK-F1, LINK-F2, LINK-F3, LINK-F4, LINK-F5, LINK-A1, LINK-A2.
+TAI-17 passed: Compiles for link (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   7.2% (used 23520 bytes from 327680 bytes)
+Flash: [=         ]  10.2% (used 322345 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 6.90 seconds =========================

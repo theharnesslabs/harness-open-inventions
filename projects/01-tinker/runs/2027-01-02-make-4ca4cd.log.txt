@@ -1,0 +1,78 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: src/pet.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: src/pet.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2.
+TAI-17 failed: src/pet.cpp:112:56: error: 'NAME_TEXT' was not declared in this scope
+src/pet.cpp:187:35: error: 'SPEAKER_VOLUME' was not declared in this scope
+src/pet.cpp:229:24: error: 'SERVER_URL' was not declared in this scope
+src/pet.cpp:229:61: error: 'SERVER_CA' was not declared in this scope
+src/pet.cpp:280:24: error: 'SCREEN_BRIGHTNESS' was not declared in this scope
+src/pet.cpp:284:12: error: 'WIFI_SSID' was not declared in this scope
+src/pet.cpp:284:44: error: 'SERVER_URL' was not declared in this scope
+src/pet.cpp:284:56: error: 'SERVER_CA' was not declared in this scope
+src/pet.cpp:292:27: error: 'WIFI_PASSWORD' was not declared in this scope
+========================== [FAILED] Took 3.62 seconds ==========================
+src/pet.cpp:112:56: error: 'NAME_TEXT' was not declared in this scope
+src/pet.cpp:187:35: error: 'SPEAKER_VOLUME' was not declared in this scope
+src/pet.cpp:229:24: error: 'SERVER_URL' was not declared in this scope
+src/pet.cpp:229:61: error: 'SERVER_CA' was not declared in this scope
+src/pet.cpp:280:24: error: 'SCREEN_BRIGHTNESS' was not declared in this scope
+src/pet.cpp:284:12: error: 'WIFI_SSID' was not declared in this scope
+src/pet.cpp:284:44: error: 'SERVER_URL' was not declared in this scope
+src/pet.cpp:284:56: error: 'SERVER_CA' was not declared in this scope
+src/pet.cpp:292:27: error: 'WIFI_PASSWORD' was not declared in this scope
+========================== [FAILED] Took 3.02 seconds ==========================
+pet_v1         FAILED    00:00:03.621
+pet_v2         FAILED    00:00:03.017
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2.
+TAI-17 failed: src/pet.cpp:22:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 2.95 seconds ==========================
+src/pet.cpp:22:10: fatal error: config.example.h: No such file or directory
+========================== [FAILED] Took 2.80 seconds ==========================
+pet_v1         FAILED    00:00:02.953
+pet_v2         FAILED    00:00:02.802
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2.
+TAI-17 passed: Compiles for pet_v1 (esp32-s3-devkitc-1), pet_v2 (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)
+Flash: [=         ]  13.6% (used 427877 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 24.42 seconds =========================
+RAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)
+Flash: [=         ]  13.6% (used 427497 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 26.57 seconds =========================
+pet_v1         SUCCESS   00:00:24.415
+pet_v2         SUCCESS   00:00:26.573
+
+Check 5:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2.
+TAI-17 passed: Compiles for pet_v1 (esp32-s3-devkitc-1), pet_v2 (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]  14.3% (used 47004 bytes from 327680 bytes)
+Flash: [===       ]  30.9% (used 971821 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 27.86 seconds =========================
+RAM:   [=         ]  14.3% (used 47004 bytes from 327680 bytes)
+Flash: [===       ]  30.9% (used 971437 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 33.02 seconds =========================
+pet_v1         SUCCESS   00:00:27.865
+pet_v2         SUCCESS   00:00:33.020
+
+Check 6:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2.
+TAI-17 passed: Compiles for pet_v1 (esp32-s3-devkitc-1), pet_v2 (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)
+Flash: [=         ]  13.6% (used 427877 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 24.62 seconds =========================
+RAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)
+Flash: [=         ]  13.6% (used 427497 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 41.20 seconds =========================
+pet_v1         SUCCESS   00:00:24.620
+pet_v2         SUCCESS   00:00:41.202

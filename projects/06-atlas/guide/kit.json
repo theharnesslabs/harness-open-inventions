@@ -33,7 +33,7 @@
       },
       {
         "q": "What isn't known yet?",
-        "a": "Nobody has built it, and the firmware isn't written. Part fit, stopping distance, battery life and how well the eye reads across a room all still need testing."
+        "a": "Nobody has built it, and the firmware has never run on a board. Part fit, stopping distance, battery life and how well the eye reads across a room all still need testing."
       }
     ],
     "film": {
@@ -693,43 +693,43 @@
         "note": "Logic ground"
       },
       {
-        "from": "mcu.GPIO10",
+        "from": "mcu.GPIO4",
         "to": "driver.PWMA",
         "signal": "PWM",
         "note": "Left speed"
       },
       {
-        "from": "mcu.GPIO11",
+        "from": "mcu.GPIO5",
         "to": "driver.AIN1",
         "signal": "Direction",
         "note": null
       },
       {
-        "from": "mcu.GPIO12",
+        "from": "mcu.GPIO6",
         "to": "driver.AIN2",
         "signal": "Direction",
         "note": null
       },
       {
-        "from": "mcu.GPIO13",
+        "from": "mcu.GPIO7",
         "to": "driver.PWMB",
         "signal": "PWM",
         "note": "Right speed"
       },
       {
-        "from": "mcu.GPIO14",
+        "from": "mcu.GPIO15",
         "to": "driver.BIN1",
         "signal": "Direction",
         "note": null
       },
       {
-        "from": "mcu.GPIO21",
+        "from": "mcu.GPIO16",
         "to": "driver.BIN2",
         "signal": "Direction",
         "note": null
       },
       {
-        "from": "mcu.GPIO47",
+        "from": "mcu.GPIO17",
         "to": "driver.STBY",
         "signal": "Motor enable",
         "note": "High enables the driver"
@@ -772,13 +772,13 @@
       },
       {
         "from": "motor_l.ENC_A",
-        "to": "mcu.GPIO15",
+        "to": "mcu.GPIO10",
         "signal": "Encoder A",
         "note": null
       },
       {
         "from": "motor_l.ENC_B",
-        "to": "mcu.GPIO16",
+        "to": "mcu.GPIO11",
         "signal": "Encoder B",
         "note": null
       },
@@ -796,13 +796,13 @@
       },
       {
         "from": "motor_r.ENC_A",
-        "to": "mcu.GPIO17",
+        "to": "mcu.GPIO12",
         "signal": "Encoder A",
         "note": null
       },
       {
         "from": "motor_r.ENC_B",
-        "to": "mcu.GPIO18",
+        "to": "mcu.GPIO13",
         "signal": "Encoder B",
         "note": null
       },
@@ -844,7 +844,7 @@
       },
       {
         "from": "edge_l.OUT",
-        "to": "mcu.GPIO4",
+        "to": "mcu.GPIO1",
         "signal": "Analog",
         "note": "Must stay at or below 3.3 V"
       },
@@ -862,7 +862,7 @@
       },
       {
         "from": "edge_r.OUT",
-        "to": "mcu.GPIO5",
+        "to": "mcu.GPIO2",
         "signal": "Analog",
         "note": "Must stay at or below 3.3 V"
       },
@@ -915,7 +915,7 @@
         "note": "Shared bus"
       },
       {
-        "from": "mcu.GPIO6",
+        "from": "mcu.GPIO14",
         "to": "buzzer.POS",
         "signal": "PWM tone",
         "note": "Passive piezo only"
@@ -927,7 +927,7 @@
         "note": null
       },
       {
-        "from": "mcu.GPIO7",
+        "from": "mcu.GPIO18",
         "to": "start_button.1",
         "signal": "Start",
         "note": "Use the internal pull-up; pressed is low"
@@ -940,7 +940,7 @@
       }
     ],
     "cautions": [
-      "No firmware exists yet, so this wiring hasn't been checked against a program.",
+      "The wiring follows the pins the program suggests. In board.h the motors, encoders, edge sensors and buzzer start switched off (-1). Set each pin there only after checking that part.",
       "Nobody has built this. Except for the depth sensor outline, every part size is assumed: measure your parts before printing.",
       "Never power the controller from USB and the regulator together. Turn the switch off and separate the regulator's 5V plug before connecting USB.",
       "Use NiMH AA cells only. Remove them to charge in a charger made for NiMH cells. Do not fit lithium cells.",
@@ -1554,25 +1554,25 @@
         "wires": [
           "mcu.3V3->driver.VCC",
           "mcu.G->driver.GND",
-          "mcu.GPIO10->driver.PWMA",
-          "mcu.GPIO11->driver.AIN1",
-          "mcu.GPIO12->driver.AIN2",
-          "mcu.GPIO13->driver.PWMB",
-          "mcu.GPIO14->driver.BIN1",
-          "mcu.GPIO21->driver.BIN2",
-          "mcu.GPIO47->driver.STBY",
+          "mcu.GPIO4->driver.PWMA",
+          "mcu.GPIO5->driver.AIN1",
+          "mcu.GPIO6->driver.AIN2",
+          "mcu.GPIO7->driver.PWMB",
+          "mcu.GPIO15->driver.BIN1",
+          "mcu.GPIO16->driver.BIN2",
+          "mcu.GPIO17->driver.STBY",
           "driver.AO1->motor_l.M1",
           "driver.AO2->motor_l.M2",
           "driver.BO1->motor_r.M1",
           "driver.BO2->motor_r.M2",
           "mcu.3V3->motor_l.ENC_VCC",
           "mcu.G->motor_l.ENC_GND",
-          "motor_l.ENC_A->mcu.GPIO15",
-          "motor_l.ENC_B->mcu.GPIO16",
+          "motor_l.ENC_A->mcu.GPIO10",
+          "motor_l.ENC_B->mcu.GPIO11",
           "mcu.3V3->motor_r.ENC_VCC",
           "mcu.G->motor_r.ENC_GND",
-          "motor_r.ENC_A->mcu.GPIO17",
-          "motor_r.ENC_B->mcu.GPIO18"
+          "motor_r.ENC_A->mcu.GPIO12",
+          "motor_r.ENC_B->mcu.GPIO13"
         ],
         "printed": []
       },
@@ -1653,10 +1653,10 @@
         "wires": [
           "mcu.3V3->edge_l.VCC",
           "mcu.G->edge_l.GND",
-          "edge_l.OUT->mcu.GPIO4",
+          "edge_l.OUT->mcu.GPIO1",
           "mcu.3V3->edge_r.VCC",
           "mcu.G->edge_r.GND",
-          "edge_r.OUT->mcu.GPIO5"
+          "edge_r.OUT->mcu.GPIO2"
         ],
         "printed": [
           9
@@ -1696,9 +1696,9 @@
           "mcu.G->oled.GND",
           "mcu.GPIO8->oled.SDA",
           "mcu.GPIO9->oled.SCL",
-          "mcu.GPIO6->buzzer.POS",
+          "mcu.GPIO14->buzzer.POS",
           "mcu.G->buzzer.NEG",
-          "mcu.GPIO7->start_button.1",
+          "mcu.GPIO18->start_button.1",
           "mcu.G->start_button.2"
         ],
         "printed": [
@@ -1707,7 +1707,7 @@
       },
       {
         "title": "Test on USB power",
-        "detail": "Check for shorts with a meter, then connect USB and load the firmware once it has been written. Check the eye, sound, button, motion, depth and edge readings. Turn the wheels by hand to check the encoders; the motors have no power yet.",
+        "detail": "Check for shorts with a meter, then connect USB and load the firmware. Check the eye, sound, button, motion, depth and edge readings. Turn the wheels by hand to check the encoders; the motors have no power yet.",
         "caution": "Leave the battery and the regulator's 5V output disconnected. Unplug USB when you finish.",
         "action": "test",
         "components": [

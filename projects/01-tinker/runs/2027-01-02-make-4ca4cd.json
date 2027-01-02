@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-4ca4cd",
+  "project_id": "01-tinker",
+  "stage": "make",
+  "started_at": "2027-01-02T03:18:47Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/01-tinker/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "This is a firmware draft for \"Hold My Paw\". It compiles for V1 and V2 and its logic tests pass on a computer, but it has never run on a board.\n\n**Voice is off as delivered.** The two audio data pins are set to -1 because the sources label them both ways, and a swap could damage hardware. Faces, touch and motion don't depend on voice.\n\n**How it behaves**\n- **Paw:** holding the paw records, and letting go sends. A release counts at once. A paw already held at power-on is ignored until you let go.\n- **Limits:** squeezes under 0.3 s are thrown away. So is anything that reaches 15 s, in case a pocket is squeezing the paw.\n- **Recording bar:** the red REC bar is drawn before the microphone starts and stays until it stops. It is separate from the face files, so a replacement face can't remove it.\n- **Without a server:** the pet stays off Wi-Fi, and holding the paw just makes it happy.\n- **Audio storage:** sound stays in RAM and is wiped after use.\n\n**To customize it**\n- **Faces:** each one is a small text grid in its own `src/face_*.h` file. I added a fifth face for offline.\n- **Settings:** copy `config.example.h` to `src/pet_config.h`. The name `config.h` clashes with a toolchain file.\n- **Board version:** build with `BOARD_V1=1` or `BOARD_V2=1`.\n- **Pins:** every pin and address is in `src/board.h`, and all are marked UNCONFIRMED.\n\n**To turn voice on:** confirm the audio pins on your schematic, then set `PIN_I2S_DIN`, `PIN_I2S_DOUT` and `PIN_AMP`, plus your Wi-Fi and server. I temporarily built both versions with the two data pins, Wi-Fi and a server address filled in to check that the voice and network code links, then restored the safe defaults.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: TINKER-F1, TINKER-F2, TINKER-F3, TINKER-F4, TINKER-F5, TINKER-F6, TINKER-A1, TINKER-A2."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for pet_v1 (esp32-s3-devkitc-1), pet_v2 (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)\nFlash: [=         ]  13.6% (used 427877 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 24.62 seconds =========================\nRAM:   [=         ]   9.1% (used 29780 bytes from 327680 bytes)\nFlash: [=         ]  13.6% (used 427497 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 41.20 seconds =========================\npet_v1         SUCCESS   00:00:24.620\npet_v2         SUCCESS   00:00:41.202"
+    },
+    {
+      "requirement_id": "TINKER-F1",
+      "result": "not_run",
+      "detail": "The tests check only that the face files are complete and different. Nobody has seen them on a screen. The display pins are unconfirmed, and the sources disagree on the reset lines, so those are left off. The screen may stay dark until EXIO_LCD_RST is confirmed."
+    },
+    {
+      "requirement_id": "TINKER-F2",
+      "result": "not_run",
+      "detail": "The reaction logic is tested with simulated data. The touch and motion chip addresses are unconfirmed, and their register values were written from memory. The shake and pick-up thresholds need tuning on a real board."
+    },
+    {
+      "requirement_id": "TINKER-F3",
+      "result": "not_run",
+      "detail": "The recording state and limits are tested, but the microphone, the REC bar and the order they switch in are not. Voice is off by default, and the BOOT button pin (GPIO0) is unconfirmed. Holding the paw at power-on enters download mode."
+    },
+    {
+      "requirement_id": "TINKER-F4",
+      "result": "not_run",
+      "detail": "Off as delivered, because the audio data and amplifier pins are unconfirmed. The codec settings were written from memory, and no sound has been recorded or played. The HTTP code compiles but has never contacted a server. The server must send a Content-Length and a 16 kHz, 16-bit, mono WAV of 20 s or less."
+    },
+    {
+      "requirement_id": "TINKER-F6",
+      "result": "not_run",
+      "detail": "The simulated test passes only if the radio reports a loss within 3.5 s. The firmware asks the radio to notice after 3 s, but the real delay must be timed with a router switched off."
+    },
+    {
+      "requirement_id": "TINKER-F7",
+      "result": "not_run",
+      "detail": "Both versions compile, but neither has run on a board. The library has no SH8601 class, so V1 uses the CO5300 class with a start-up sequence written from memory. The V2 column offset of 16 is also unconfirmed."
+    },
+    {
+      "requirement_id": "TINKER-A2",
+      "result": "not_run",
+      "detail": "The mock server test passes, but the mock replaces the HTTP layer inside the test program. It doesn't cover real HTTP, TLS or Wi-Fi."
+    },
+    {
+      "requirement_id": "TINKER-T3: voice reply starts within 3 s",
+      "result": "not_run",
+      "detail": "Needs a person, a board and a server. The firmware downloads the whole reply before playing it, so long replies may miss the 3 s target."
+    },
+    {
+      "requirement_id": "Battery add-on",
+      "result": "not_run",
+      "detail": "The firmware doesn't set up or check the power chip, so its charging current is unknown. Confirm it suits your battery before connecting one."
+    },
+    {
+      "requirement_id": "One-command flashing",
+      "result": "not_run",
+      "detail": "The build file is outside the files I may write. The checks used a generic ESP32-S3 board setting, so confirm the flash size and USB serial settings for this board."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/01-tinker/firmware/config.example.h",
+      "sha256": "90714d6be258e6636f9d28d75d5e14fd578048ecc6192d626cdb913fff8969ab",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/board.h",
+      "sha256": "2f48295bdb74b2d5d29caa905c71c576fdd2553b4aacf9be6c7d3a3bc695fdad",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/face_happy.h",
+      "sha256": "a2d81b49dc4e58d9ba8b4ae82987d10d10d26ea848ea60300602d303e77a50bd",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/face_idle.h",
+      "sha256": "0a4432613e489f6712298db08d132fe80826c0091bee2cb3b6c103e1068f549e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/face_listening.h",
+      "sha256": "f5d198957598f8fa7e4da55951d64ba433ea8f8e65f6dbe15ecb34fdd92e8e56",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/face_offline.h",
+      "sha256": "394fbd7ffae1a03a3edf812b3ec3b8d520d599b69cc1bd36c80ffb6812279c4a",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/face_thinking.h",
+      "sha256": "de01b8737f771f675f2af09464882b0e97fc920c6c7350244d56181936003d2e",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/pet.cpp",
+      "sha256": "e2c03995c7cae08b4d103d41fe7558690003f5c29893c9be3ff7d9699316616f",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/src/pet.h",
+      "sha256": "2196cf0d89b24ea200fd85eeb5c0c5ca9af0fdbed6f853885bb68fe9ec0ee583",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/test/test_logic.cpp",
+      "sha256": "a9a8b14a8690316791e8178cee8e3f41c118363f66c7d252e2c758cb5908759d",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/01-tinker/firmware/platformio.ini",
+      "sha256": "a83e0d875de3d8771252c572f50f55d5c0bacfc4d5cd96e58db6b9267a085bc6",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.648,
+  "is_example": false,
+  "duration_seconds": 662.1
+}

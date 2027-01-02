@@ -34,4 +34,4 @@ It's for makers who enjoy printing, putting together and customizing their own t
 
 **Can I carry it around without a cable?** Not in this version. It runs on USB-C power and has no space for a battery. A battery is planned as an add-on, and it needs its own safe space inside the body first.
 
-**What don't you know yet?** Nobody has built one. The board's exact size and button position still need measuring, the program isn't written, and we don't know how the paw will feel, how warm the body will get or how fast replies will come. The key sizes are settings, so you can adjust the fit before you print.
+**What don't you know yet?** Nobody has built one. The board's exact size and button position still need measuring, the program has never run on a board, and we don't know how the paw will feel, how warm the body will get or how fast replies will come. The key sizes are settings, so you can adjust the fit before you print.

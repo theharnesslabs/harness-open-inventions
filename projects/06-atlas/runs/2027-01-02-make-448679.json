@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "2027-01-02-make-448679",
+  "project_id": "06-atlas",
+  "stage": "make",
+  "started_at": "2027-01-02T03:22:00Z",
+  "outcome": "accepted",
+  "tinker_version": "studio-agents/2.3.0 (513651f)",
+  "model": "claude-opus-5-6",
+  "brief_file": "projects/06-atlas/TINKER_BRIEF.md",
+  "questions": [],
+  "decisions": [
+    {
+      "decision": "Firmware draft",
+      "reason": "Firmware draft for Desktop Rover \"Side-Eye\". The logic tests pass on a computer and the ESP32-S3 build compiles. It has never run on a board.\n\nHow it behaves:\n- It stays still until Start is pressed. It then glances toward the clearest side, turns, checks a 40-degree opening, aims at the middle of it and drives. A second press stops it.\n- An edge stops it from any state. It stays stopped until someone moves it back and presses Start. It doesn't back up by itself, because nothing senses behind it.\n- A jammed or reversed wheel, stale depth data, a late control loop or no way out also stops it until Start is pressed.\n- A separate 20 ms timer cuts the motor driver if the control task hangs. The chip watchdog restarts the board after 1 s, and the motors stay off.\n\nWhat the simulator covers: 10 maps, 8 starting headings each, 2 minutes per run, with no wall contact. A deliberately blinded rover does crash, so the contact check can fail. The simulator assumes a 140 x 120 mm body with the axle 45 mm behind the front. Update those numbers in the test once the CAD is fixed.\n\nBefore it can move:\n1. Choose the boards, check that every signal stays at or below 3.3 V, and set the motor, encoder and edge pins in src/board.h. They default to -1.\n2. Copy config.example.h to src/rover_config.h. Without that file, safe built-in values keep the rover still.\n3. Use the serial monitor to measure encoder counts per wheel turn, the edge sensor range and the depth grid orientation.\n4. Do the first wheel test with the wheels off the ground, then test on the floor. Fit the fuse next to the battery holder.\n\nSurfaces to avoid: black, glass, glossy, patterned or sunlit tables for the edge sensors. The depth sensor can miss glass, mirrors, black cloth, thin legs and low objects.",
+      "decided_by": "tinker-ai"
+    }
+  ],
+  "checks": [
+    {
+      "requirement_id": "TAI-18",
+      "result": "passed",
+      "detail": "The safety filter allows this project."
+    },
+    {
+      "requirement_id": "FW-3",
+      "result": "passed",
+      "detail": "Every pin names a cited page that states it, or is marked UNCONFIRMED."
+    },
+    {
+      "requirement_id": "FW-4",
+      "result": "passed",
+      "detail": "Logic tests ran on a computer and passed: ATLAS-A2, ATLAS-F1, ATLAS-F2, ATLAS-F3, ATLAS-A3, ATLAS-F4, ATLAS-F5, ATLAS-F6, ATLAS-A1, ATLAS-F7."
+    },
+    {
+      "requirement_id": "TAI-17",
+      "result": "passed",
+      "detail": "Compiles for rover (esp32-s3-devkitc-1). It has never run on a board. RAM:   [=         ]   6.4% (used 20808 bytes from 327680 bytes)\nFlash: [=         ]  13.1% (used 412649 bytes from 3145728 bytes)\n========================= [SUCCESS] Took 18.73 seconds ========================="
+    },
+    {
+      "requirement_id": "ATLAS-F2 on hardware",
+      "result": "not_run",
+      "detail": "The tests show the off command within one 5 ms step, or within about 60 ms through the backup timer. Real sensor delay, braking distance and stopping before the drop need physical test ATLAS-T2."
+    },
+    {
+      "requirement_id": "ATLAS-F3 on hardware",
+      "result": "not_run",
+      "detail": "Stall timing and staying still after a restart are tested in logic. The real watchdog reset, and STBY dropping low during it, are untested. The driver board must pull STBY low by itself; only the candidate Pololu 713 is cited as doing so."
+    },
+    {
+      "requirement_id": "ATLAS-F4 on hardware",
+      "result": "not_run",
+      "detail": "The limit depends on the measured wheel diameter and encoder counts. Wrong values give a wrong real speed, so check it with a tape measure and a timer."
+    },
+    {
+      "requirement_id": "ATLAS-A1 beyond the simulated maps",
+      "result": "not_run",
+      "detail": "The simulator uses tall, solid obstacles and an assumed body shape. It doesn't model glass, low objects, wheel slip or moving things. Physical test ATLAS-T3 is still needed."
+    },
+    {
+      "requirement_id": "Confirmed pins",
+      "result": "not_run",
+      "detail": "The parts list names no exact ESP32 board, motor driver, encoder, edge sensor, OLED or buzzer. Every pin is marked UNCONFIRMED, and motor, encoder, edge and buzzer pins are -1. Only the depth sensor address is cited."
+    },
+    {
+      "requirement_id": "Motion sensor",
+      "result": "not_run",
+      "detail": "No model or interface is given, so there is no driver. Turning and heading come from the encoders, which can't detect wheel slip. Tipping isn't detected unless an edge sensor loses the floor."
+    },
+    {
+      "requirement_id": "Edge safety while turning",
+      "result": "not_run",
+      "detail": "Two front sensors can't see the rear caster or the sides. On a table, the tail could swing over an edge during a turn. It needs rear sensing or supervised use."
+    },
+    {
+      "requirement_id": "Depth grid orientation and valid codes",
+      "result": "not_run",
+      "detail": "The cited datasheet says the lens flips the image, but the mounting isn't designed yet. The valid status codes 5 and 9 come from general knowledge of the sensor, not a cited page. Check both with the hand test in config.example.h."
+    },
+    {
+      "requirement_id": "Motor tuning and straight driving (ATLAS-T1)",
+      "result": "not_run",
+      "detail": "The speed control gains were chosen against a simulated motor. They need tuning on the real gear motors."
+    },
+    {
+      "requirement_id": "Eye, sounds and runtime (ATLAS-T4)",
+      "result": "not_run",
+      "detail": "The OLED code assumes a 128 x 64 SSD1306 display, and the buzzer is off until its type and current are known. Readability, sound and the 45-minute runtime need real parts. There is no battery level sensing."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/06-atlas/firmware/config.example.h",
+      "sha256": "654829308b21b3efa70d9df68f7165543abc3ce369decdf042a01099ac592be5",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/firmware/src/board.h",
+      "sha256": "1765b4192a6037e1e1aebc2d6056bd857cdcb67c3af0a73997055dd4d0fd51db",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/firmware/src/rover.cpp",
+      "sha256": "91aa60444d83d89d5dc64209fb3d963532df1f4829931c4bf047d9040e548dd1",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/firmware/src/rover.h",
+      "sha256": "236435e7c303a54f529aa22d7793e8eb8538cfaa4bd3b6cfd0457a5b23869e17",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/firmware/test/test_logic.cpp",
+      "sha256": "50554824201ce929be9ac8f68959b87da671fabde56215afccd08f340d9b55fa",
+      "made_by": [
+        "tinker-ai"
+      ]
+    },
+    {
+      "path": "projects/06-atlas/firmware/platformio.ini",
+      "sha256": "92d47f82e80247d1902b8d5d205d741787bec0bc855251ed12bc83735a4fa228",
+      "made_by": [
+        "claude-code"
+      ]
+    }
+  ],
+  "human_changes": [],
+  "cost_usd": 1.4876,
+  "is_example": false,
+  "duration_seconds": 505.9
+}

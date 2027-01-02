@@ -34,4 +34,4 @@ Forma is for makers comfortable with a 3D printer and a soldering iron, and it i
 
 **Will a long arm tip it over?** A steel disc of about 1 kg sits low in the base. The design calculates its balance at full reach and widens the base if the margin gets too small. A real lamp still has to pass the slope test.
 
-**What isn't known yet?** Nobody has built Forma. We don't know how the joints wear, how much the arms sag or how warm the head gets, and the firmware still has to be written. Several bought parts also need measuring before you print.
+**What isn't known yet?** Nobody has built Forma. We don't know how the joints wear, how much the arms sag or how warm the head gets, and the firmware has never run on a board. Several bought parts also need measuring before you print.

@@ -1,0 +1,25 @@
+Check 1:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 failed: src/handheld.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+TAI-17 failed: src/handheld.cpp: includes a file outside the project
+test/test_logic.cpp: includes a file outside the project
+
+Check 2:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: PIXEL-F1, PIXEL-F2, PIXEL-F3, PIXEL-F4, PIXEL-A2, PIXEL-A1, PIXEL-F5, PIXEL-A3, PIXEL-F6.
+TAI-17 failed: <build>/pio/core/packages/framework-arduinoespressif32/libraries/SD_MMC/src/SD_MMC.h:21:10: fatal error: FS.h: No such file or directory
+========================== [FAILED] Took 2.30 seconds ==========================
+
+Check 3:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: PIXEL-F1, PIXEL-F2, PIXEL-F3, PIXEL-F4, PIXEL-A2, PIXEL-A1, PIXEL-F5, PIXEL-A3, PIXEL-F6.
+TAI-17 failed: <build>/pio/core/packages/framework-arduinoespressif32/libraries/SD_MMC/src/SD_MMC.h:21:10: fatal error: FS.h: No such file or directory
+========================= [FAILED] Took 17.01 seconds =========================
+
+Check 4:
+FW-3 passed: Every pin names a cited page that states it, or is marked UNCONFIRMED.
+FW-4 passed: Logic tests ran on a computer and passed: PIXEL-F1, PIXEL-F2, PIXEL-F3, PIXEL-F4, PIXEL-A2, PIXEL-A1, PIXEL-F5, PIXEL-A3, PIXEL-F6.
+TAI-17 passed: Compiles for handheld (esp32-s3-devkitc-1). It has never run on a board. RAM:   [======    ]  56.4% (used 184952 bytes from 327680 bytes)
+Flash: [=         ]  13.2% (used 416025 bytes from 3145728 bytes)
+========================= [SUCCESS] Took 21.54 seconds =========================
